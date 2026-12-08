@@ -10,32 +10,6 @@ $$('a', nav).forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
 document.addEventListener('click', event => { if (!event.target.closest('.header')) closeMenu(); });
 
-const phases = [
-  {kicker:'BEGIN WITH WHO YOU WANT TO BECOME', title:'A foundation for growth.', description:'Name the character qualities you want to develop, choose a trusted accountability partner, and identify an example worth following.', milestone:'A written character goal, an accountability relationship, and one practice to begin.'},
-  {kicker:'TRY THE PRACTICE IN REAL LIFE', title:'Turn intention into action.', description:'Work through difficult conversations, recognize pressure points, and revisit habits. Honest feedback and reflection help turn experience into a revised plan.', milestone:'A revised practice plan for one recurring pressure point.'},
-  {kicker:'CARRY CHARACTER ACROSS CONTEXTS', title:'The same person, everywhere.', description:'Consider how you show up in competition, academics, friendships, and moments without an audience. Examine how you receive correction and keep commitments.', milestone:'A clearer understanding of character under pressure and without an audience.'},
-  {kicker:'PREPARE FOR WHAT COMES NEXT', title:'Growth beyond the semester.', description:'Think about the example you set for others, rehearse responses to future challenges, and reflect on progress that still needs attention.', milestone:'A personal character statement and a forward plan for the next season of life.'}
-];
-const tabs = $$('[data-phase]');
-function setPhase(index, focus = false) {
-  tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
-  const phase = phases[index];
-  ['kicker','title','description','milestone'].forEach(key => { $('#phase-' + key).textContent = phase[key]; });
-  $('#phase-panel').setAttribute('aria-labelledby', tabs[index].id);
-  if (focus) tabs[index].focus();
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => setPhase(index));
-  tab.addEventListener('keydown', event => {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-    if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = tabs.length - 1;
-    if (next !== undefined) { event.preventDefault(); setPhase(next, true); }
-  });
-});
-
 let dialogTrigger;
 function openDialog(dialog, trigger) { dialogTrigger = trigger; dialog.showModal(); document.body.style.overflow = 'hidden'; }
 $$('dialog').forEach(dialog => {
@@ -70,8 +44,8 @@ $('#copy-inquiry').addEventListener('click', async () => {
   catch { $('#inquiry-output').focus(); $('#inquiry-output').select(); $('#copy-status').textContent = 'Please copy the selected text, then paste it into Tyler’s contact form.'; }
 });
 const info = {
-  privacy: {title:'Your privacy.', content:'<p>The inquiry tool prepares text locally in your browser. This website does not send, save, or retain the information you enter. No analytics or marketing cookies are added by this site.</p><p>The video player loads only after you choose to watch. Vimeo and the hosting provider may process technical information under their own policies. Contacting Tyler takes you to Benedictine College’s Formstack form, where that service’s privacy terms apply.</p><p>This website concept is intended for private review. Clear the form or close the tab to discard your draft.</p>'},
-  credits: {title:'Sources & media credits.', content:'<p>Professional biography and academic roles are based on Benedictine College’s official publications. The consulting formats are proposed areas for discussion, not confirmed commercial offerings or promises of results.</p><div class="info-links"><a href="https://www.benedictine.edu/person/tyler-shephard" target="_blank" rel="noopener noreferrer">Official biography and portrait · Benedictine College ↗</a><a href="https://www.benedictine.edu/academics/centers/human-flourishing" target="_blank" rel="noopener noreferrer">Center for Human Flourishing ↗</a><a href="https://media.benedictine.edu/benedictine-college-announces-new-center-for-human-flourishing" target="_blank" rel="noopener noreferrer">Center announcement · October 27, 2026 ↗</a><a href="https://www.benedictine.edu/academics/programs-distinction/freedom" target="_blank" rel="noopener noreferrer">Freedom Fellows · program photograph and official video ↗</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7083505115667562497/" target="_blank" rel="noopener noreferrer">Tyler speaking at Saint Louis University’s Upward Bound program · LinkedIn photograph ↗</a></div><p>The Meet Tyler classroom photograph was supplied by the site owner. The 15-week pathway is adapted from the supplied Center for Human Flourishing: Character Beyond Competition presentation. College media remains attributed to its source; this site does not imply an institutional endorsement.</p>'}
+  privacy: {title:'Your privacy.', content:'<p>The inquiry tool prepares text locally in your browser. This website does not send, save, or retain the information you enter. No analytics or marketing cookies are added by this site.</p><p>The video player loads only after you choose to watch. Vimeo and the hosting provider may process technical information under their own policies. Contacting Tyler takes you to Benedictine College’s Formstack form, where that service’s privacy terms apply.</p><p>Clear the form or close the tab to discard your draft.</p>'},
+  credits: {title:'Sources & media credits.', content:'<p>Professional biography and academic roles are based on Benedictine College’s official publications. The consulting formats are proposed areas for discussion, not confirmed commercial offerings or promises of results.</p><div class="info-links"><a href="https://www.benedictine.edu/person/tyler-shephard" target="_blank" rel="noopener noreferrer">Official biography and portrait · Benedictine College</a><a href="https://www.benedictine.edu/academics/centers/human-flourishing" target="_blank" rel="noopener noreferrer">Center for Human Flourishing</a><a href="https://media.benedictine.edu/benedictine-college-announces-new-center-for-human-flourishing" target="_blank" rel="noopener noreferrer">Center announcement · October 27, 2026</a><a href="https://www.benedictine.edu/academics/programs-distinction/freedom" target="_blank" rel="noopener noreferrer">Freedom Fellows · program photograph and official video</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7083505115667562497/" target="_blank" rel="noopener noreferrer">Tyler speaking at Saint Louis University’s Upward Bound program · LinkedIn photograph</a></div><p>The Meet Tyler classroom photograph was supplied by the site owner. The 15-week pathway is adapted from the supplied Center for Human Flourishing: Character Beyond Competition presentation. College media remains attributed to its source; this site does not imply an institutional endorsement.</p>'}
 };
 $$('[data-info]').forEach(button => button.addEventListener('click', () => { const entry = info[button.dataset.info]; $('#info-title').textContent = entry.title; $('#info-content').innerHTML = entry.content; openDialog($('#info-dialog'), button); }));
 $('#year').textContent = new Date().getFullYear();
@@ -92,3 +66,31 @@ function heroDepth() {
 addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(heroDepth); } }, {passive:true});
 addEventListener('resize', heroDepth);
 reduced.addEventListener('change', () => { if (reduced.matches) $$('.reveal-ready').forEach(element => element.classList.add('is-visible')); heroDepth(); });
+
+// Keep the navigation and formation guide in step with normal document scrolling.
+const sections = [...document.querySelectorAll('main > section[id]')];
+const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+const stageLinks = [...document.querySelectorAll('[data-timeline-link]')];
+const stages = [...document.querySelectorAll('.timeline-stage')];
+function markCurrent(links, id) {
+  links.forEach(link => { if (link.hash === '#' + id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
+}
+let scrollPending = false;
+function updateReadingPosition() {
+  scrollPending = false;
+  const boundary = Math.min(innerHeight * .42, 300);
+  const current = sections.filter(section => section.getBoundingClientRect().top <= boundary).at(-1);
+  markCurrent(navLinks, current?.id);
+  let active = stages.filter(stage => stage.getBoundingClientRect().top <= boundary).at(-1) || stages[0];
+  markCurrent(stageLinks, active?.id);
+  stages.forEach(stage => stage.classList.toggle('is-current', stage === active));
+  document.querySelector('.header').classList.toggle('is-scrolled', scrollY > 20);
+}
+function requestReadingUpdate() { if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateReadingPosition); } }
+addEventListener('scroll', requestReadingUpdate, {passive:true});
+addEventListener('resize', requestReadingUpdate);
+stageLinks.forEach(link => link.addEventListener('click', () => {
+  const target = document.querySelector(link.hash);
+  target?.focus({preventScroll:true});
+}));
+updateReadingPosition();
