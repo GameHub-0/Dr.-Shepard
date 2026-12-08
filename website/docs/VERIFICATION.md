@@ -1,0 +1,50 @@
+# Verification
+
+Checked November 16, 2026 using the local browser preview and the project's dependency-free check command.
+
+## Passed
+
+- JavaScript syntax, unique document IDs, one primary heading, internal anchor targets, and local asset references.
+- Desktop layout at 1440 pixels, intermediate layouts at 1024 and 768, and phone layouts at 390 and 320. No document-level horizontal overflow at these widths.
+- Initial version: official portrait, student-conversation image, and generated oak loaded successfully. Hero foreground note moved above the caption after an overlap was found.
+- Main mobile navigation opens, navigates to a selected section, and closes.
+- All four coaching phases populate the correct panel; ArrowRight changes tabs and transfers keyboard focus.
+- Official Vimeo film loads and plays. The player exposes captions, a transcript, volume, and playback controls. Escape closes the dialog and removes the iframe, stopping playback.
+- Inquiry service choice carries into the form. An example inquiry produces the expected message and explicitly says it has not been sent. Copy succeeds. No external contact form was submitted.
+- Native FAQ disclosure opens and reveals its explanation.
+- Reduced-motion emulation leaves content visible, with no hidden reveal sections. The emulation was reset after testing.
+- Inquiry helper text contrast fixed after tablet visual inspection. Final computed text color is #5b675e on #f7f6f0.
+- No browser error or warning logs were recorded during the checked interactions.
+- No-JavaScript safeguard is present: inquiry fields begin disabled, with a direct contact fallback. No local or session storage and no submission fetch are used.
+
+## Limits
+
+This is a tested presentation website, not an enterprise compliance certification. A full assistive-technology audit, automated accessibility audit, multi-browser matrix, operational monitoring, and backend lead-delivery testing were not performed. Hosting must honor `_headers` for those response headers to apply; the static preview uses basic MIME and cache headers. Contact delivery depends on the external college form. Consult the README for the remaining public launch decisions.
+
+The development preview initially used Python's HTTP server. A Node-only preview script is included for future use. Static assets require no compilation or external package installation.
+
+## Photo update — November 16, 2026
+
+- Replaced the oak with the genuine LinkedIn classroom photograph; checked the source post and selected the fourth image.
+- Tyler’s official portrait is now first in the hero’s DOM and visual order on desktop and mobile.
+- Reviewed desktop (1280px) and phone (390px) screenshots: both images load, Tyler’s face is visible, and captions remain clear. Confirmed no horizontal overflow at 1280px, 390px, or 320px.
+- Mobile menu navigates to the approach and closes. No browser warnings/errors during these checks.
+- `npm run check` passes after updating image references and source credits. Existing interactive features were unchanged; their earlier verification remains documented above.
+
+## Meet Tyler photo replacement — November 16, 2026
+
+Replaced the second portrait with the user-supplied classroom WebP. Verified the image loads at its original 2000 × 1000 resolution, Tyler remains visible in the desktop crop, and the full landscape is shown on a 390px phone layout. No horizontal overflow at desktop or phone width. `npm run check` passes.
+
+## Consultancy upgrade — December 8, 2026
+
+- Rebuilt services as editorial rows with expandable formats and clear engagement steps. Verified native disclosure opening and the educator-development inquiry selection.
+- Sticky navigation tracks the visible section. The semester guide uses real document anchors, sets the active phase, and transfers focus to the selected stage. All four phases are available without JavaScript.
+- Retained the official portrait, user-supplied classroom photo, LinkedIn teaching photo, and college film. The downloadable speaker bio uses the sourced professional biography.
+- Reviewed the desktop hero, service layout, and timeline. Measured no horizontal overflow at 390, 768, 1024, and 1440 pixels. Corrected the contact area's minimum content width and the 320px header; the final 320px recheck also passed with no horizontal overflow.
+- Mobile menu opened, navigated to About, and closed. A local example inquiry produced the correct text and an explicit “not been sent” message. No external form was submitted.
+- Vimeo playback displayed successfully. Escape closed the dialog, removed its iframe, and returned focus to the play control. Browser error/warning log was empty during these checks.
+- Reduced-motion emulation produced zero hidden reveal elements and automatic (non-smooth) document scrolling. Emulation was cleared after testing.
+- The dependency-free check now protects descriptive image alternatives, intrinsic dimensions, engagement routing, opt-in video, and media/code budgets in addition to existing checks. Local media totals 848,227 bytes; compressed HTML/CSS/JS is approximately 17.5 KB. These are file-size measurements, not a Lighthouse score or network benchmark.
+- GitHub Actions configuration runs the same check for website changes. Public sharing and the existing noindex policy are retained.
+
+Direct email delivery remains pending a confirmed consulting contact destination. No full screen-reader audit, cross-browser matrix, uptime monitoring, or backend delivery verification is claimed.
