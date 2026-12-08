@@ -1,50 +1,45 @@
-# Verification
+# Verification (claude/consulting-redesign)
 
-Checked November 16, 2026 using the local browser preview and the project's dependency-free check command.
+Checked December 8, 2026 against the local server (`npm start`) in a Chromium-based browser pane. The previous version's verification notes are in this file's Git history.
 
-## Passed
+## Automated
 
-- JavaScript syntax, unique document IDs, one primary heading, internal anchor targets, and local asset references.
-- Desktop layout at 1440 pixels, intermediate layouts at 1024 and 768, and phone layouts at 390 and 320. No document-level horizontal overflow at these widths.
-- Initial version: official portrait, student-conversation image, and generated oak loaded successfully. Hero foreground note moved above the caption after an overlap was found.
-- Main mobile navigation opens, navigates to a selected section, and closes.
-- All four coaching phases populate the correct panel; ArrowRight changes tabs and transfers keyboard focus.
-- Official Vimeo film loads and plays. The player exposes captions, a transcript, volume, and playback controls. Escape closes the dialog and removes the iframe, stopping playback.
-- Inquiry service choice carries into the form. An example inquiry produces the expected message and explicitly says it has not been sent. Copy succeeds. No external contact form was submitted.
-- Native FAQ disclosure opens and reveals its explanation.
-- Reduced-motion emulation leaves content visible, with no hidden reveal sections. The emulation was reset after testing.
-- Inquiry helper text contrast fixed after tablet visual inspection. Final computed text color is #5b675e on #f7f6f0.
-- No browser error or warning logs were recorded during the checked interactions.
-- No-JavaScript safeguard is present: inquiry fields begin disabled, with a direct contact fallback. No local or session storage and no submission fetch are used.
+`npm run check` passes: unique IDs, one `h1`, internal anchors, local assets, image alt text and dimensions, engagement-to-inquiry routing, four pathway tabs with matching panels, phases visible without JavaScript, not-sent notice present, no iframe on first load, no persistence or network calls in `app.js`, no em or en dashes in the page, media 1,024,583 bytes (budget 1.2 MB), HTML/CSS/JS about 18 KB gzip (budget 32 KB).
 
-## Limits
+## Manual, in the browser
 
-This is a tested presentation website, not an enterprise compliance certification. A full assistive-technology audit, automated accessibility audit, multi-browser matrix, operational monitoring, and backend lead-delivery testing were not performed. Hosting must honor `_headers` for those response headers to apply; the static preview uses basic MIME and cache headers. Contact delivery depends on the external college form. Consult the README for the remaining public launch decisions.
+| Area | Result |
+|---|---|
+| Layout at 320, 375, 768 and 1440 px | No horizontal overflow at any width. Screenshots in `docs/screenshots/`. |
+| Navigation | Desktop links scroll to their sections and the current section is marked. Below 1088 px the Menu button opens and closes the list, Escape closes it and returns focus to the button, choosing a link closes it. |
+| Pathway | Clicking a tab, a week on the ruler, or Previous/Next shows one phase and moves the marker. Right arrow, Left arrow, Home and End move selection and focus between tabs. Status text updates ("Phase 3 of 4"). Previous is disabled on the first phase and Next on the last. |
+| Disclosures | FAQ and footer `details` open and close with pointer and keyboard (native elements). |
+| Film | Play creates the Vimeo iframe and opens a modal dialog; the official film played. Escape and the Close button close it, the iframe is removed (playback stops), and focus returns to the play button. No iframe exists before play. |
+| Speaker bio | `assets/tyler-shephard-speaker-bio.txt` returns 200 as text and the link carries the `download` attribute. |
+| Inquiry | "Discuss speaking" preselects "Speaking or a workshop". Submitting empty shows three field errors, marks the fields invalid and focuses the first. A complete draft replaces the form with the prepared message, a "has not been sent" notice, Copy, and the college form link. Copy reported success. "Edit my message" restores the form with its contents. Nothing is sent or stored. |
+| Console | No errors or warnings. |
+| Touch targets | No link or control outside running text is shorter than 40 px at 375 px; primary controls are 44 px or more. |
 
-The development preview initially used Python's HTTP server. A Node-only preview script is included for future use. Static assets require no compilation or external package installation.
+## Contrast (computed from the tokens)
 
-## Photo update — November 16, 2026
+| Pair | Ratio |
+|---|---|
+| Ink on bone | 13.95 |
+| Soft ink on bone / paper | 6.64 / 7.24 |
+| Deep amber labels on bone / paper | 5.85 / 6.38 |
+| Amber on forest ground / on brand green | 5.95 / 5.18 |
+| Sage text on forest ground | 7.81 |
+| Paper on brand green (buttons, milestone) | 10.99 |
+| Forest on amber button | 7.56 |
+| Error red on paper | 7.14 |
+| Input border on white | 3.61 (control boundary, needs 3) |
 
-- Replaced the oak with the genuine LinkedIn classroom photograph; checked the source post and selected the fourth image.
-- Tyler’s official portrait is now first in the hero’s DOM and visual order on desktop and mobile.
-- Reviewed desktop (1280px) and phone (390px) screenshots: both images load, Tyler’s face is visible, and captions remain clear. Confirmed no horizontal overflow at 1280px, 390px, or 320px.
-- Mobile menu navigates to the approach and closes. No browser warnings/errors during these checks.
-- `npm run check` passes after updating image references and source credits. Existing interactive features were unchanged; their earlier verification remains documented above.
+## Not verified
 
-## Meet Tyler photo replacement — November 16, 2026
-
-Replaced the second portrait with the user-supplied classroom WebP. Verified the image loads at its original 2000 × 1000 resolution, Tyler remains visible in the desktop crop, and the full landscape is shown on a 390px phone layout. No horizontal overflow at desktop or phone width. `npm run check` passes.
-
-## Consultancy upgrade — December 8, 2026
-
-- Rebuilt services as editorial rows with expandable formats and clear engagement steps. Verified native disclosure opening and the educator-development inquiry selection.
-- Sticky navigation tracks the visible section. The semester guide uses real document anchors, sets the active phase, and transfers focus to the selected stage. All four phases are available without JavaScript.
-- Retained the official portrait, user-supplied classroom photo, LinkedIn teaching photo, and college film. The downloadable speaker bio uses the sourced professional biography.
-- Reviewed the desktop hero, service layout, and timeline. Measured no horizontal overflow at 390, 768, 1024, and 1440 pixels. Corrected the contact area's minimum content width and the 320px header; the final 320px recheck also passed with no horizontal overflow.
-- Mobile menu opened, navigated to About, and closed. A local example inquiry produced the correct text and an explicit “not been sent” message. No external form was submitted.
-- Vimeo playback displayed successfully. Escape closed the dialog, removed its iframe, and returned focus to the play control. Browser error/warning log was empty during these checks.
-- Reduced-motion emulation produced zero hidden reveal elements and automatic (non-smooth) document scrolling. Emulation was cleared after testing.
-- The dependency-free check now protects descriptive image alternatives, intrinsic dimensions, engagement routing, opt-in video, and media/code budgets in addition to existing checks. Local media totals 848,227 bytes; compressed HTML/CSS/JS is approximately 17.5 KB. These are file-size measurements, not a Lighthouse score or network benchmark.
-- GitHub Actions configuration runs the same check for website changes. Public sharing and the existing noindex policy are retained.
-
-Direct email delivery remains pending a confirmed consulting contact destination. No full screen-reader audit, cross-browser matrix, uptime monitoring, or backend delivery verification is claimed.
+- Reduced motion was reviewed in the CSS and script (all animation and reveal hiding sit behind `prefers-reduced-motion: no-preference`; scroll behaviour is `auto` under `reduce`) but was not exercised with the system setting switched on.
+- No screen reader pass. Structure was checked through the accessibility tree only.
+- No real phone or tablet. Widths were emulated on a desktop browser.
+- No Safari or Firefox run. Scroll-driven drift and the progress bar are behind `@supports (animation-timeline: scroll())` and are simply absent where unsupported.
+- No Lighthouse or axe run; neither is installed in this project.
+- The Formstack contact form was not opened or submitted.
+- Windows and Android fall back to Palatino Linotype, Noto Serif or Georgia and Segoe UI or Roboto. Those renderings were not viewed.

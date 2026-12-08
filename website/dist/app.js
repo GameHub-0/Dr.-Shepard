@@ -1,96 +1,219 @@
-'use strict';
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+// Progressive enhancement only. Without this file every section, all four
+// phases, the download and the college contact link still work.
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  root.classList.add('js');
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const menu = $('.menu-toggle');
-const nav = $('#nav');
-function closeMenu() { menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); }
-menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); });
-$$('a', nav).forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
-document.addEventListener('click', event => { if (!event.target.closest('.header')) closeMenu(); });
+  const year = $('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
 
-let dialogTrigger;
-function openDialog(dialog, trigger) { dialogTrigger = trigger; dialog.showModal(); document.body.style.overflow = 'hidden'; }
-$$('dialog').forEach(dialog => {
-  $('[data-close]', dialog).addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
-  dialog.addEventListener('close', () => { document.body.style.overflow = ''; if (dialog.id === 'video-dialog') $('#video-container').replaceChildren(); dialogTrigger?.focus(); });
-});
-$$('[data-video-open]').forEach(button => button.addEventListener('click', () => {
-  const iframe = document.createElement('iframe');
-  iframe.src = 'https://player.vimeo.com/video/1021017823?h=33bc082e94&autoplay=1&dnt=1';
-  iframe.title = 'The Freedom Fellows, official Benedictine College film';
-  iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-  $('#video-container').replaceChildren(iframe);
-  openDialog($('#video-dialog'), button);
-}));
+  // ---- Navigation disclosure (small screens) ----
+  const menuButton = $('.menu-button');
+  const nav = $('#site-nav');
+  const setMenu = (open) => {
+    nav.classList.toggle('is-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    $('.menu-button__label', menuButton).textContent = open ? 'Close' : 'Menu';
+  };
+  if (menuButton && nav) {
+    menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    window.matchMedia('(min-width: 68rem)').addEventListener('change', () => setMenu(false));
+  }
 
-$$('[data-interest]').forEach(link => link.addEventListener('click', () => { $('#interest').value = link.dataset.interest; }));
-$('#inquiry-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  $('#inquiry-output').value = `Hello Dr. Shephard,\n\nMy name is ${String(data.get('name')).trim()} and I am reaching out from ${String(data.get('institution')).trim()}.\n\nI would like to discuss: ${data.get('interest')}.\n\n${String(data.get('message')).trim()}\n\nCould we discuss whether this would be a fit and what a next step might look like?\n\nThank you,\n${String(data.get('name')).trim()}`;
-  $('#copy-status').textContent = '';
-  openDialog($('#inquiry-dialog'), $('button[type="submit"]', form));
-});
-$('#inquiry-fields').disabled = false;
-$('#copy-inquiry').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('#inquiry-output').value); $('#copy-status').textContent = 'Copied. Open Tyler’s contact form and paste your inquiry.'; }
-  catch { $('#inquiry-output').focus(); $('#inquiry-output').select(); $('#copy-status').textContent = 'Please copy the selected text, then paste it into Tyler’s contact form.'; }
-});
-const info = {
-  privacy: {title:'Your privacy.', content:'<p>The inquiry tool prepares text locally in your browser. This website does not send, save, or retain the information you enter. No analytics or marketing cookies are added by this site.</p><p>The video player loads only after you choose to watch. Vimeo and the hosting provider may process technical information under their own policies. Contacting Tyler takes you to Benedictine College’s Formstack form, where that service’s privacy terms apply.</p><p>Clear the form or close the tab to discard your draft.</p>'},
-  credits: {title:'Sources & media credits.', content:'<p>Professional biography and academic roles are based on Benedictine College’s official publications. The consulting formats are proposed areas for discussion, not confirmed commercial offerings or promises of results.</p><div class="info-links"><a href="https://www.benedictine.edu/person/tyler-shephard" target="_blank" rel="noopener noreferrer">Official biography and portrait · Benedictine College</a><a href="https://www.benedictine.edu/academics/centers/human-flourishing" target="_blank" rel="noopener noreferrer">Center for Human Flourishing</a><a href="https://media.benedictine.edu/benedictine-college-announces-new-center-for-human-flourishing" target="_blank" rel="noopener noreferrer">Center announcement · October 27, 2026</a><a href="https://www.benedictine.edu/academics/programs-distinction/freedom" target="_blank" rel="noopener noreferrer">Freedom Fellows · program photograph and official video</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7083505115667562497/" target="_blank" rel="noopener noreferrer">Tyler speaking at Saint Louis University’s Upward Bound program · LinkedIn photograph</a></div><p>The Meet Tyler classroom photograph was supplied by the site owner. The 15-week pathway is adapted from the supplied Center for Human Flourishing: Character Beyond Competition presentation. College media remains attributed to its source; this site does not imply an institutional endorsement.</p>'}
-};
-$$('[data-info]').forEach(button => button.addEventListener('click', () => { const entry = info[button.dataset.info]; $('#info-title').textContent = entry.title; $('#info-content').innerHTML = entry.content; openDialog($('#info-dialog'), button); }));
-$('#year').textContent = new Date().getFullYear();
+  // ---- Current section in the navigation ----
+  const navLinks = $$('.site-nav a[href^="#"]');
+  const sections = navLinks.map((link) => $(link.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of navLinks) {
+          if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((section) => spy.observe(section));
+  }
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }); }, {threshold:0.08});
-  $$('.about-copy,.service,.section-heading,.reading-list article,.faq-grid').forEach(element => { if (!reduced.matches) { element.classList.add('reveal-ready'); observer.observe(element); } });
-}
-let scheduled = false;
-function heroDepth() {
-  scheduled = false;
-  if (reduced.matches || innerWidth < 900) { document.documentElement.style.setProperty('--photo-y', '0px'); document.documentElement.style.setProperty('--note-y', '0px'); return; }
-  const progress = Math.min(1, Math.max(0, scrollY / 750));
-  document.documentElement.style.setProperty('--photo-y', `${progress * 18}px`);
-  document.documentElement.style.setProperty('--note-y', `${progress * -24}px`);
-}
-addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(heroDepth); } }, {passive:true});
-addEventListener('resize', heroDepth);
-reduced.addEventListener('change', () => { if (reduced.matches) $$('.reveal-ready').forEach(element => element.classList.add('is-visible')); heroDepth(); });
+  // ---- Reveal on scroll ----
+  const revealItems = $$('[data-reveal]');
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const reveal = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    revealItems.forEach((item) => reveal.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+  }
 
-// Keep the navigation and formation guide in step with normal document scrolling.
-const sections = [...document.querySelectorAll('main > section[id]')];
-const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
-const stageLinks = [...document.querySelectorAll('[data-timeline-link]')];
-const stages = [...document.querySelectorAll('.timeline-stage')];
-function markCurrent(links, id) {
-  links.forEach(link => { if (link.hash === '#' + id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
-}
-let scrollPending = false;
-function updateReadingPosition() {
-  scrollPending = false;
-  const boundary = Math.min(innerHeight * .42, 300);
-  const current = sections.filter(section => section.getBoundingClientRect().top <= boundary).at(-1);
-  markCurrent(navLinks, current?.id);
-  let active = stages.filter(stage => stage.getBoundingClientRect().top <= boundary).at(-1) || stages[0];
-  markCurrent(stageLinks, active?.id);
-  stages.forEach(stage => stage.classList.toggle('is-current', stage === active));
-  document.querySelector('.header').classList.toggle('is-scrolled', scrollY > 20);
-}
-function requestReadingUpdate() { if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateReadingPosition); } }
-addEventListener('scroll', requestReadingUpdate, {passive:true});
-addEventListener('resize', requestReadingUpdate);
-stageLinks.forEach(link => link.addEventListener('click', () => {
-  const target = document.querySelector(link.hash);
-  target?.focus({preventScroll:true});
-}));
-updateReadingPosition();
+  // ---- 15-week pathway: tabs following the WAI-ARIA tabs pattern ----
+  const semester = $('#semester');
+  if (semester) {
+    const tabs = $$('[role="tab"]', semester);
+    const panels = tabs.map((tab) => $(`#${tab.getAttribute('aria-controls')}`));
+    const weeks = $$('.weeks li', semester);
+    const status = $('.semester__status', semester);
+    const [previous, next] = $$('[data-phase-step]', semester);
+    const spans = [[0, 3], [3, 6], [9, 3], [12, 3]];
+    let current = 0;
+
+    const select = (index, { focus = false, announce = true } = {}) => {
+      current = Math.max(0, Math.min(tabs.length - 1, index));
+      tabs.forEach((tab, i) => {
+        const selected = i === current;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+        panels[i].classList.toggle('is-entering', selected && announce);
+      });
+      weeks.forEach((week) => week.classList.toggle('is-active', Number(week.dataset.weekPhase) === current));
+      semester.dataset.phase = String(current);
+      semester.style.setProperty('--start', String(spans[current][0]));
+      semester.style.setProperty('--span', String(spans[current][1]));
+      previous.disabled = current === 0;
+      next.disabled = current === tabs.length - 1;
+      if (announce) status.textContent = `Phase ${current + 1} of ${tabs.length}`;
+      if (focus) tabs[current].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        const moves = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(event.key in moves)) return;
+        event.preventDefault();
+        select((moves[event.key] + tabs.length) % tabs.length, { focus: true });
+      });
+    });
+    weeks.forEach((week) => week.addEventListener('click', () => select(Number(week.dataset.weekPhase))));
+    previous.addEventListener('click', () => select(current - 1));
+    next.addEventListener('click', () => select(current + 1));
+    select(0, { announce: false });
+  }
+
+  // ---- Engagement links preselect the inquiry topic ----
+  const interest = $('#interest');
+  $$('[data-interest]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (interest) interest.value = link.dataset.interest;
+    });
+  });
+
+  // ---- Film: Vimeo loads only after the visitor asks for it ----
+  const videoDialog = $('#video-dialog');
+  const videoFrame = $('#video-frame');
+  const VIDEO_URL = 'https://player.vimeo.com/video/1021017823?h=33bc082e94&autoplay=1&dnt=1';
+  if (videoDialog && typeof videoDialog.showModal === 'function') {
+    let opener = null;
+    $$('[data-video-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        opener = button;
+        const frame = document.createElement('iframe');
+        frame.src = VIDEO_URL;
+        frame.title = 'Freedom Fellows, official film from Benedictine College';
+        frame.allow = 'autoplay; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        videoFrame.replaceChildren(frame);
+        videoDialog.showModal();
+      });
+    });
+    $('[data-video-close]', videoDialog).addEventListener('click', () => videoDialog.close());
+    videoDialog.addEventListener('click', (event) => { if (event.target === videoDialog) videoDialog.close(); });
+    // Removing the player on close stops playback and sound.
+    videoDialog.addEventListener('close', () => {
+      videoFrame.replaceChildren();
+      if (opener) opener.focus();
+    });
+  } else {
+    $$('[data-video-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        window.open('https://www.benedictine.edu/academics/programs-distinction/freedom', '_blank', 'noopener');
+      });
+    });
+  }
+
+  // ---- Inquiry: prepares text locally. It never sends or stores anything. ----
+  const form = $('#inquiry-form');
+  const fields = $('#inquiry-fields');
+  const prepared = $('#prepared');
+  if (form && fields && prepared) {
+    fields.disabled = false;
+    const output = $('#prepared-text');
+    const copyStatus = $('#copy-status');
+    const required = ['name', 'institution', 'message'].map((id) => $(`#${id}`));
+
+    const setError = (input, invalid) => {
+      $(`#${input.id}-error`).hidden = !invalid;
+      if (invalid) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    };
+    required.forEach((input) => input.addEventListener('input', () => {
+      if (input.hasAttribute('aria-invalid') && input.value.trim()) setError(input, false);
+    }));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const invalid = required.filter((input) => {
+        const empty = !input.value.trim();
+        setError(input, empty);
+        return empty;
+      });
+      if (invalid.length) { invalid[0].focus(); return; }
+      const value = (id) => $(`#${id}`).value.trim();
+      output.value = [
+        'Dear Dr. Shephard,',
+        '',
+        `My name is ${value('name')}, and I am writing from ${value('institution')}.`,
+        `I would like to discuss: ${value('interest')}.`,
+        '',
+        value('message'),
+        '',
+        'Thank you,',
+        value('name'),
+      ].join('\n');
+      copyStatus.textContent = '';
+      form.hidden = true;
+      prepared.hidden = false;
+      $('#prepared-title').focus();
+    });
+
+    $('#edit-message').addEventListener('click', () => {
+      prepared.hidden = true;
+      form.hidden = false;
+      $('#message').focus();
+    });
+
+    $('#copy-message').addEventListener('click', async () => {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(output.value);
+        copied = true;
+      } catch {
+        output.focus();
+        output.select();
+        try { copied = document.execCommand('copy'); } catch { copied = false; }
+      }
+      copyStatus.textContent = copied
+        ? 'Copied. Now open the contact form and paste it there. It has not been sent yet.'
+        : 'Copying was blocked. The message is selected: press Ctrl or Command and C, then open the contact form.';
+    });
+  }
+})();
