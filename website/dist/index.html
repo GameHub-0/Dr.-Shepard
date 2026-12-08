@@ -21,6 +21,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="wordmark" href="#top" aria-label="Dr. Tyler Shephard, top of page">
+        <svg class="mark mark--header" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path class="mark__arch" d="M5 46V21a15 15 0 0 1 30 0v25z" pathLength="1"/><path class="mark__base" d="M1 46h38" pathLength="1"/><text class="mark__letters" x="20" y="38">TS</text></svg>
         <span class="wordmark__name">Tyler Shephard</span>
         <span class="wordmark__post">Ed.D., MBA</span>
       </a>
@@ -56,7 +57,7 @@
         </figure>
         <div class="hero__copy">
           <p class="eyebrow">For schools, universities and educators</p>
-          <h1 id="hero-title">Who are your students <em>becoming?</em></h1>
+          <h1 id="hero-title"><span class="mask"><span>Who are your students</span></span> <span class="mask"><span><em>becoming?</em></span></span></h1>
           <p class="hero__lead">Advising, workshops and speaking on character formation, student belonging and whole-person education, informed by Dr. Tyler Shephard’s work in student development.</p>
           <div class="actions">
             <a class="button button--amber" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
@@ -73,11 +74,15 @@
     </section>
 
     <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="shrink" id="shrink">
+        <div class="shrink__stick">
+          <figure class="shrink__media">
+            <img src="assets/tyler-classroom.webp" srcset="assets/tyler-classroom-1000.webp 1000w, assets/tyler-classroom.webp 2000w" sizes="100vw" alt="Tyler Shephard standing at a lectern in front of a whiteboard, smiling at students seated around classroom tables" width="2000" height="1000" loading="lazy" decoding="async">
+            <figcaption>Tyler teaching. Photograph supplied for this website.</figcaption>
+          </figure>
+        </div>
+      </div>
       <div class="wrap">
-        <figure class="about__photo" data-reveal>
-          <img src="assets/tyler-classroom.webp" srcset="assets/tyler-classroom-1000.webp 1000w, assets/tyler-classroom.webp 2000w" sizes="(min-width: 80rem) 75rem, 100vw" alt="Tyler Shephard standing at a lectern in front of a whiteboard, smiling at students seated around classroom tables" width="2000" height="1000" loading="lazy" decoding="async">
-          <figcaption>Tyler teaching. Photograph supplied for this website.</figcaption>
-        </figure>
         <div class="about__grid">
           <div class="about__copy" data-reveal>
             <p class="eyebrow">About Tyler</p>
@@ -107,8 +112,9 @@
           <p>Pick the conversation closest to your need. Each one is a starting point: scope, deliverables, availability and fees are agreed directly with Tyler.</p>
         </div>
         <ol class="engagement-list">
-          <li class="engagement" id="engagement-advising" data-reveal>
+          <li class="engagement" id="engagement-advising" data-photo="assets/tyler-classroom-1000.webp" data-reveal>
             <div class="engagement__title">
+              <img class="engagement__thumb" src="assets/tyler-classroom-1000.webp" alt="" data-decorative width="1000" height="500" loading="lazy" decoding="async">
               <h3>Institutional advising</h3>
               <p class="engagement__for">For school leaders and student affairs teams</p>
             </div>
@@ -122,8 +128,9 @@
             </div>
             <a class="engagement__cta" href="#contact" data-interest="Institutional advising">Discuss advising <span aria-hidden="true">→</span></a>
           </li>
-          <li class="engagement" id="engagement-educators" data-reveal>
+          <li class="engagement" id="engagement-educators" data-photo="assets/tyler-teaching-640.jpg" data-reveal>
             <div class="engagement__title">
+              <img class="engagement__thumb" src="assets/tyler-teaching-640.jpg" alt="" data-decorative width="640" height="854" loading="lazy" decoding="async">
               <h3>Educator development</h3>
               <p class="engagement__for">For faculty, staff and mentors</p>
             </div>
@@ -137,8 +144,9 @@
             </div>
             <a class="engagement__cta" href="#contact" data-interest="Educator development">Discuss development <span aria-hidden="true">→</span></a>
           </li>
-          <li class="engagement" id="engagement-formation" data-reveal>
+          <li class="engagement" id="engagement-formation" data-photo="assets/education-900.jpg" data-reveal>
             <div class="engagement__title">
+              <img class="engagement__thumb" src="assets/education-900.jpg" alt="" data-decorative width="900" height="450" loading="lazy" decoding="async">
               <h3>Student formation</h3>
               <p class="engagement__for">For student development and athletics teams</p>
             </div>
@@ -152,8 +160,9 @@
             </div>
             <a class="engagement__cta" href="#contact" data-interest="Student formation">Discuss formation <span aria-hidden="true">→</span></a>
           </li>
-          <li class="engagement" id="engagement-speaking" data-reveal>
+          <li class="engagement" id="engagement-speaking" data-photo="assets/portrait-480.jpg" data-reveal>
             <div class="engagement__title">
+              <img class="engagement__thumb" src="assets/portrait-480.jpg" alt="" data-decorative width="480" height="480" loading="lazy" decoding="async">
               <h3>Speaking or a workshop</h3>
               <p class="engagement__for">For conferences, campuses and school communities</p>
             </div>
@@ -168,6 +177,7 @@
             <a class="engagement__cta" href="#contact" data-interest="Speaking or a workshop">Discuss speaking <span aria-hidden="true">→</span></a>
           </li>
         </ol>
+        <div class="cursor-photo" aria-hidden="true"><img src="assets/portrait-480.jpg" alt="" data-decorative loading="lazy" width="480" height="600"></div>
         <div class="steps" data-reveal>
           <h3>How an engagement takes shape</h3>
           <ol>
@@ -185,14 +195,20 @@
           <p class="eyebrow">The approach</p>
           <h2 id="approach-title">Character grows through <em>practice.</em></h2>
           <p class="lede">Good intentions need a place in daily life. Begin with a real experience, reflect on the choice it presents, and commit to one concrete action.</p>
-          <ol class="loop" aria-label="The practice cycle">
-            <li>Notice</li>
-            <li>Name</li>
-            <li>Reflect</li>
-            <li>Practice</li>
-            <li>Return</li>
-          </ol>
-          <p class="loop__note">Then the cycle starts again with the next experience.</p>
+          <figure class="cycle" id="cycle">
+            <svg viewBox="-100 -40 600 470" role="img" aria-labelledby="cycle-title">
+              <title id="cycle-title">The practice cycle: 1 Notice, 2 Name, 3 Reflect, 4 Practice, 5 Return, and then begin again.</title>
+              <circle class="cycle__track" cx="200" cy="200" r="160"/>
+              <circle class="cycle__draw" cx="200" cy="200" r="160" pathLength="1" transform="rotate(-90 200 200)"/>
+              <g class="cycle__node" style="--i:0"><circle cx="200" cy="40" r="22"/><text class="cycle__num" x="200" y="48">1</text><text class="cycle__label" x="200" y="-6">Notice</text></g>
+              <g class="cycle__node" style="--i:1"><circle cx="352" cy="151" r="22"/><text class="cycle__num" x="352" y="159">2</text><text class="cycle__label cycle__label--start" x="386" y="160">Name</text></g>
+              <g class="cycle__node" style="--i:2"><circle cx="294" cy="329" r="22"/><text class="cycle__num" x="294" y="337">3</text><text class="cycle__label" x="300" y="392">Reflect</text></g>
+              <g class="cycle__node" style="--i:3"><circle cx="106" cy="329" r="22"/><text class="cycle__num" x="106" y="337">4</text><text class="cycle__label" x="100" y="392">Practice</text></g>
+              <g class="cycle__node" style="--i:4"><circle cx="48" cy="151" r="22"/><text class="cycle__num" x="48" y="159">5</text><text class="cycle__label cycle__label--end" x="14" y="160">Return</text></g>
+              <text class="cycle__centre" x="200" y="196">then</text>
+              <text class="cycle__centre" x="200" y="226">begin again</text>
+            </svg>
+          </figure>
         </div>
         <figure class="approach__photo" data-reveal>
           <div class="approach__frame"><img src="assets/tyler-teaching.jpg" srcset="assets/tyler-teaching-640.jpg 640w, assets/tyler-teaching.jpg 1108w" sizes="(min-width: 60rem) 28rem, 100vw" alt="Tyler Shephard standing at the front of a classroom, speaking with high school students seated at tables" width="1108" height="1478" loading="lazy" decoding="async"></div>
@@ -208,80 +224,75 @@
             <p class="eyebrow">A program example at Benedictine College</p>
             <h2 id="framework-title">Character Beyond Competition</h2>
           </div>
-          <p>A 15-week coaching pathway for freshman student-athletes. Step through the semester to see how one character goal moves from a first commitment to a plan that outlasts the season.</p>
+          <p>A 15-week coaching pathway for freshman student-athletes. Scroll through the semester to see how one character goal moves from a first commitment to a plan that outlasts the season.</p>
         </div>
 
-        <div class="semester" id="semester" data-phase="0">
-          <div class="semester__scale" aria-hidden="true">
-            <ol class="weeks">
-              <li data-week-phase="0"><span>1</span></li><li data-week-phase="0"><span>2</span></li><li data-week-phase="0"><span>3</span></li>
-              <li data-week-phase="1"><span>4</span></li><li data-week-phase="1"><span>5</span></li><li data-week-phase="1"><span>6</span></li><li data-week-phase="1"><span>7</span></li><li data-week-phase="1"><span>8</span></li><li data-week-phase="1"><span>9</span></li>
-              <li data-week-phase="2"><span>10</span></li><li data-week-phase="2"><span>11</span></li><li data-week-phase="2"><span>12</span></li>
-              <li data-week-phase="3"><span>13</span></li><li data-week-phase="3"><span>14</span></li><li data-week-phase="3"><span>15</span></li>
-            </ol>
-            <div class="weeks__marker"></div>
-          </div>
-
-          <div class="phase-tabs" role="tablist" aria-label="Phases of the 15-week pathway">
-            <button type="button" role="tab" id="tab-foundations" aria-controls="phase-foundations" aria-selected="true"><span>Weeks 1 to 3</span>Foundations and identity</button>
-            <button type="button" role="tab" id="tab-practice" aria-controls="phase-practice" aria-selected="false" tabindex="-1"><span>Weeks 4 to 9</span>Strategies in practice</button>
-            <button type="button" role="tab" id="tab-deepening" aria-controls="phase-deepening" aria-selected="false" tabindex="-1"><span>Weeks 10 to 12</span>Deepening</button>
-            <button type="button" role="tab" id="tab-consolidation" aria-controls="phase-consolidation" aria-selected="false" tabindex="-1"><span>Weeks 13 to 15</span>Consolidation</button>
-          </div>
-
-          <div class="phases">
-            <article class="phase" id="phase-foundations" role="tabpanel" aria-labelledby="tab-foundations" tabindex="0">
-              <p class="phase__weeks">Weeks 1 to 3 <span>Foundations and identity</span></p>
-              <div class="phase__main">
-                <h3>Begin with who you want to become.</h3>
-                <p>Name the character qualities you want to develop, choose a trusted accountability partner, and identify an example worth following.</p>
-              </div>
-              <div class="phase__milestone">
-                <h4>Milestone</h4>
-                <p>A written character goal, an accountability relationship, and one practice to begin.</p>
-              </div>
-            </article>
-            <article class="phase" id="phase-practice" role="tabpanel" aria-labelledby="tab-practice" tabindex="0">
-              <p class="phase__weeks">Weeks 4 to 9 <span>Strategies in practice</span></p>
-              <div class="phase__main">
-                <h3>Turn intention into action.</h3>
-                <p>Work through difficult conversations, recognize pressure points, and revisit habits. Honest feedback and reflection turn each experience into a revised plan.</p>
-              </div>
-              <div class="phase__milestone">
-                <h4>Milestone</h4>
-                <p>A revised practice plan for one recurring pressure point.</p>
-              </div>
-            </article>
-            <article class="phase" id="phase-deepening" role="tabpanel" aria-labelledby="tab-deepening" tabindex="0">
-              <p class="phase__weeks">Weeks 10 to 12 <span>Deepening</span></p>
-              <div class="phase__main">
-                <h3>Carry character across contexts.</h3>
-                <p>Consider how you show up in competition, academics, friendships, and moments without an audience. Examine how you receive correction and keep commitments.</p>
-              </div>
-              <div class="phase__milestone">
-                <h4>Milestone</h4>
-                <p>A clearer understanding of character under pressure and without an audience.</p>
-              </div>
-            </article>
-            <article class="phase" id="phase-consolidation" role="tabpanel" aria-labelledby="tab-consolidation" tabindex="0">
-              <p class="phase__weeks">Weeks 13 to 15 <span>Consolidation</span></p>
-              <div class="phase__main">
-                <h3>Take growth beyond the semester.</h3>
-                <p>Think about the example you set for others, rehearse responses to future challenges, and reflect on progress that still needs attention.</p>
-              </div>
-              <div class="phase__milestone">
-                <h4>Milestone</h4>
-                <p>A personal character statement and a forward plan for the next season of life.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="semester__controls">
-            <button type="button" class="step-button" data-phase-step="-1"><span aria-hidden="true">←</span> Previous phase</button>
-            <p class="semester__status" aria-live="polite">Phase 1 of 4</p>
-            <button type="button" class="step-button" data-phase-step="1">Next phase <span aria-hidden="true">→</span></button>
-          </div>
-        </div>
+        <ol class="stack" id="stack" aria-label="Four phases of the 15-week pathway">
+          <li class="card" id="phase-foundations" style="--i:0">
+            <div class="card__head">
+              <p class="card__count">Phase 1 of 4</p>
+              <p class="card__weeks">Weeks 1 to 3</p>
+              <p class="card__name">Foundations and identity</p>
+              <div class="card__bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="card__main">
+              <h3>Begin with who you want to become.</h3>
+              <p>Name the character qualities you want to develop, choose a trusted accountability partner, and identify an example worth following.</p>
+            </div>
+            <div class="card__milestone">
+              <h4>Milestone</h4>
+              <p>A written character goal, an accountability relationship, and one practice to begin.</p>
+            </div>
+          </li>
+          <li class="card" id="phase-practice" style="--i:1">
+            <div class="card__head">
+              <p class="card__count">Phase 2 of 4</p>
+              <p class="card__weeks">Weeks 4 to 9</p>
+              <p class="card__name">Strategies in practice</p>
+              <div class="card__bar" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="card__main">
+              <h3>Turn intention into action.</h3>
+              <p>Work through difficult conversations, recognize pressure points, and revisit habits. Honest feedback and reflection turn each experience into a revised plan.</p>
+            </div>
+            <div class="card__milestone">
+              <h4>Milestone</h4>
+              <p>A revised practice plan for one recurring pressure point.</p>
+            </div>
+          </li>
+          <li class="card" id="phase-deepening" style="--i:2">
+            <div class="card__head">
+              <p class="card__count">Phase 3 of 4</p>
+              <p class="card__weeks">Weeks 10 to 12</p>
+              <p class="card__name">Deepening</p>
+              <div class="card__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="card__main">
+              <h3>Carry character across contexts.</h3>
+              <p>Consider how you show up in competition, academics, friendships, and moments without an audience. Examine how you receive correction and keep commitments.</p>
+            </div>
+            <div class="card__milestone">
+              <h4>Milestone</h4>
+              <p>A clearer understanding of character under pressure and without an audience.</p>
+            </div>
+          </li>
+          <li class="card" id="phase-consolidation" style="--i:3">
+            <div class="card__head">
+              <p class="card__count">Phase 4 of 4</p>
+              <p class="card__weeks">Weeks 13 to 15</p>
+              <p class="card__name">Consolidation</p>
+              <div class="card__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            </div>
+            <div class="card__main">
+              <h3>Take growth beyond the semester.</h3>
+              <p>Think about the example you set for others, rehearse responses to future challenges, and reflect on progress that still needs attention.</p>
+            </div>
+            <div class="card__milestone">
+              <h4>Milestone</h4>
+              <p>A personal character statement and a forward plan for the next season of life.</p>
+            </div>
+          </li>
+        </ol>
 
         <div class="framework__foot" data-reveal>
           <p class="fine">Program framework: Center for Human Flourishing, Benedictine College. It is shown as an example of institutional work. Independent use and adaptation are discussed separately.</p>
@@ -296,16 +307,36 @@
           <h2 id="evidence-title">The institutional work behind the approach.</h2>
           <p>Everything here links to its source at Benedictine College, so you can read it in the college’s own words.</p>
         </div>
+        <div class="strip" id="strip" data-reveal>
+          <figure class="strip__panel is-open">
+            <img src="assets/tyler-classroom-1000.webp" alt="" data-decorative width="1000" height="500" loading="lazy" decoding="async" style="--pos: 55% 30%">
+            <button type="button" class="strip__toggle" aria-expanded="true" aria-controls="strip-1"><span>In the classroom</span></button>
+            <figcaption id="strip-1">Tyler teaching at Benedictine College. Photograph supplied for this website.</figcaption>
+          </figure>
+          <figure class="strip__panel">
+            <img src="assets/tyler-teaching-640.jpg" alt="" data-decorative width="640" height="854" loading="lazy" decoding="async" style="--pos: 85% 40%">
+            <button type="button" class="strip__toggle" aria-expanded="false" aria-controls="strip-2"><span>Upward Bound</span></button>
+            <figcaption id="strip-2">With high school students in Saint Louis University’s Upward Bound program. Photo from Tyler’s LinkedIn.</figcaption>
+          </figure>
+          <figure class="strip__panel">
+            <img src="assets/education-900.jpg" alt="" data-decorative width="900" height="450" loading="lazy" decoding="async" style="--pos: 50% 40%">
+            <button type="button" class="strip__toggle" aria-expanded="false" aria-controls="strip-3"><span>Freedom Fellows</span></button>
+            <figcaption id="strip-3">Benedictine College students. Still from the college’s Freedom Fellows material.</figcaption>
+          </figure>
+          <figure class="strip__panel">
+            <img src="assets/portrait-480.jpg" alt="" data-decorative width="480" height="480" loading="lazy" decoding="async" style="--pos: 50% 25%">
+            <button type="button" class="strip__toggle" aria-expanded="false" aria-controls="strip-4"><span>Tyler Shephard</span></button>
+            <figcaption id="strip-4">Portrait from Tyler’s official Benedictine College profile.</figcaption>
+          </figure>
+        </div>
         <div class="evidence__grid">
           <article class="film" data-reveal>
-            <button class="film__poster" type="button" data-video-open aria-haspopup="dialog">
-              <img src="assets/education.jpg" srcset="assets/education-900.jpg 900w, assets/education.jpg 1800w" sizes="(min-width: 60rem) 44rem, 100vw" alt="Three Benedictine College students laughing together outside the School of Business" width="1800" height="900" loading="lazy" decoding="async">
-              <span class="film__play"><span class="film__play-icon" aria-hidden="true"></span>Play the official Freedom Fellows film</span>
-            </button>
+
             <div class="film__caption">
               <p class="tag">Film · Benedictine College</p>
               <h3>Freedom Fellows</h3>
               <p>The college’s film about its fellowship program and its focus on leadership, mentorship and service. Playing it loads Vimeo’s player.</p>
+              <button class="film__button" type="button" data-video-open aria-haspopup="dialog"><span class="film__play-icon" aria-hidden="true"></span>Play the official film</button>
               <a class="link-arrow" href="https://www.benedictine.edu/academics/programs-distinction/freedom" target="_blank" rel="noopener noreferrer">Freedom Fellows program page <span aria-hidden="true">↗</span></a>
             </div>
           </article>
@@ -432,7 +463,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="site-footer__top">
-        <p class="site-footer__name">Tyler Shephard <span>Ed.D., MBA</span></p>
+        <p class="site-footer__name"><svg class="mark mark--footer" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path class="mark__arch" d="M5 46V21a15 15 0 0 1 30 0v25z" pathLength="1"/><path class="mark__base" d="M1 46h38" pathLength="1"/><text class="mark__letters" x="20" y="38">TS</text></svg>Tyler Shephard <span>Ed.D., MBA</span></p>
         <p>Character formation, student belonging and whole-person education for schools and universities.</p>
         <a class="link-arrow link-arrow--light" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>

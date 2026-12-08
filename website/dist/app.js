@@ -1,5 +1,5 @@
 // Progressive enhancement only. Without this file every section, all four
-// phases, the download and the college contact link still work.
+// phases, every photo caption, the download and the college contact link still work.
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -63,49 +63,92 @@
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
-  // ---- 15-week pathway: tabs following the WAI-ARIA tabs pattern ----
-  const semester = $('#semester');
-  if (semester) {
-    const tabs = $$('[role="tab"]', semester);
-    const panels = tabs.map((tab) => $(`#${tab.getAttribute('aria-controls')}`));
-    const weeks = $$('.weeks li', semester);
-    const status = $('.semester__status', semester);
-    const [previous, next] = $$('[data-phase-step]', semester);
-    const spans = [[0, 3], [3, 6], [9, 3], [12, 3]];
-    let current = 0;
+  // ---- Scroll-linked effects: only with motion allowed ----
+  const motionOK = !reducedMotion.matches;
+  if (motionOK) root.classList.add('motion');
+  const clamp = (n) => Math.max(0, Math.min(1, n));
 
-    const select = (index, { focus = false, announce = true } = {}) => {
-      current = Math.max(0, Math.min(tabs.length - 1, index));
-      tabs.forEach((tab, i) => {
-        const selected = i === current;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[i].hidden = !selected;
-        panels[i].classList.toggle('is-entering', selected && announce);
-      });
-      weeks.forEach((week) => week.classList.toggle('is-active', Number(week.dataset.weekPhase) === current));
-      semester.dataset.phase = String(current);
-      semester.style.setProperty('--start', String(spans[current][0]));
-      semester.style.setProperty('--span', String(spans[current][1]));
-      previous.disabled = current === 0;
-      next.disabled = current === tabs.length - 1;
-      if (announce) status.textContent = `Phase ${current + 1} of ${tabs.length}`;
-      if (focus) tabs[current].focus();
-    };
-
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i));
-      tab.addEventListener('keydown', (event) => {
-        const moves = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 };
-        if (!(event.key in moves)) return;
-        event.preventDefault();
-        select((moves[event.key] + tabs.length) % tabs.length, { focus: true });
-      });
+  const shrink = $('#shrink');
+  const cards = $$('#stack .card');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    if (shrink) {
+      const rect = shrink.getBoundingClientRect();
+      const travel = shrink.offsetHeight - (window.innerHeight - 64);
+      shrink.style.setProperty('--p', clamp(-rect.top / Math.max(travel, 1)).toFixed(3));
+    }
+    // Each phase card recedes slightly as the next one slides over it.
+    cards.forEach((card, i) => {
+      const nextCard = cards[i + 1];
+      if (!nextCard) return;
+      const gap = nextCard.getBoundingClientRect().top - card.getBoundingClientRect().top;
+      card.style.setProperty('--cover', clamp(1 - gap / card.offsetHeight).toFixed(3));
     });
-    weeks.forEach((week) => week.addEventListener('click', () => select(Number(week.dataset.weekPhase))));
-    previous.addEventListener('click', () => select(current - 1));
-    next.addEventListener('click', () => select(current + 1));
-    select(0, { announce: false });
+  };
+  if (motionOK) {
+    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    onScroll();
+  }
+
+  // ---- Engagement rows: a photo follows the pointer on hover ----
+  const cursorPhoto = $('.cursor-photo');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (cursorPhoto && motionOK) {
+    const img = $('img', cursorPhoto);
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const follow = () => {
+      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+      cursorPhoto.style.setProperty('--x', `${x}px`);
+      cursorPhoto.style.setProperty('--y', `${y}px`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(follow) : 0;
+    };
+    $$('.engagement[data-photo]').forEach((row) => {
+      row.addEventListener('pointerenter', (event) => {
+        if (!finePointer.matches) return;
+        img.src = row.dataset.photo;
+        tx = x = event.clientX + 32; ty = y = event.clientY - 140;
+        follow();
+        cursorPhoto.classList.add('is-on');
+      });
+      row.addEventListener('pointermove', (event) => {
+        tx = event.clientX + 32; ty = event.clientY - 140;
+        if (!raf) raf = requestAnimationFrame(follow);
+      });
+      row.addEventListener('pointerleave', () => cursorPhoto.classList.remove('is-on'));
+    });
+  }
+
+  // ---- Practice cycle draws itself once it is in view ----
+  const cycle = $('#cycle');
+  if (cycle) {
+    if ('IntersectionObserver' in window && motionOK) {
+      new IntersectionObserver((entries, observer) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          cycle.classList.add('is-drawn');
+          observer.disconnect();
+        }
+      }, { threshold: 0.4 }).observe(cycle);
+    } else cycle.classList.add('is-drawn');
+  }
+
+  // ---- Photo strip: one panel open at a time ----
+  const strip = $('#strip');
+  if (strip) {
+    const panels = $$('.strip__panel', strip);
+    const open = (panel) => panels.forEach((p) => {
+      const isOpen = p === panel;
+      p.classList.toggle('is-open', isOpen);
+      $('.strip__toggle', p).setAttribute('aria-expanded', String(isOpen));
+    });
+    panels.forEach((panel) => {
+      const toggle = $('.strip__toggle', panel);
+      toggle.addEventListener('click', () => open(panel));
+      toggle.addEventListener('focus', () => open(panel));
+      panel.addEventListener('pointerenter', () => { if (finePointer.matches) open(panel); });
+    });
   }
 
   // ---- Engagement links preselect the inquiry topic ----

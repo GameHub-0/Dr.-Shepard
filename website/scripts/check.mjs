@@ -19,7 +19,8 @@ const js = await readFile(new URL('app.js',root),'utf8');
 if (/localStorage|sessionStorage|fetch\(/.test(js)) problems.push('Unexpected data persistence or submission');
 // Protect accessible media and the performance budget as content evolves.
 for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
-  if (!/\balt="[^"]+"/.test(img)) problems.push('Image needs descriptive alternative text');
+  // Repeat appearances of a photo already described elsewhere are marked decorative.
+  if (!/\balt="[^"]+"/.test(img) && !/\balt="" data-decorative\b/.test(img)) problems.push('Image needs descriptive alternative text or an explicit decorative marker');
   if (!/\bwidth="\d+"/.test(img) || !/\bheight="\d+"/.test(img)) problems.push('Image needs intrinsic dimensions');
 }
 if (/<iframe\b/.test(html)) problems.push('Video must remain opt-in rather than loading an iframe on first view');
@@ -27,11 +28,12 @@ const options = [...html.matchAll(/<option>([^<]+)<\/option>/g)].map(m => m[1]);
 for (const [,interest] of html.matchAll(/data-interest="([^"]+)"/g)) {
   if (!options.includes(interest)) problems.push(`Engagement has no inquiry option: ${interest}`);
 }
-// The pathway must stay readable without JavaScript and keep a valid tabs structure with it.
-const tabs = [...html.matchAll(/role="tab"[^>]*aria-controls="([^"]+)"/g)].map(m => m[1]);
-if (tabs.length !== 4) problems.push('Expected four pathway phase tabs');
-for (const id of tabs) if (!new RegExp(`id="${id}" role="tabpanel"`).test(html)) problems.push(`Tab has no panel: ${id}`);
-if (/<article class="phase"[^>]*\bhidden\b/.test(html)) problems.push('Phases must be visible without JavaScript');
+// The pathway must stay readable without JavaScript: four phase cards, none hidden.
+const cards = [...html.matchAll(/<li class="card" id="(phase-[a-z]+)"/g)];
+if (cards.length !== 4) problems.push('Expected four pathway phase cards');
+if (/<li class="card"[^>]*\bhidden\b/.test(html)) problems.push('Phases must be visible without JavaScript');
+// The logo is a made-up mark and must stay decorative next to the real name.
+if (!/<svg class="mark mark--header"[^>]*aria-hidden="true"/.test(html)) problems.push('Logo mark should be decorative');
 if (!html.includes('It has not been sent.')) problems.push('Prepared inquiry must state that it has not been sent');
 if (/[\u2014\u2013]/.test(html)) problems.push('Visible copy should not use em or en dashes');
 let assetBytes = 0;
@@ -46,4 +48,4 @@ for (const name of ['index.html','styles.css','app.js']) {
 if (codeGzipBytes > 32_000) problems.push('Compressed HTML/CSS/JS exceeds the 32 KB budget');
 console.log(`Media: ${assetBytes} bytes; HTML/CSS/JS gzip: ${codeGzipBytes} bytes.`);
 if (problems.length) { console.error(problems.join('\n')); process.exitCode=1; }
-else console.log(`Passed: unique IDs, one h1, internal links, local assets, safe no-JS inquiry, no persistence, image descriptions/dimensions, engagement routing, pathway tabs, not-sent notice, opt-in video, size budgets, and link-sharing indexing policy (${resolve(fileURLToPath(root))}).`);
+else console.log(`Passed: unique IDs, one h1, internal links, local assets, safe no-JS inquiry, no persistence, image descriptions/dimensions, engagement routing, pathway cards, decorative logo, not-sent notice, opt-in video, size budgets, and link-sharing indexing policy (${resolve(fileURLToPath(root))}).`);

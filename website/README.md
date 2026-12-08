@@ -18,7 +18,7 @@ The local preview is http://127.0.0.1:4173. All deployable files live in `dist/`
 
 - `dist/index.html`: semantic content, engagement descriptions, the four pathway phases, source links, and the film dialog.
 - `dist/styles.css`: design tokens (forest, bone, amber), responsive layout, and motion.
-- `dist/app.js`: menu disclosure, pathway tabs, reveal on scroll, opt-in film, and local inquiry drafting.
+- `dist/app.js`: menu disclosure, reveal on scroll, the scroll and hover effects (shrinking photo, stacking pathway cards, pointer photos, practice cycle, photo strip), opt-in film, and local inquiry drafting. All motion is skipped under reduced motion.
 - `dist/assets/`: bundled photographs (each with a smaller resized copy for phones), favicon, and the speaker bio.
 - `.openai/hosting.json`: identity of the existing live Sites project. Unchanged on this branch.
 - `docs/`: design rationale, provenance, and verification notes.
@@ -33,7 +33,7 @@ Vimeo loads only after the visitor presses play, and the player is removed when 
 
 ## Release checks
 
-`npm run check` validates syntax, anchors, assets, alternative text, image dimensions, engagement-to-inquiry routing, the pathway tab structure, the no-JavaScript safeguards, the not-sent notice, opt-in video, dash-free copy, and size budgets. GitHub Actions runs the same command for website pushes and pull requests. Manual evidence is in `docs/VERIFICATION.md`.
+`npm run check` validates syntax, anchors, assets, alternative text, image dimensions, engagement-to-inquiry routing, the four pathway cards, the decorative logo, the no-JavaScript safeguards, the not-sent notice, opt-in video, dash-free copy, and size budgets. GitHub Actions runs the same command for website pushes and pull requests. Manual evidence is in `docs/VERIFICATION.md`.
 
 Before publishing a source change, run the checks and review the affected desktop and phone views. To roll back, redeploy the previous saved version; do not rewrite Git history. Deployment credentials must stay in memory and be passed only through the helper's stdin.
 
