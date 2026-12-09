@@ -85,14 +85,13 @@
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
-      <div class="doorway" id="doorway">
-        <div class="doorway__stick">
-          <figure class="doorway__media">
-            <img src="assets/tyler-classroom.webp" srcset="assets/tyler-classroom-1000.webp 1000w, assets/tyler-classroom.webp 2000w" sizes="100vw" alt="Tyler Shephard standing at a lectern in front of a whiteboard, smiling at students seated around classroom tables" width="2000" height="1000" loading="lazy" decoding="async">
-            <figcaption>Tyler teaching. Photograph supplied for this website.</figcaption>
-          </figure>
+      <figure class="wrap about__photo" id="about-photo" data-reveal>
+        <div class="about__frame">
+        <span class="about__wipe" aria-hidden="true"></span>
+        <img src="assets/tyler-classroom.webp" srcset="assets/tyler-classroom-1000.webp 1000w, assets/tyler-classroom.webp 2000w" sizes="(min-width: 80rem) 80rem, 100vw" alt="Tyler Shephard standing at a lectern in front of a whiteboard, smiling at students seated around classroom tables" width="2000" height="1000" loading="lazy" decoding="async">
         </div>
-      </div>
+        <figcaption>Tyler teaching. Photograph supplied for this website.</figcaption>
+      </figure>
       <div class="wrap about__grid">
         <div class="about__copy" data-reveal>
           <p class="eyebrow">About Tyler</p>
@@ -123,20 +122,17 @@
           </div>
           <p>Pick the conversation closest to your need. Each one is a starting point: scope, deliverables, availability and fees are agreed directly with Tyler.</p>
         </div>
-        <div class="engage">
-          <div class="engage__media" aria-hidden="true">
-            <div class="engage__frame">
-            <img src="assets/tyler-classroom-1000.webp" alt="" data-decorative width="1000" height="500" loading="lazy" decoding="async" data-for="engagement-advising" style="--pos: 55% 30%" class="is-active">
-            <img src="assets/tyler-teaching-640.jpg" alt="" data-decorative width="640" height="854" loading="lazy" decoding="async" data-for="engagement-educators" style="--pos: 86% 42%">
-            <img src="assets/education-900.jpg" alt="" data-decorative width="900" height="450" loading="lazy" decoding="async" data-for="engagement-formation" style="--pos: 50% 40%">
-            <img src="assets/portrait-480.jpg" alt="" data-decorative width="480" height="480" loading="lazy" decoding="async" data-for="engagement-speaking" style="--pos: 50% 28%">
-            </div>
-            <p class="engage__count"><span id="engage-now">I</span><span>of IV</span></p>
+      </div>
+      <div class="htrack" id="engage-pin">
+        <div class="htrack__stage">
+          <div class="htrack__bar" aria-hidden="true">
+            <p class="htrack__count"><span id="engage-now">I</span> of IV</p>
+            <div class="htrack__progress"><i></i><i></i><i></i><i></i></div>
           </div>
-          <ol class="engagement-list">
-          <li class="engagement" id="engagement-advising" data-photo="assets/tyler-classroom-1000.webp">
+          <ol class="engagement-list" id="engagement-list">
+          <li class="engagement" id="engagement-advising" data-page data-photo="assets/tyler-classroom-1000.webp">
             <div class="engagement__title">
-              <img class="engagement__thumb" src="assets/tyler-classroom-1000.webp" alt="" data-decorative width="1000" height="500" loading="lazy" decoding="async">
+              <img class="engagement__thumb" style="--pos: 55% 30%" src="assets/tyler-classroom-1000.webp" alt="" data-decorative width="1000" height="500" loading="lazy" decoding="async">
               <h3>Institutional advising</h3>
               <p class="engagement__for">For school leaders and student affairs teams</p>
             </div>
@@ -150,9 +146,9 @@
             </div>
             <a class="engagement__cta" href="#contact" data-interest="Institutional advising">Discuss advising <span aria-hidden="true">→</span></a>
           </li>
-          <li class="engagement" id="engagement-educators" data-photo="assets/tyler-teaching-640.jpg">
+          <li class="engagement" id="engagement-educators" data-page data-photo="assets/tyler-teaching-640.jpg">
             <div class="engagement__title">
-              <img class="engagement__thumb" src="assets/tyler-teaching-640.jpg" alt="" data-decorative width="640" height="854" loading="lazy" decoding="async">
+              <img class="engagement__thumb" style="--pos: 86% 42%" src="assets/tyler-teaching-640.jpg" alt="" data-decorative width="640" height="854" loading="lazy" decoding="async">
               <h3>Educator development</h3>
               <p class="engagement__for">For faculty, staff and mentors</p>
             </div>
@@ -166,9 +162,9 @@
             </div>
             <a class="engagement__cta" href="#contact" data-interest="Educator development">Discuss development <span aria-hidden="true">→</span></a>
           </li>
-          <li class="engagement" id="engagement-formation" data-photo="assets/education-900.jpg">
+          <li class="engagement" id="engagement-formation" data-page data-photo="assets/education-900.jpg">
             <div class="engagement__title">
-              <img class="engagement__thumb" src="assets/education-900.jpg" alt="" data-decorative width="900" height="450" loading="lazy" decoding="async">
+              <img class="engagement__thumb" style="--pos: 50% 40%" src="assets/education-900.jpg" alt="" data-decorative width="900" height="450" loading="lazy" decoding="async">
               <h3>Student formation</h3>
               <p class="engagement__for">For student development and athletics teams</p>
             </div>
@@ -182,9 +178,9 @@
             </div>
             <a class="engagement__cta" href="#contact" data-interest="Student formation">Discuss formation <span aria-hidden="true">→</span></a>
           </li>
-          <li class="engagement" id="engagement-speaking" data-photo="assets/portrait-480.jpg">
+          <li class="engagement" id="engagement-speaking" data-page data-photo="assets/portrait-480.jpg">
             <div class="engagement__title">
-              <img class="engagement__thumb" src="assets/portrait-480.jpg" alt="" data-decorative width="480" height="480" loading="lazy" decoding="async">
+              <img class="engagement__thumb" style="--pos: 50% 28%" src="assets/portrait-480.jpg" alt="" data-decorative width="480" height="480" loading="lazy" decoding="async">
               <h3>Speaking or a workshop</h3>
               <p class="engagement__for">For conferences, campuses and school communities</p>
             </div>
@@ -200,6 +196,8 @@
           </li>
           </ol>
         </div>
+      </div>
+      <div class="wrap">
         <div class="steps" data-reveal>
           <h3>How an engagement takes shape</h3>
           <ol>

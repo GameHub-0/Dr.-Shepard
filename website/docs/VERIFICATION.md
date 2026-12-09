@@ -12,8 +12,8 @@ Checked December 8, 2026 against the local server (`npm start`) in a Chromium-ba
 |---|---|
 | Layout at 375, 768 and 1440 px | No horizontal overflow. Screenshots in `docs/screenshots/`. |
 | Curtain and hero | Keystone draws, curtain lifts after about 1.3 s; headline lines rise, red stroke draws, portrait unveils, keystone drops. |
-| Doorway | At 1440 by 900 the classroom photo opens from an arch around Tyler to full width (`--p` 0 to 1). At 375 and 768 (portrait) it is a plain image with caption. |
-| Engagements | At 1440 the arch frame switches photo and numeral with the row in view, on hover and on focus. At 375 inline photos show. |
+| Classroom photo | Red panel sweeps across and reveals the photo at 1440 and 375; the photo drifts with scroll. |
+| Engagements | At 1440 by 900 the four pages travel sideways (3,424 px of travel), the numeral reads I to IV and the bar fills. Pressing Tab through the four "Discuss" links moves the track to each page. At 768 and 375 they are a vertical list with photos. |
 | Approach | Manifesto words light in order. At 1440 the cycle pins and steps through all five with the ring drawing; at 375 it draws in place and ends on "then begin again". |
 | Framework | At 1440 the four phases move sideways (1,376 px of travel), the ruler fills and reads "Week 1 to 15 of 15", the current phase is outlined. At 375 and 768 they are a vertical list. |
 | Film | Frame settles to full size. Play opens the dialog with the Vimeo iframe; Close removes it and returns focus to the film button. |

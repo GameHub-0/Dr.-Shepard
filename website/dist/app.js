@@ -62,32 +62,6 @@
     revealItems.forEach((item) => reveal.observe(item));
   } else revealItems.forEach((item) => item.classList.add('is-visible'));
 
-  // ---- Engagements: the photo panel follows the row in view, or the row hovered or focused ----
-  const rows = $$('.engagement[data-photo]');
-  const frames = $$('.engage__frame img');
-  const engageNow = $('#engage-now');
-  let activeRow = -1;
-  const setRow = (index) => {
-    if (index === activeRow || index < 0) return;
-    activeRow = index;
-    rows.forEach((row, i) => row.classList.toggle('is-active', i === index));
-    frames.forEach((img) => img.classList.toggle('is-active', img.dataset.for === rows[index].id));
-    if (engageNow) engageNow.textContent = ROMAN[index];
-  };
-  if (rows.length) {
-    setRow(0);
-    rows.forEach((row, i) => {
-      row.addEventListener('pointerenter', () => { if (finePointer.matches) setRow(i); });
-      row.addEventListener('focusin', () => setRow(i));
-    });
-    if ('IntersectionObserver' in window) {
-      const rowSpy = new IntersectionObserver((entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setRow(rows.indexOf(entry.target));
-      }, { rootMargin: '-40% 0px -55% 0px' });
-      rows.forEach((row) => rowSpy.observe(row));
-    }
-  }
-
   // ---- Manifesto words (split once; screen readers still read one sentence) ----
   const manifesto = $('#manifesto');
   let words = [];
@@ -122,27 +96,50 @@
   };
   if (cycle && !motion) cycle.classList.add('is-drawn');
 
-  // ---- Framework track ----
-  const trackPin = $('#track-pin');
-  const track = $('#phases');
-  const phases = $$('.phase', track || document);
+  // ---- Horizontal tracks: a pinned stage whose list travels sideways with the scroll ----
+  const makeTrack = (pin, list) => {
+    if (!pin || !list) return null;
+    const t = { pin, list, distance: 0 };
+    t.size = () => {
+      if (motion && wide.matches) {
+        t.distance = Math.max(0, list.scrollWidth - window.innerWidth);
+        pin.style.height = `${t.distance + window.innerHeight}px`;
+      } else {
+        t.distance = 0;
+        pin.style.height = '';
+        list.style.removeProperty('--x');
+      }
+    };
+    t.progress = () => clamp(-pin.getBoundingClientRect().top / Math.max(t.distance, 1));
+    return t;
+  };
+  const phaseTrack = makeTrack($('#track-pin'), $('#phases'));
+  const engageTrack = makeTrack($('#engage-pin'), $('#engagement-list'));
+  const tracks = [phaseTrack, engageTrack].filter(Boolean);
+  const sizeTracks = () => tracks.forEach((t) => t.size());
+  const phases = $$('.phase');
   const weekNow = $('#week-now');
   const ruler = $('.ruler');
-  const sizeTrack = () => {
-    if (!trackPin || !track) return;
-    if (motion && wide.matches) {
-      const distance = Math.max(0, track.scrollWidth - window.innerWidth);
-      trackPin.style.height = `${distance + window.innerHeight}px`;
-      trackPin.dataset.distance = String(distance);
-    } else {
-      trackPin.style.height = '';
-      track.style.removeProperty('--x');
-      trackPin.dataset.distance = '0';
-    }
-  };
+  const pages = $$('[data-page]');
+  const engageNow = $('#engage-now');
+  const segs = $$('.htrack__progress i');
+  // Keyboard: a focused page is brought into view by scrolling the page, not the hidden stage.
+  if (engageTrack) {
+    const stage = engageTrack.pin.firstElementChild;
+    stage.addEventListener('scroll', () => { stage.scrollLeft = 0; });
+    pages.forEach((page, i) => page.addEventListener('focusin', () => {
+      if (!engageTrack.distance) return;
+      requestAnimationFrame(() => {
+        stage.scrollLeft = 0;
+        const top = engageTrack.pin.getBoundingClientRect().top + window.scrollY;
+        const target = top + (engageTrack.distance * i) / Math.max(pages.length - 1, 1);
+        if (Math.abs(window.scrollY - target) > 4) window.scrollTo({ top: target, behavior: 'instant' });
+      });
+    }));
+  }
 
   // ---- One scroll loop for every scroll-linked effect ----
-  const doorway = $('#doorway');
+  const aboutPhoto = $('#about-photo');
   const filmStage = $('#film-stage');
   const hero = $('.hero');
   const seal = $('.seal');
@@ -165,11 +162,7 @@
     if (!motion) return;
 
     if (hero && y < vh * 1.3) { hero.style.setProperty('--hy', y.toFixed(1)); hero.style.setProperty('--hs', clamp(y / vh).toFixed(3)); }
-    if (doorway) {
-      const rect = doorway.getBoundingClientRect();
-      const travel = doorway.offsetHeight - vh;
-      doorway.style.setProperty('--p', clamp(-rect.top / Math.max(travel * 0.8, 1)).toFixed(4));
-    }
+    if (aboutPhoto) aboutPhoto.style.setProperty('--par', progress(aboutPhoto, vh, -aboutPhoto.offsetHeight).toFixed(4));
     if (words.length) {
       const p = progress(manifesto, vh * 0.85, vh * 0.3);
       const lit = Math.round(p * words.length);
@@ -189,26 +182,33 @@
         showStep(p < 0.05 ? -1 : Math.min(STEPS.length, Math.floor(p * STEPS.length)));
       }
     }
-    if (trackPin && Number(trackPin.dataset.distance) > 0) {
-      const rect = trackPin.getBoundingClientRect();
-      const distance = Number(trackPin.dataset.distance);
-      const p = clamp(-rect.top / distance);
-      track.style.setProperty('--x', (p * distance).toFixed(1));
+    if (phaseTrack && phaseTrack.distance) {
+      const p = phaseTrack.progress();
+      phaseTrack.list.style.setProperty('--x', (p * phaseTrack.distance).toFixed(1));
       ruler.style.setProperty('--weeks', p.toFixed(4));
       const week = Math.max(1, Math.ceil(p * 15));
       weekNow.textContent = String(week);
       const current = week <= 3 ? 0 : week <= 9 ? 1 : week <= 12 ? 2 : 3;
       phases.forEach((phase, i) => phase.classList.toggle('is-current', i === current));
     }
+    if (engageTrack && engageTrack.distance) {
+      const p = engageTrack.progress();
+      engageTrack.list.style.setProperty('--x', (p * engageTrack.distance).toFixed(1));
+      const n = pages.length;
+      const current = Math.min(n - 1, Math.round(p * (n - 1)));
+      pages.forEach((page, i) => page.classList.toggle('is-current', i === current));
+      if (engageNow) engageNow.textContent = ROMAN[current];
+      segs.forEach((seg, i) => seg.style.setProperty('--seg', clamp(p * (n - 1) + 1 - i).toFixed(3)));
+    }
     if (filmStage) filmStage.style.setProperty('--f', progress(filmStage, vh, vh * 0.35).toFixed(4));
     if (seal) seal.style.setProperty('--turn', `${(y * 0.08).toFixed(1)}deg`);
   };
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', () => { sizeTrack(); request(); });
-  wide.addEventListener('change', () => { sizeTrack(); request(); });
-  window.addEventListener('load', () => { sizeTrack(); request(); });
-  sizeTrack();
+  window.addEventListener('resize', () => { sizeTracks(); request(); });
+  wide.addEventListener('change', () => { sizeTracks(); request(); });
+  window.addEventListener('load', () => { sizeTracks(); request(); });
+  sizeTracks();
   frame();
 
   // ---- Marquee: drifts steadily and speeds up with scrolling ----

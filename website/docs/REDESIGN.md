@@ -37,8 +37,8 @@ Chaptered editorial grammar. Each effect sits where it explains something.
 |---|---|---|---|
 | Arrival | Curtain | The keystone mark draws itself, the keystone drops in, the curtain lifts (about 1.3 s, once per load) | Introduces the mark and its meaning before anything else |
 | Recognition | Hero | A dark cover. The question is set very large across the full width and *becoming?* crosses in front of Tyler's arch portrait. Lines rise, *becoming?* is wiped in and underlined in red, the arch is unveiled, its outline draws and the keystone drops with a ripple. On wide screens each layer shifts by a different amount with the pointer, and scrolling pulls the headline lines apart. On phones the portrait comes first and the question stays on the first screen | The question is the point of the page; the layering puts Tyler and the question in one image |
-| Credibility | About | The classroom photograph opens out of an arch-shaped doorway to full width as you scroll (wide landscape screens only) | "Stepping into the classroom" before the biography |
-| Relevance | Engagements | A sticky arch frame beside the four options changes photo to match the row you are reading, hovering or focusing; roman numeral counter | Keeps every option readable while giving it a face |
+| Credibility | About | A red panel sweeps across the classroom photograph and reveals it; the photo then drifts slowly inside its frame as you scroll | A deliberate beat before the biography without taking over the page |
+| Relevance | Engagements | The four engagements are pages on a pinned horizontal track: each page pairs its photograph in an arch with the offer; a roman numeral and four-segment bar show progress; keyboard focus moves the track to the focused page (wide landscape screens) | Lets each offer have the whole screen in turn; owner asked for this treatment |
 | Turn | Approach | The approach sentence lights up word by word as it is read; the practice cycle is pinned and advances Notice, Name, Reflect, Practice, Return with the scroll, the ring drawing in red | Reading pace equals practice pace |
 | Peak | Character Beyond Competition | The four phases travel sideways under a 15-week ruler that fills week by week; the current phase is highlighted | A semester is a timeline, so it moves like one |
 | Evidence | Institutional work | Full-width film frame settles from inset to full size; the play disc leans toward the pointer | The only motion picture on the site gets the cinematic treatment |
@@ -47,12 +47,12 @@ Chaptered editorial grammar. Each effect sits where it explains something.
 | Commitment | Contact | Benedictine red ground, magnetic primary button | The one place the colour floods |
 | Close | Footer | Seal ring turns with scroll; the name rises in large type | Signature |
 
-Removed from the earlier version: the pointer-following photo (it covered text), the expanding photo strip (it repeated photos), the stacking cards (replaced by the horizontal semester).
+Removed: the arch "doorway" zoom on the classroom photograph (owner did not like it) and the sticky engagement photo frame. Also removed from the earlier version: the pointer-following photo (it covered text), the expanding photo strip (it repeated photos), the stacking cards (replaced by the horizontal semester).
 
 ## Behaviour by device and preference
 
 - Reduced motion or no JavaScript: no curtain, no pinning, no scroll effects. All content, all four phases and every caption are in the HTML and readable. `boot.js` decides this before first paint.
-- Phones and portrait screens: no doorway (the wide photo would lose Tyler), no pinned cycle or horizontal semester (they become a drawn cycle and a vertical list), engagement photos appear inline.
+- Phones and tablets: no pinned tracks or pinned cycle; the engagements and phases become vertical lists and the cycle draws in place. The classroom wipe still plays.
 - Mouse only: magnetic button and play disc.
 
 ## Type and layout
