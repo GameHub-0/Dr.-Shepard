@@ -1,6 +1,8 @@
 # Dr. Tyler Shephard consulting website
 
-A responsive, dependency-free editorial website for schools, universities, and educators. The visitor can explore proposed consulting areas, interact with the 15-week character formation pathway, play Benedictine College's official Freedom Fellows film, and prepare an inquiry for Tyler's verified contact page.
+A responsive, dependency-free website for schools, universities, and educators. Visitors can read Tyler's background, compare four engagement starting points, step through the 15-week Character Beyond Competition pathway, play Benedictine College's official Freedom Fellows film, download a speaker bio, and draft an inquiry for Tyler's verified college contact form.
+
+This branch (`claude/consulting-redesign`) is a separate redesign of the version on `codex/consulting-website`. It is not deployed to the live Site. See `docs/REDESIGN.md`.
 
 ## Run
 
@@ -10,33 +12,34 @@ npm run check
 npm start
 ```
 
-The local preview is http://127.0.0.1:4173. All deployable files live in `dist/`; no build step, package installation, API key, or database is required.
+The local preview is http://127.0.0.1:4173. All deployable files live in `dist/`. There is no build step, package installation, API key, or database.
 
 ## Edit
 
-- `dist/index.html`: semantic content, proposed service descriptions, source links, and dialogs.
-- `dist/styles.css`: responsive layout and design tokens.
-- `dist/app.js`: navigation, scroll-aware formation timeline, inquiry preparation, opt-in video, and motion.
-- `dist/assets/`: locally bundled photographs and favicon.
-- `.openai/hosting.json`: Sites project identity and static output configuration.
+- `dist/index.html`: semantic content, engagement descriptions, the four pathway phases, source links, and the film dialog.
+- `dist/styles.css`: design tokens (forest, bone, amber), responsive layout, and motion.
+- `dist/boot.js`: sets the `js` and `motion` classes before first paint (motion only when reduced motion is not requested).
+- `dist/app.js`: menu, header, reveals, the scroll effects (doorway photo, engagement frame, manifesto, pinned practice cycle, horizontal semester, film frame, marquee, footer seal), opt-in film, and local inquiry drafting.
+- `dist/assets/`: bundled photographs (each with a smaller resized copy for phones), favicon, and the speaker bio.
+- `.openai/hosting.json`: identity of the existing live Sites project. Unchanged on this branch.
 - `docs/`: design rationale, provenance, and verification notes.
 
 ## Publication and contact
 
-The Site is public to anyone with its link. Search indexing remains disabled, matching the existing link-sharing preference. Institutional roles and real media are attributed; service formats are starting points for a conversation. No fabricated clients, testimonials, prices, or outcome statistics are used.
+Search indexing stays disabled, matching the existing link-sharing preference. Institutional roles and real media are attributed. Service formats are starting points for a conversation. The site uses no fabricated clients, testimonials, prices, quotes, or outcome statistics.
 
-The inquiry form prepares a message locally. It does not send email or persist submissions. Visitors copy the message and use Tyler's verified college contact form. Direct inquiry delivery is pending a confirmed consulting address or booking link and, if needed, an operated backend. Never expose a mail-provider secret in browser JavaScript.
+The inquiry form drafts a message in the browser. It does not send email or store submissions, and the page says so before and after drafting. Visitors copy the message and paste it into Tyler's verified college contact form. Direct delivery needs a confirmed consulting address or booking link and, if a form backend is used, an operated service. Never expose a mail-provider secret in browser JavaScript.
 
-Vimeo is loaded only after the visitor activates the film. Playback depends on Vimeo's availability and embedding policy. All photographs and the downloadable text bio are bundled locally.
+Vimeo loads only after the visitor presses play, and the player is removed when the dialog closes. Playback depends on Vimeo's availability and embedding policy.
 
 ## Release checks
 
-`npm run check` validates syntax, anchors, assets, alternative text, image dimensions, service-to-inquiry routing, no-JavaScript safeguards, opt-in video, and size budgets. GitHub Actions runs the same command for website pushes and pull requests; no dependency installation is needed. Manual visual and interaction evidence is in `docs/VERIFICATION.md`.
+`npm run check` validates syntax, anchors, assets, alternative text, image dimensions, engagement-to-inquiry routing, the four pathway cards, the decorative logo, the no-JavaScript safeguards, the not-sent notice, opt-in video, dash-free copy, and size budgets. GitHub Actions runs the same command for website pushes and pull requests. Manual evidence is in `docs/VERIFICATION.md`.
 
-Before publishing a source change, run checks and review the affected desktop and phone views. Keep the Site's existing audience. Save and deploy the archive produced by the Sites source workflow. To roll back, redeploy the previous saved version; do not rewrite Git history. Deployment credentials must stay in memory and be passed only through the helper's stdin.
+Before publishing a source change, run the checks and review the affected desktop and phone views. To roll back, redeploy the previous saved version; do not rewrite Git history. Deployment credentials must stay in memory and be passed only through the helper's stdin.
 
-Current code uses system fonts and no runtime dependencies. The initial document does not load a third-party player. These are performance measures, not a claimed Lighthouse score or availability guarantee. Production monitoring and direct delivery need their own operating arrangements.
+The page uses system fonts and has no runtime dependencies. These are performance measures, not a claimed Lighthouse score.
 
 ## Repository
 
-Website source lives beside the existing `skills/` collection. The original submodule references and root README are preserved. Relevant design, writing, and engineering skills informed this build; no third-party skill source is copied into the deployable website.
+Website source lives beside the existing `skills/` collection. The submodule references and root README are preserved. No third-party skill source is copied into the deployable website.
