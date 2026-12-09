@@ -18,7 +18,8 @@ The local preview is http://127.0.0.1:4173. All deployable files live in `dist/`
 
 - `dist/index.html`: semantic content, engagement descriptions, the four pathway phases, source links, and the film dialog.
 - `dist/styles.css`: design tokens (forest, bone, amber), responsive layout, and motion.
-- `dist/app.js`: menu disclosure, reveal on scroll, the scroll and hover effects (shrinking photo, stacking pathway cards, pointer photos, practice cycle, photo strip), opt-in film, and local inquiry drafting. All motion is skipped under reduced motion.
+- `dist/boot.js`: sets the `js` and `motion` classes before first paint (motion only when reduced motion is not requested).
+- `dist/app.js`: menu, header, reveals, the scroll effects (doorway photo, engagement frame, manifesto, pinned practice cycle, horizontal semester, film frame, marquee, footer seal), opt-in film, and local inquiry drafting.
 - `dist/assets/`: bundled photographs (each with a smaller resized copy for phones), favicon, and the speaker bio.
 - `.openai/hosting.json`: identity of the existing live Sites project. Unchanged on this branch.
 - `docs/`: design rationale, provenance, and verification notes.

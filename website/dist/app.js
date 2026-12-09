@@ -1,35 +1,41 @@
 // Progressive enhancement only. Without this file every section, all four
-// phases, every photo caption, the download and the college contact link still work.
+// phases, every caption, the download and the college contact link still work.
+// boot.js has already added .js, and .motion when reduced motion is not requested.
 (() => {
   'use strict';
   const root = document.documentElement;
   root.classList.add('js');
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = root.classList.contains('motion');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const wide = window.matchMedia('(min-width: 64rem) and (min-height: 40rem)');
+  const clamp = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
+  const ROMAN = ['I', 'II', 'III', 'IV'];
 
   const year = $('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 
   // ---- Navigation disclosure (small screens) ----
+  const header = $('.site-header');
   const menuButton = $('.menu-button');
   const nav = $('#site-nav');
   const setMenu = (open) => {
     nav.classList.toggle('is-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
     $('.menu-button__label', menuButton).textContent = open ? 'Close' : 'Menu';
+    if (open) header.classList.remove('is-hidden');
   };
   if (menuButton && nav) {
     menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        menuButton.focus();
-      }
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenu(false); menuButton.focus(); }
     });
     window.matchMedia('(min-width: 68rem)').addEventListener('change', () => setMenu(false));
   }
+  // The header steps aside while reading down and returns when scrolling up or tabbing into it.
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
   // ---- Current section in the navigation ----
   const navLinks = $$('.site-nav a[href^="#"]');
@@ -49,114 +55,209 @@
 
   // ---- Reveal on scroll ----
   const revealItems = $$('[data-reveal]');
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  if ('IntersectionObserver' in window && motion) {
     const reveal = new IntersectionObserver((entries, observer) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      }
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     revealItems.forEach((item) => reveal.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-  }
+  } else revealItems.forEach((item) => item.classList.add('is-visible'));
 
-  // ---- Scroll-linked effects: only with motion allowed ----
-  const motionOK = !reducedMotion.matches;
-  if (motionOK) root.classList.add('motion');
-  const clamp = (n) => Math.max(0, Math.min(1, n));
-
-  const shrink = $('#shrink');
-  const cards = $$('#stack .card');
-  let ticking = false;
-  const onScroll = () => {
-    ticking = false;
-    if (shrink) {
-      const rect = shrink.getBoundingClientRect();
-      const travel = shrink.offsetHeight - (window.innerHeight - 64);
-      shrink.style.setProperty('--p', clamp(-rect.top / Math.max(travel, 1)).toFixed(3));
-    }
-    // Each phase card recedes slightly as the next one slides over it.
-    cards.forEach((card, i) => {
-      const nextCard = cards[i + 1];
-      if (!nextCard) return;
-      const gap = nextCard.getBoundingClientRect().top - card.getBoundingClientRect().top;
-      card.style.setProperty('--cover', clamp(1 - gap / card.offsetHeight).toFixed(3));
-    });
+  // ---- Engagements: the photo panel follows the row in view, or the row hovered or focused ----
+  const rows = $$('.engagement[data-photo]');
+  const frames = $$('.engage__frame img');
+  const engageNow = $('#engage-now');
+  let activeRow = -1;
+  const setRow = (index) => {
+    if (index === activeRow || index < 0) return;
+    activeRow = index;
+    rows.forEach((row, i) => row.classList.toggle('is-active', i === index));
+    frames.forEach((img) => img.classList.toggle('is-active', img.dataset.for === rows[index].id));
+    if (engageNow) engageNow.textContent = ROMAN[index];
   };
-  if (motionOK) {
-    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', request);
-    onScroll();
-  }
-
-  // ---- Engagement rows: a photo follows the pointer on hover ----
-  const cursorPhoto = $('.cursor-photo');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  if (cursorPhoto && motionOK) {
-    const img = $('img', cursorPhoto);
-    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-    const follow = () => {
-      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-      cursorPhoto.style.setProperty('--x', `${x}px`);
-      cursorPhoto.style.setProperty('--y', `${y}px`);
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(follow) : 0;
-    };
-    $$('.engagement[data-photo]').forEach((row) => {
-      row.addEventListener('pointerenter', (event) => {
-        if (!finePointer.matches) return;
-        img.src = row.dataset.photo;
-        tx = x = event.clientX + 32; ty = y = event.clientY - 140;
-        follow();
-        cursorPhoto.classList.add('is-on');
-      });
-      row.addEventListener('pointermove', (event) => {
-        tx = event.clientX + 32; ty = event.clientY - 140;
-        if (!raf) raf = requestAnimationFrame(follow);
-      });
-      row.addEventListener('pointerleave', () => cursorPhoto.classList.remove('is-on'));
+  if (rows.length) {
+    setRow(0);
+    rows.forEach((row, i) => {
+      row.addEventListener('pointerenter', () => { if (finePointer.matches) setRow(i); });
+      row.addEventListener('focusin', () => setRow(i));
     });
+    if ('IntersectionObserver' in window) {
+      const rowSpy = new IntersectionObserver((entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setRow(rows.indexOf(entry.target));
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      rows.forEach((row) => rowSpy.observe(row));
+    }
   }
 
-  // ---- Practice cycle draws itself once it is in view ----
+  // ---- Manifesto words (split once; screen readers still read one sentence) ----
+  const manifesto = $('#manifesto');
+  let words = [];
+  if (manifesto && motion) {
+    const text = manifesto.textContent.trim();
+    manifesto.setAttribute('aria-label', text);
+    manifesto.replaceChildren(...text.split(/\s+/).flatMap((word, i) => {
+      const span = document.createElement('span');
+      span.className = 'w';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = word;
+      return i ? [document.createTextNode(' '), span] : [span];
+    }));
+    words = $$('.w', manifesto);
+  }
+
+  // ---- Practice cycle ----
   const cycle = $('#cycle');
-  if (cycle) {
-    if ('IntersectionObserver' in window && motionOK) {
-      new IntersectionObserver((entries, observer) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          cycle.classList.add('is-drawn');
-          observer.disconnect();
-        }
-      }, { threshold: 0.4 }).observe(cycle);
-    } else cycle.classList.add('is-drawn');
+  const cyclePin = $('#cycle-pin');
+  const cycleNodes = $$('.cycle__node', cycle || document);
+  const cycleWord = $('#cycle-word');
+  const cycleStep = $('#cycle-step');
+  const STEPS = ['Notice', 'Name', 'Reflect', 'Practice', 'Return'];
+  let shownStep = -2;
+  const showStep = (step) => {
+    if (step === shownStep) return;
+    shownStep = step;
+    cycleNodes.forEach((node, i) => node.classList.toggle('is-on', i <= step));
+    const label = step < 0 ? ['Five steps', 'then begin again'] : step >= STEPS.length ? ['Then', 'begin again'] : [`Step ${step + 1} of 5`, STEPS[step]];
+    cycleWord.classList.add('is-swapping');
+    setTimeout(() => { cycleStep.textContent = label[0]; cycleWord.textContent = label[1]; cycleWord.classList.remove('is-swapping'); }, 180);
+  };
+  if (cycle && !motion) cycle.classList.add('is-drawn');
+
+  // ---- Framework track ----
+  const trackPin = $('#track-pin');
+  const track = $('#phases');
+  const phases = $$('.phase', track || document);
+  const weekNow = $('#week-now');
+  const ruler = $('.ruler');
+  const sizeTrack = () => {
+    if (!trackPin || !track) return;
+    if (motion && wide.matches) {
+      const distance = Math.max(0, track.scrollWidth - window.innerWidth);
+      trackPin.style.height = `${distance + window.innerHeight}px`;
+      trackPin.dataset.distance = String(distance);
+    } else {
+      trackPin.style.height = '';
+      track.style.removeProperty('--x');
+      trackPin.dataset.distance = '0';
+    }
+  };
+
+  // ---- One scroll loop for every scroll-linked effect ----
+  const doorway = $('#doorway');
+  const filmStage = $('#film-stage');
+  const heroArch = $('.hero__arch');
+  const seal = $('.seal');
+  const progress = (el, start, end) => {
+    const rect = el.getBoundingClientRect();
+    return clamp((start - rect.top) / (start - end));
+  };
+  let lastY = window.scrollY;
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = window.scrollY;
+    const vh = window.innerHeight;
+    const docH = document.documentElement.scrollHeight - vh;
+    header.style.setProperty('--read', (docH > 0 ? y / docH : 0).toFixed(4));
+    if (!nav.classList.contains('is-open') && !header.contains(document.activeElement)) {
+      header.classList.toggle('is-hidden', y > lastY && y > vh * 0.6);
+    }
+    lastY = y;
+    if (!motion) return;
+
+    if (heroArch && y < vh * 1.2) heroArch.style.setProperty('--hero-y', (y * 0.12).toFixed(1));
+    if (doorway) {
+      const rect = doorway.getBoundingClientRect();
+      const travel = doorway.offsetHeight - vh;
+      doorway.style.setProperty('--p', clamp(-rect.top / Math.max(travel * 0.8, 1)).toFixed(4));
+    }
+    if (words.length) {
+      const p = progress(manifesto, vh * 0.85, vh * 0.3);
+      const lit = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
+    }
+    if (cycle && cyclePin) {
+      if (wide.matches) {
+        const rect = cyclePin.getBoundingClientRect();
+        const p = clamp(-rect.top / Math.max(cyclePin.offsetHeight - vh, 1));
+        cycle.style.setProperty('--c', Math.min(1, p * 1.12).toFixed(4));
+        cycle.classList.toggle('is-drawn', p > 0.02);
+        showStep(p < 0.02 ? -1 : Math.min(STEPS.length, Math.floor(p * 1.12 * STEPS.length)));
+      } else {
+        const p = progress(cycle, vh * 0.85, vh * 0.25);
+        cycle.style.setProperty('--c', p.toFixed(4));
+        cycle.classList.toggle('is-drawn', p > 0.05);
+        showStep(p < 0.05 ? -1 : Math.min(STEPS.length, Math.floor(p * STEPS.length)));
+      }
+    }
+    if (trackPin && Number(trackPin.dataset.distance) > 0) {
+      const rect = trackPin.getBoundingClientRect();
+      const distance = Number(trackPin.dataset.distance);
+      const p = clamp(-rect.top / distance);
+      track.style.setProperty('--x', (p * distance).toFixed(1));
+      ruler.style.setProperty('--weeks', p.toFixed(4));
+      const week = Math.max(1, Math.ceil(p * 15));
+      weekNow.textContent = String(week);
+      const current = week <= 3 ? 0 : week <= 9 ? 1 : week <= 12 ? 2 : 3;
+      phases.forEach((phase, i) => phase.classList.toggle('is-current', i === current));
+    }
+    if (filmStage) filmStage.style.setProperty('--f', progress(filmStage, vh, vh * 0.35).toFixed(4));
+    if (seal) seal.style.setProperty('--turn', `${(y * 0.08).toFixed(1)}deg`);
+  };
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', () => { sizeTrack(); request(); });
+  wide.addEventListener('change', () => { sizeTrack(); request(); });
+  window.addEventListener('load', () => { sizeTrack(); request(); });
+  sizeTrack();
+  frame();
+
+  // ---- Marquee: drifts steadily and speeds up with scrolling ----
+  const marquee = $('.marquee__track');
+  if (marquee && motion && 'IntersectionObserver' in window) {
+    let x = 0, visible = false, prevY = window.scrollY, raf = 0;
+    const loop = () => {
+      const dy = Math.abs(window.scrollY - prevY);
+      prevY = window.scrollY;
+      x -= 0.6 + Math.min(dy, 60) * 0.25;
+      const half = marquee.scrollWidth / 2;
+      if (-x >= half) x += half;
+      marquee.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      raf = visible ? requestAnimationFrame(loop) : 0;
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    }).observe(marquee);
   }
 
-  // ---- Photo strip: one panel open at a time ----
-  const strip = $('#strip');
-  if (strip) {
-    const panels = $$('.strip__panel', strip);
-    const open = (panel) => panels.forEach((p) => {
-      const isOpen = p === panel;
-      p.classList.toggle('is-open', isOpen);
-      $('.strip__toggle', p).setAttribute('aria-expanded', String(isOpen));
-    });
-    panels.forEach((panel) => {
-      const toggle = $('.strip__toggle', panel);
-      toggle.addEventListener('click', () => open(panel));
-      toggle.addEventListener('focus', () => open(panel));
-      panel.addEventListener('pointerenter', () => { if (finePointer.matches) open(panel); });
-    });
+  // ---- Footer name rises in ----
+  const giant = $('.site-footer__giant');
+  if (giant && motion && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry], observer) => {
+      if (entry.isIntersecting) { giant.classList.add('is-in'); observer.disconnect(); }
+    }, { threshold: 0.3 }).observe(giant);
   }
 
-  // ---- Engagement links preselect the inquiry topic ----
+  // ---- Magnetic buttons and film play disc (mouse only) ----
+  if (motion) {
+    const magnet = (el, target, strength) => {
+      el.addEventListener('pointermove', (event) => {
+        if (!finePointer.matches) return;
+        const rect = el.getBoundingClientRect();
+        target.style.setProperty('--mx', ((event.clientX - rect.left - rect.width / 2) * strength).toFixed(1));
+        target.style.setProperty('--my', ((event.clientY - rect.top - rect.height / 2) * strength).toFixed(1));
+      });
+      el.addEventListener('pointerleave', () => { target.style.setProperty('--mx', '0'); target.style.setProperty('--my', '0'); });
+    };
+    $$('[data-magnetic]').forEach((el) => magnet(el, el, 0.25));
+    const film = $('.film');
+    if (film) magnet(film, $('.film__play', film), 0.08);
+  }
+
+  // ---- Engagement and pathway links preselect the inquiry topic ----
   const interest = $('#interest');
   $$('[data-interest]').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (interest) interest.value = link.dataset.interest;
-    });
+    link.addEventListener('click', () => { if (interest) interest.value = link.dataset.interest; });
   });
 
   // ---- Film: Vimeo loads only after the visitor asks for it ----
@@ -168,29 +269,24 @@
     $$('[data-video-open]').forEach((button) => {
       button.addEventListener('click', () => {
         opener = button;
-        const frame = document.createElement('iframe');
-        frame.src = VIDEO_URL;
-        frame.title = 'Freedom Fellows, official film from Benedictine College';
-        frame.allow = 'autoplay; fullscreen; picture-in-picture';
-        frame.allowFullscreen = true;
-        frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        videoFrame.replaceChildren(frame);
+        const player = document.createElement('iframe');
+        player.src = VIDEO_URL;
+        player.title = 'Freedom Fellows, official film from Benedictine College';
+        player.allow = 'autoplay; fullscreen; picture-in-picture';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        videoFrame.replaceChildren(player);
         videoDialog.showModal();
       });
     });
     $('[data-video-close]', videoDialog).addEventListener('click', () => videoDialog.close());
     videoDialog.addEventListener('click', (event) => { if (event.target === videoDialog) videoDialog.close(); });
     // Removing the player on close stops playback and sound.
-    videoDialog.addEventListener('close', () => {
-      videoFrame.replaceChildren();
-      if (opener) opener.focus();
-    });
+    videoDialog.addEventListener('close', () => { videoFrame.replaceChildren(); if (opener) opener.focus(); });
   } else {
-    $$('[data-video-open]').forEach((button) => {
-      button.addEventListener('click', () => {
-        window.open('https://www.benedictine.edu/academics/programs-distinction/freedom', '_blank', 'noopener');
-      });
-    });
+    $$('[data-video-open]').forEach((button) => button.addEventListener('click', () => {
+      window.open('https://www.benedictine.edu/academics/programs-distinction/freedom', '_blank', 'noopener');
+    }));
   }
 
   // ---- Inquiry: prepares text locally. It never sends or stores anything. ----
@@ -202,7 +298,6 @@
     const output = $('#prepared-text');
     const copyStatus = $('#copy-status');
     const required = ['name', 'institution', 'message'].map((id) => $(`#${id}`));
-
     const setError = (input, invalid) => {
       $(`#${input.id}-error`).hidden = !invalid;
       if (invalid) input.setAttribute('aria-invalid', 'true');
@@ -211,47 +306,29 @@
     required.forEach((input) => input.addEventListener('input', () => {
       if (input.hasAttribute('aria-invalid') && input.value.trim()) setError(input, false);
     }));
-
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      const invalid = required.filter((input) => {
-        const empty = !input.value.trim();
-        setError(input, empty);
-        return empty;
-      });
+      const invalid = required.filter((input) => { const empty = !input.value.trim(); setError(input, empty); return empty; });
       if (invalid.length) { invalid[0].focus(); return; }
       const value = (id) => $(`#${id}`).value.trim();
       output.value = [
-        'Dear Dr. Shephard,',
-        '',
+        'Dear Dr. Shephard,', '',
         `My name is ${value('name')}, and I am writing from ${value('institution')}.`,
-        `I would like to discuss: ${value('interest')}.`,
-        '',
-        value('message'),
-        '',
-        'Thank you,',
-        value('name'),
+        `I would like to discuss: ${value('interest')}.`, '',
+        value('message'), '',
+        'Thank you,', value('name'),
       ].join('\n');
       copyStatus.textContent = '';
       form.hidden = true;
       prepared.hidden = false;
       $('#prepared-title').focus();
     });
-
-    $('#edit-message').addEventListener('click', () => {
-      prepared.hidden = true;
-      form.hidden = false;
-      $('#message').focus();
-    });
-
+    $('#edit-message').addEventListener('click', () => { prepared.hidden = true; form.hidden = false; $('#message').focus(); });
     $('#copy-message').addEventListener('click', async () => {
       let copied = false;
-      try {
-        await navigator.clipboard.writeText(output.value);
-        copied = true;
-      } catch {
-        output.focus();
-        output.select();
+      try { await navigator.clipboard.writeText(output.value); copied = true; }
+      catch {
+        output.focus(); output.select();
         try { copied = document.execCommand('copy'); } catch { copied = false; }
       }
       copyStatus.textContent = copied

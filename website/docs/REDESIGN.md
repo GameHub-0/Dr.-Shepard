@@ -1,70 +1,77 @@
 # Redesign brief (claude/consulting-redesign)
 
-Self-authored under explicit creative delegation. The user asked for a distinct design, kept the forest-green identity and Tyler's real photographs, and supplied no new facts. Every claim on the page comes from `SOURCES.md` and the previous version's sourced copy. Decisions below are authored, not quotations.
+Self-authored under explicit creative delegation. Every claim on the page comes from `SOURCES.md` and the previous version's sourced copy. Decisions below are authored, not quotations.
 
 ## Brief
 
 - Audience: university presidents, school leaders, student-development leaders, conference organizers.
 - The visitor should believe: Tyler has done this work inside an institution, and there is a clear, low-risk way to start talking to him.
 - One action, one label: "Start a conversation".
-- Character: scholarly, warm, composed. Closer to a university press than a consulting brochure.
-- Assets: the four supplied photographs and the official Vimeo film. Nothing generated.
+- Character: scholarly, composed, high craft. Closer to a university press than a consulting brochure.
+- Assets: the four supplied photographs and the official Vimeo film. Nothing generated or altered.
+- Revision (December 8, 2026): the owner asked for Benedictine College's colours instead of the original forest green, a better logo, and the highest-craft effects that suit the site, placed where they carry meaning.
 
-## Grammar and journey
+## Colour
 
-Chaptered editorial (Scroll Craft grammar 2.2). The page is a long-form profile with ordinary vertical scrolling. Two places pin with `position: sticky` (the classroom photograph and the pathway cards); nothing hijacks the scroll and there is no video scrubbing. Filmic one-shot and continuous world were rejected because there is no footage to scrub and nothing may be generated; working surface was rejected because this is a person, not a tool.
+Benedictine College publishes no brand guide that could be found. The two brand colours are taken from the fills in the college's own logo file (`benedictine.edu/wp-content/themes/main/images/logo.svg`): red `#AF1232` and grey `#A5A5A6`, on white. Black completes the Ravens' red and black.
 
-| Beat | Section | Device | Feeling |
+| Token | Value | Use |
+|---|---|---|
+| Red | `#AF1232` | Keystone, accents, contact section, primary buttons |
+| Ink | `#151314` | Dark sections, body text |
+| Grey | `#A5A5A6` | Labels on dark grounds |
+| Grey ink | `#5C5A5B` | Secondary text on light grounds (the logo grey is too light for text there) |
+| Paper / Stone / White | `#F8F7F4` / `#EEECE8` / `#FFFFFF` | Light sections and cards |
+
+Using the college's colours on a personal site raises a confusion risk. The page keeps its existing safeguards: no college logo or wordmark, the "Is this an official Benedictine College website? No." answer, and the footer line "A personal professional website, separate from Benedictine College."
+
+## Logo: the keystone
+
+An arch drawn in two lines, a red keystone at its crown, and a TS monogram beneath. The keystone is the stone that holds an arch together, which is the site's argument about character in education. The arch repeats the hero portrait's shape, the doorway photograph, the engagement photo frame and the Upward Bound frame; the keystone shape is reused for bullets, the marquee separators and the bio card tab. The mark is decorative (`aria-hidden`) next to the real name, and a seal version in the footer sets "Character · Belonging · Whole-person education" around it. It is invented for this draft and needs Tyler's approval.
+
+## Journey and effects
+
+Chaptered editorial grammar. Each effect sits where it explains something.
+
+| Beat | Section | Effect | Why here |
 |---|---|---|---|
-| Recognition | Hero | Layered arch portrait, headline revealed line by line | "This is about my students" |
-| Credibility | About | Classroom photograph that shrinks into a framed card as you scroll, biography, bio download | Trust |
-| Relevance | Engagements | Numbered editorial rows; a photo follows the pointer on hover, inline thumbnails on touch | "One of these is mine" |
-| Turn | Approach | Dark ground, five-step practice cycle drawn as a labelled circle, Upward Bound photograph | Conviction |
-| Peak | Character Beyond Competition | Four phase cards that stack as you scroll | Understanding |
-| Evidence | Institutional work | Expanding photo strip, opt-in film, source list | Confidence |
-| Clarity | Questions | Native disclosures | Reassurance |
-| Commitment | Contact | Draft, copy, send route with the form beside it | Resolve |
+| Arrival | Curtain | The keystone mark draws itself, the keystone drops in, the curtain lifts (about 1.3 s, once per load) | Introduces the mark and its meaning before anything else |
+| Recognition | Hero | Headline rises line by line, a red stroke underlines *becoming*, the portrait is unveiled from below and its keystone drops into the arch; slight parallax on scroll | The question is the point of the page |
+| Credibility | About | The classroom photograph opens out of an arch-shaped doorway to full width as you scroll (wide landscape screens only) | "Stepping into the classroom" before the biography |
+| Relevance | Engagements | A sticky arch frame beside the four options changes photo to match the row you are reading, hovering or focusing; roman numeral counter | Keeps every option readable while giving it a face |
+| Turn | Approach | The approach sentence lights up word by word as it is read; the practice cycle is pinned and advances Notice, Name, Reflect, Practice, Return with the scroll, the ring drawing in red | Reading pace equals practice pace |
+| Peak | Character Beyond Competition | The four phases travel sideways under a 15-week ruler that fills week by week; the current phase is highlighted | A semester is a timeline, so it moves like one |
+| Evidence | Institutional work | Full-width film frame settles from inset to full size; the play disc leans toward the pointer | The only motion picture on the site gets the cinematic treatment |
+| Pause | Marquee | The six focus areas drift and speed up with scrolling | A breath between proof and practical questions |
+| Clarity | Questions | Native disclosures open with a height transition where supported | Calm, predictable |
+| Commitment | Contact | Benedictine red ground, magnetic primary button | The one place the colour floods |
+| Close | Footer | Seal ring turns with scroll; the name rises in large type | Signature |
 
-The peak is the pathway. It has the only bespoke interaction and the most room.
+Removed from the earlier version: the pointer-following photo (it covered text), the expanding photo strip (it repeated photos), the stacking cards (replaced by the horizontal semester).
 
-## Signature move
+## Behaviour by device and preference
 
-The four phases of the 15-week pathway are cards that pin under the header and stack as you scroll, each a little lower than the last, so the semester builds up into a pile you can see. Each card carries a 15-cell week bar with its own weeks filled in (3, 6, 3 and 3), which keeps the proportion the earlier ruler showed: the practice phase is twice as long as any other. Earlier cards recede slightly as the next one covers them. Stacking runs only at 48rem wide and 40rem tall or more, so a tall card can never hide text on a phone; there the cards are an ordinary list. Without JavaScript or with reduced motion all four are plain, readable cards.
+- Reduced motion or no JavaScript: no curtain, no pinning, no scroll effects. All content, all four phases and every caption are in the HTML and readable. `boot.js` decides this before first paint.
+- Phones and portrait screens: no doorway (the wide photo would lose Tyler), no pinned cycle or horizontal semester (they become a drawn cycle and a vertical list), engagement photos appear inline.
+- Mouse only: magnetic button and play disc.
 
-## Effects added after the reel review
+## Type and layout
 
-Five effects from the reference reels, plus a logo, each tied to real content:
-
-1. Logo reveal: a made-up arch monogram ("TS" inside the hero's arch shape) draws its outline, then the letters and name fade in on load. It is a placeholder mark, not an official brand, and is decorative (`aria-hidden`) beside the real name.
-2. Masked headline: the hero question rises line by line from behind a mask.
-3. Shrinking photo: the classroom photograph fills the screen, then scales down to a rounded card as the About section scrolls in. The portrait still leads the page, as the brief asks.
-4. Hover reveal: on a mouse, a photo follows the pointer over each engagement row. On touch the same photos show inline. They repeat photos described elsewhere, so they are marked decorative.
-5. Practice cycle: Notice, Name, Reflect, Practice, Return drawn as a circle that traces itself when it scrolls into view, with an SVG title giving the whole sequence to screen readers.
-6. Photo strip: four real photographs as expanding panels (click, focus or hover). Each opens to its credit. Below 40rem they stack vertically.
-
-Rejected from the reels: particle portrait and liquid distortion (they alter Tyler's photograph), before/after (implies outcomes), spiral gallery (too few images), the "venom" button (wrong tone).
-
-## Design system
-
-- Colour: forest (#12352b ground, #183f35 brand green from the previous site), bone and paper surfaces, one amber accent taken from Tyler's tie in the portrait. Amber has two lightnesses, one per ground, because the page cuts between light and dark sections. All measured text pairs clear 4.5:1 (see `VERIFICATION.md`).
-- Type: a system serif stack led by Iowan Old Style and Palatino for display, a system sans stack led by Avenir Next for text. A serif is used because the subject is academic and the page is editorial. No web fonts are loaded, which keeps the CSP at `default-src 'self'` and the page free of font swaps.
-- Shape: one recurring arch (the portrait and its outline) as a collegiate motif. Corners are otherwise 4px. One shadow on the page, under the hero caption card.
-- Hero layers: forest ground, amber arch outline, arch portrait, caption card, headline. On wide screens with scroll-driven animation support the portrait drifts down 24px and the outline up 24px over the first screen. Tyler is never cut out of his photograph.
-- Mobile: portrait first, then the question. Navigation becomes a labelled Menu disclosure with large serif links. Pathway cards stop pinning, hover photos become inline thumbnails, and the photo strip stacks vertically.
-- Motion: logo draw and masked headline on load, a short fade-up as sections enter, the shrinking photo, stacking cards, pointer photo, cycle draw and strip, plus hover and focus states. Scroll effects run only when JavaScript adds a `motion` class, which it does only when `prefers-reduced-motion` is not set. Content is visible by default if JavaScript does not run.
+System serif (Iowan Old Style, Palatino) for display and system sans (Avenir Next, Segoe UI) for text; no web fonts, so the CSP stays at `default-src 'self'`. Headlines are large and tight; labels are small uppercase with wide tracking; one italic accent word per heading.
 
 ## Skills read and applied
 
-- `skills/agent-skills/skills/frontend-ui-engineering/SKILL.md` with `references/accessibility-checklist.md`: semantic structure, disclosure buttons with `aria-expanded`, focus management, tokens and spacing scale, the "AI aesthetic" list to avoid, breakpoints to test.
-- `skills/scroll-craft/plugins/nateherk-design/skills/scroll-craft/SKILL.md` with `references/taste.md` and `references/uniqueness.md`: brief under delegation, grammar choice, feeling curve with one peak, signature move, layered hero, hard rules (no scroll cue, no section counters, sparse eyebrows, no em dashes, no invented numbers, transform and opacity only). Its paid image-generation toolchain, engine, and screenshot harness were not used: the brief forbids generated imagery and the page needs no scrub video.
-- `skills/humanizer/SKILL.md`: copy edited for staging, forced triads, inflation, sales language, and dashes.
-- `skills/agent-skills/references/performance-checklist.md`: responsive `srcset`, explicit image dimensions, lazy loading below the fold, a prioritised hero image, deferred script, system fonts, third-party player behind a facade.
-- `skills/agent-skills/skills/shipping-and-launch/SKILL.md`: pre-launch checklist headings used for the verification list; rollout sections do not apply to a static draft.
+- `skills/agent-skills/skills/frontend-ui-engineering/SKILL.md` with `references/accessibility-checklist.md`: semantic structure, focus management, tokens and spacing scale, the "AI aesthetic" list to avoid, breakpoints to test.
+- `skills/scroll-craft/plugins/nateherk-design/skills/scroll-craft/SKILL.md` with `references/taste.md` and `references/uniqueness.md`: grammar choice, feeling curve with one peak, signature move, layered hero, transform and opacity only, no scroll cue. Its image-generation toolchain was not used: the brief forbids generated imagery.
+- `skills/humanizer/SKILL.md`: copy edited for staging, inflation, sales language, and dashes.
+- `skills/agent-skills/references/performance-checklist.md`: responsive `srcset`, explicit dimensions, lazy loading, prioritised hero image, one scroll loop on `requestAnimationFrame`, third-party player behind a facade.
+- `skills/agent-skills/skills/shipping-and-launch/SKILL.md`: pre-launch checklist headings for the verification list.
 
 ## Content decisions to confirm
 
-- The Freedom Fellows photograph shows three students. The previous alt text said Tyler was in it. The new alt text describes the students only.
+- The keystone logo is invented for this draft. Replace it or confirm it with Tyler before launch.
+- Confirm Tyler is comfortable using Benedictine's colours on a site that is separate from the college.
+- The Freedom Fellows photograph shows three students. The alt text describes the students only.
 - The classroom photograph is captioned "Tyler teaching" with no course or date, because none is sourced.
 - "A dean who still teaches" is an authored heading based on his sourced roles, not a quotation.
-- The arch monogram is invented for this draft. Replace it or confirm it with Tyler before launch.
-- The canonical link and `og:image` pointing at the live Site were removed so this draft does not claim to be the live page. Restore them at deployment.
+- The canonical link and `og:image` pointing at the live site were removed so this draft does not claim to be the live page. Restore them at deployment.

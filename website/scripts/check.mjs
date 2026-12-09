@@ -15,7 +15,7 @@ for (const [,attribute,url] of html.matchAll(/\b(src|href)="([^"]+)"/g)) {
 }
 if (!html.includes('<fieldset id="inquiry-fields" disabled>')) problems.push('Inquiry must be safe without JavaScript');
 if (!html.includes('noindex, nofollow')) problems.push('Link-sharing site should retain its indexing policy');
-const js = await readFile(new URL('app.js',root),'utf8');
+const js = (await readFile(new URL('app.js',root),'utf8')) + (await readFile(new URL('boot.js',root),'utf8'));
 if (/localStorage|sessionStorage|fetch\(/.test(js)) problems.push('Unexpected data persistence or submission');
 // Protect accessible media and the performance budget as content evolves.
 for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
@@ -29,9 +29,9 @@ for (const [,interest] of html.matchAll(/data-interest="([^"]+)"/g)) {
   if (!options.includes(interest)) problems.push(`Engagement has no inquiry option: ${interest}`);
 }
 // The pathway must stay readable without JavaScript: four phase cards, none hidden.
-const cards = [...html.matchAll(/<li class="card" id="(phase-[a-z]+)"/g)];
+const cards = [...html.matchAll(/<li class="phase" id="(phase-[a-z]+)"/g)];
 if (cards.length !== 4) problems.push('Expected four pathway phase cards');
-if (/<li class="card"[^>]*\bhidden\b/.test(html)) problems.push('Phases must be visible without JavaScript');
+if (/<li class="phase"[^>]*\bhidden\b/.test(html)) problems.push('Phases must be visible without JavaScript');
 // The logo is a made-up mark and must stay decorative next to the real name.
 if (!/<svg class="mark mark--header"[^>]*aria-hidden="true"/.test(html)) problems.push('Logo mark should be decorative');
 if (!html.includes('It has not been sent.')) problems.push('Prepared inquiry must state that it has not been sent');
@@ -42,7 +42,7 @@ for (const entry of await readdir(new URL('assets/',root))) {
 }
 if (assetBytes > 1_200_000) problems.push('Local media exceeds the 1.2 MB budget');
 let codeGzipBytes = 0;
-for (const name of ['index.html','styles.css','app.js']) {
+for (const name of ['index.html','styles.css','app.js','boot.js']) {
   codeGzipBytes += gzipSync(await readFile(new URL(name,root))).length;
 }
 if (codeGzipBytes > 32_000) problems.push('Compressed HTML/CSS/JS exceeds the 32 KB budget');
