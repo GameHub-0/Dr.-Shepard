@@ -144,7 +144,7 @@
   // ---- One scroll loop for every scroll-linked effect ----
   const doorway = $('#doorway');
   const filmStage = $('#film-stage');
-  const heroArch = $('.hero__arch');
+  const hero = $('.hero');
   const seal = $('.seal');
   const progress = (el, start, end) => {
     const rect = el.getBoundingClientRect();
@@ -164,7 +164,7 @@
     lastY = y;
     if (!motion) return;
 
-    if (heroArch && y < vh * 1.2) heroArch.style.setProperty('--hero-y', (y * 0.12).toFixed(1));
+    if (hero && y < vh * 1.3) { hero.style.setProperty('--hy', y.toFixed(1)); hero.style.setProperty('--hs', clamp(y / vh).toFixed(3)); }
     if (doorway) {
       const rect = doorway.getBoundingClientRect();
       const travel = doorway.offsetHeight - vh;
@@ -240,6 +240,17 @@
 
   // ---- Magnetic buttons and film play disc (mouse only) ----
   if (motion) {
+    // Hero depth: each layer moves by its own amount with the pointer.
+    if (hero) {
+      let raf = 0, px = 0, py = 0;
+      hero.addEventListener('pointermove', (event) => {
+        if (!finePointer.matches) return;
+        px = (event.clientX / window.innerWidth) * 2 - 1;
+        py = (event.clientY / window.innerHeight) * 2 - 1;
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; hero.style.setProperty('--px', px.toFixed(3)); hero.style.setProperty('--py', py.toFixed(3)); });
+      });
+      hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', '0'); hero.style.setProperty('--py', '0'); });
+    }
     const magnet = (el, target, strength) => {
       el.addEventListener('pointermove', (event) => {
         if (!finePointer.matches) return;

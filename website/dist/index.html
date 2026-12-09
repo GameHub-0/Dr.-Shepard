@@ -11,7 +11,7 @@
   <meta property="og:description" content="Advising, workshops and speaking on character formation, student belonging and whole-person education.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/portrait.jpg" imagesrcset="assets/portrait-480.jpg 480w, assets/portrait.jpg 800w" imagesizes="(min-width: 60rem) 30rem, 78vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/portrait.jpg" imagesrcset="assets/portrait-480.jpg 480w, assets/portrait.jpg 800w" imagesizes="(min-width: 64rem) 26rem, 70vw" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script src="boot.js"></script>
   <script src="app.js" defer></script>
@@ -48,27 +48,33 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow">For schools, universities and educators</p>
-          <h1 id="hero-title"><span class="line"><span>Who are your</span></span> <span class="line"><span>students</span></span> <span class="line"><span><em>becoming?</em><svg class="hero__stroke" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 16C70 7 160 5 296 12" pathLength="1"/></svg></span></span></h1>
-          <p class="hero__lead">Advising, workshops and speaking on character formation, student belonging and whole-person education, informed by Dr. Tyler Shephard’s work in student development.</p>
-          <div class="actions">
-            <a class="button button--red" href="#contact" data-magnetic><span class="button__label">Start a conversation</span> <span aria-hidden="true">→</span></a>
-            <a class="link-arrow link-arrow--light" href="#framework">See the 15-week framework <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-        <figure class="hero__figure">
-          <div class="hero__arch-line" aria-hidden="true"></div>
+      <div class="hero__stage">
+        <span class="hero__glow" aria-hidden="true"></span>
+        <p class="eyebrow hero__eyebrow">For schools, universities and educators</p>
+        <p class="hero__aside" aria-hidden="true">Character · Belonging · Whole-person education</p>
+        <figure class="hero__figure" data-depth="6">
+          <svg class="hero__outline" viewBox="0 0 100 130" aria-hidden="true" focusable="false"><path d="M0.6 130V50A49.4 49.4 0 0 1 99.4 50V130" pathLength="1"/></svg>
           <span class="hero__key" aria-hidden="true"></span>
           <div class="hero__arch">
-            <img src="assets/portrait.jpg" srcset="assets/portrait-480.jpg 480w, assets/portrait.jpg 800w" sizes="(min-width: 60rem) 30rem, 78vw" alt="Dr. Tyler Shephard, smiling, in a plaid jacket and gold patterned tie" width="800" height="800" fetchpriority="high">
+            <img src="assets/portrait.jpg" srcset="assets/portrait-480.jpg 480w, assets/portrait.jpg 800w" sizes="(min-width: 64rem) 26rem, 70vw" alt="Dr. Tyler Shephard, smiling, in a plaid jacket and gold patterned tie" width="800" height="800" fetchpriority="high">
           </div>
           <figcaption class="hero__caption">
             <strong>Dr. Tyler Shephard</strong>
             <span>Associate Dean of Students and Director of the Center for Human Flourishing, Benedictine College</span>
           </figcaption>
         </figure>
+        <h1 id="hero-title" class="hero__title">
+          <span class="line line--1" data-depth="-10"><span>Who are your</span></span>
+          <span class="line line--2" data-depth="-16"><span>students</span></span>
+          <span class="line line--3" data-depth="14"><span><em>becoming?</em><svg class="hero__stroke" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 16C70 7 160 5 296 12" pathLength="1"/></svg></span></span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__lead">Advising, workshops and speaking on character formation, student belonging and whole-person education, informed by Dr. Tyler Shephard’s work in student development.</p>
+          <div class="actions">
+            <a class="button button--red" href="#contact" data-magnetic><span class="button__label">Start a conversation</span> <span aria-hidden="true">→</span></a>
+            <a class="link-arrow link-arrow--light" href="#framework">See the 15-week framework <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
       </div>
       <dl class="hero__facts">
         <div><dt>Doctorate</dt><dd>Ed.D., Higher Education Leadership and Policy Studies, University of Kansas</dd></div>
