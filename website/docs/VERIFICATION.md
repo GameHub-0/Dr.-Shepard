@@ -56,3 +56,7 @@ Reviewed the page against all 15 patterns in the referenced Reel. The current de
 The local preview had no horizontal document overflow at 320, 390, 768, 900, 1024, 1280, 1440, and 1920 CSS pixels. Visual review covered the opening, phone classroom crop, service disclosures, and teaching section. All four photographs loaded. Checked the mobile menu, keyboard service expansion, inquiry topic selection, local message preview, active semester phase and focus, Vimeo controls, Escape dismissal, and return of focus. No external message was sent. Browser logs showed no errors or warnings during the checks.
 
 The project checks passed with 848,483 bytes of local assets and 13,405 bytes of compressed HTML, CSS, and JavaScript. These file measurements do not predict network speed. The existing limitations on assistive-technology and cross-browser testing still apply.
+
+## December 14, 2026 motion update
+
+Checked the opening and classroom photo before and after the reveal. Tested pointer tracking and scroll-linked photo and text changes at 1190 × 790. The teaching image moved from −0.6 to −33.6 CSS pixels as the highlighted passage advanced from 20 to 23 words. Toggling reduced motion removed the parallax transform and restored unsplit text. Checked 390 and 320 pixel phone widths for overflow, opened the phone menu and expanded the first service. The classroom image now waits for a visible slice of the photo before starting. The delivery check includes effects.js in the 32 KB compressed code budget.
