@@ -30,7 +30,7 @@ for (const [,interest] of html.matchAll(/data-interest="([^"]+)"/g)) {
   if (!options.includes(interest)) problems.push(`Engagement has no inquiry option: ${interest}`);
 }
 // Keep the motion layer optional and include it in the same delivery budget.
-for (const name of ['headline-arrives','halftone-screen','picture-develops','word-highlight','window-parallax']) {
+for (const name of ['silk-folds','headline-arrives','halftone-screen','picture-develops','word-highlight','window-parallax']) {
   if (!html.includes('data-moment="' + name + '"')) problems.push('Missing effect target ' + name);
 }
 if (!html.includes('<script src="effects.js" defer></script>')) problems.push('Missing deferred effects');

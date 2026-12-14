@@ -60,3 +60,7 @@ The project checks passed with 848,483 bytes of local assets and 13,405 bytes of
 ## December 14, 2026 motion update
 
 Checked the opening and classroom photo before and after the reveal. Tested pointer tracking and scroll-linked photo and text changes at 1190 × 790. The teaching image moved from −0.6 to −33.6 CSS pixels as the highlighted passage advanced from 20 to 23 words. Toggling reduced motion removed the parallax transform and restored unsplit text. Checked 390 and 320 pixel phone widths for overflow, opened the phone menu and expanded the first service. The classroom image now waits for a visible slice of the photo before starting. The delivery check includes effects.js in the 32 KB compressed code budget.
+
+## December 14, 2026 identity and WebGL redesign
+
+Verified the new angular TS mark, monochrome portrait, headline, and shader in the in-app browser. The shader reached its running state, stopped on pause and on scroll away, and resumed on play. Enabling reduced motion restored a still opening. The film button launched the official dialog. Escape removed its iframe and restored focus. No horizontal overflow appeared in the checked viewports from 320 through 1920 pixels. The local asset total is 877,484 bytes including the variable font and license.

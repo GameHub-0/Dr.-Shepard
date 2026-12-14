@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/portrait.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
   <script src="effects.js" defer></script>
@@ -23,27 +24,36 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header">
-    <a class="brand" href="#home" aria-label="Dr. Tyler Shephard home"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 54 54" width="52" height="52" fill="currentColor"><path d="M1 5H39L40 16H38C37 10 34 8 29 8H24V36C24 40 25 41 30 41V43H10V41C15 41 16 40 16 36V8H11C6 8 4 10 3 16H1Z"/><path d="M49 16V26H47C46 20 43 18 39 18C35 18 33 20 33 23C33 26 35 28 41 30C48 33 52 36 52 41C52 48 46 52 39 52C35 52 32 50 30 50L29 52H27L26 40H28C30 47 34 49 39 49C43 49 46 47 46 44C46 40 43 39 37 36C30 33 27 30 27 25C27 19 32 15 39 15C43 15 45 17 46 17L47 16Z"/></svg></span>Dr. Tyler Shephard</a>
+    <a class="brand" href="#home" aria-label="Dr. Tyler Shephard home"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 80 60" width="64" height="48" aria-hidden="true" fill="currentColor"><path d="M12 2H78L70 14H47L16 58H1L32 14H4Z"/><path fill="#ed174b" d="M49 18H76L68 29H50L66 44L56 58H22L30 47H53L37 32Z"/></svg></span><span class="brand-name">Dr. Tyler Shephard</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu <span aria-hidden="true"></span></button>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#about">About Tyler</a><a href="#work">Consulting</a><a href="#approach">Approach</a><a href="#perspectives">Media</a><a class="button" href="#contact">Contact Tyler</a>
+      <a href="#about">About Tyler</a><a href="#work">Consulting</a><a href="#approach">Approach</a><a href="#perspectives">Media</a><a class="button" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="silk" data-moment="silk-folds" aria-hidden="true"><canvas></canvas></div>
       <figure class="hero-photo">
+        <svg width="0" height="0" aria-hidden="true"><defs><clipPath id="cutout" clipPathUnits="objectBoundingBox"><path transform="scale(.00125)" d="M0 800V690 Q100 656 239 586 L247 566 L248 519 Q232 477 227 440 Q212 447 215 416 L211 332 Q211 319 228 328 Q212 273 225 224 Q232 184 269 154 Q310 110 357 100 Q414 88 454 110 Q491 121 533 173 Q570 219 557 293 L549 326 Q576 296 576 343 L571 416 Q570 437 557 436 Q553 463 545 494 L546 548 Q560 590 590 598 L800 687 V800Z"/></clipPath></defs></svg>
         <img src="assets/portrait.jpg" alt="Dr. Tyler Shephard" width="800" height="800" fetchpriority="high">
       </figure>
-      <div class="hero-copy" data-moment="halftone-screen">
-        <canvas class="print-field" aria-hidden="true"></canvas>
+      <div class="hero-copy">
         <div data-moment="headline-arrives">
-          <h1 id="hero-title">Who are our <br>students <br>becoming?</h1>
-          <p>Dr. Tyler Shephard works with schools and universities to help students build character and find a place where they belong.</p>
-          <div class="actions"><a class="button" href="#work">Explore consulting</a><a class="text-link" href="#about">Meet Tyler</a></div>
+          <h1 id="hero-title">Dr. Tyler <br>Shephard</h1>
+          <p>Education consultant and speaker helping schools and universities build character and belonging.</p>
+          <div class="actions">
+            <a class="button" href="#work">Explore consulting</a>
+            <button class="watch" data-video-open><span aria-hidden="true"></span>Watch the film</button>
+          </div>
         </div>
+      </div>
+      <div class="hero-tools">
+        <a href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
+        <button class="pause" aria-label="Pause background motion" hidden><span aria-hidden="true"></span></button>
       </div>
     </section>
     <section class="section wrap about" id="about" aria-labelledby="about-title">
+      <p class="statement">Who are our students <strong>becoming?</strong></p>
       <figure class="portrait" data-moment="picture-develops"><img src="assets/tyler-classroom.webp" alt="Tyler Shephard leading a class with students gathered around tables" width="2000" height="1000" loading="lazy" decoding="async">
     </figure>
       <div class="about-copy">
@@ -136,12 +146,12 @@
     </details></div></div>
     </section>
 
-    <section class="contact section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-grid"><div><h2 id="contact-title">Talk with Tyler</h2><p>What’s happening at your school? Share a question, describe a program, or ask about dates for a talk.</p><a class="contact-direct" href="https://benedictinecollege.formstack.com/forms/contact?Subject=For+Tyler+Shephard%2C+Ed.D.%2C+MBA" target="_blank" rel="noopener noreferrer">Contact Tyler through Benedictine</a></div><div class="inquiry"><h3>Draft a message</h3><p>Use these prompts to write a message you can copy into the college contact form.</p>
+    <section class="contact section" id="contact" aria-labelledby="contact-title" data-moment="halftone-screen"><canvas class="print-field" aria-hidden="true"></canvas><div class="wrap contact-grid"><div><h2 id="contact-title">Talk with Tyler</h2><p>What’s happening at your school? Share a question, describe a program, or ask about dates for a talk.</p><a class="contact-direct" href="https://benedictinecollege.formstack.com/forms/contact?Subject=For+Tyler+Shephard%2C+Ed.D.%2C+MBA" target="_blank" rel="noopener noreferrer">Contact Tyler through Benedictine</a></div><div class="inquiry"><h3>Draft a message</h3><p>Use these prompts to write a message you can copy into the college contact form.</p>
     <form id="inquiry-form">
     <fieldset id="inquiry-fields" disabled><div class="form-row"><label for="name">Your name<input id="name" name="name" autocomplete="name" maxlength="120" required></label><label for="institution">School or institution<input id="institution" name="institution" autocomplete="organization" maxlength="180" required></label></div><label for="interest">I’d like to discuss<select id="interest" name="interest"><option>Institutional advising</option><option>Educator development</option><option>Student formation</option><option>Speaking or a workshop</option><option>Something else</option></select></label><label for="message">What would you like to discuss?<textarea id="message" name="message" rows="4" maxlength="3000" placeholder="A challenge, an idea, or a question…" required></textarea></label><button class="button" type="submit">Prepare my inquiry</button></fieldset><noscript><p>Please use the direct contact link. JavaScript is needed to prepare an inquiry here.</p></noscript></form><p class="form-note">This prepares text in your browser. Nothing is sent or stored by this website.</p></div></div>
     </section>
   </main>
-  <footer class="footer wrap"><div class="footer-top"><a class="brand" href="#home"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 54 54" width="52" height="52" fill="currentColor"><path d="M1 5H39L40 16H38C37 10 34 8 29 8H24V36C24 40 25 41 30 41V43H10V41C15 41 16 40 16 36V8H11C6 8 4 10 3 16H1Z"/><path d="M49 16V26H47C46 20 43 18 39 18C35 18 33 20 33 23C33 26 35 28 41 30C48 33 52 36 52 41C52 48 46 52 39 52C35 52 32 50 30 50L29 52H27L26 40H28C30 47 34 49 39 49C43 49 46 47 46 44C46 40 43 39 37 36C30 33 27 30 27 25C27 19 32 15 39 15C43 15 45 17 46 17L47 16Z"/></svg></span>Dr. Tyler Shephard</a><p>Independent education consulting in Atchison, Kansas</p><a class="text-link" href="#home">Back to top</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Tyler Shephard</span><div><button class="plain-button" data-info="privacy">Privacy</button><button class="plain-button" data-info="credits">Sources & media credits</button></div></div></footer>
+  <footer class="footer wrap"><div class="footer-top"><a class="brand" href="#home"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 80 60" width="64" height="48" aria-hidden="true" fill="currentColor"><path d="M12 2H78L70 14H47L16 58H1L32 14H4Z"/><path fill="#ed174b" d="M49 18H76L68 29H50L66 44L56 58H22L30 47H53L37 32Z"/></svg></span><span class="brand-name">Dr. Tyler Shephard</span></a><p>Independent education consulting in Atchison, Kansas</p><a class="text-link" href="#home">Back to top</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Tyler Shephard</span><div><button class="plain-button" data-info="privacy">Privacy</button><button class="plain-button" data-info="credits">Sources & media credits</button></div></div></footer>
 
   <dialog id="video-dialog" class="video-dialog" aria-labelledby="video-title"><div class="dialog-top"><h2 id="video-title">The Freedom Fellows</h2><button class="close" data-close aria-label="Close video">×</button></div><div id="video-container"></div><p>Official film from Benedictine College. Playing loads Vimeo’s player and is subject to Vimeo’s privacy practices.</p><a href="https://www.benedictine.edu/academics/programs-distinction/freedom" target="_blank" rel="noopener noreferrer">Video not loading? Watch on the college website</a>
     </dialog>

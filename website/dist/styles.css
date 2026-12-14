@@ -6,8 +6,8 @@
   --paper: #fff;
   --wash: #f4f4f4;
   --rule: #ccc;
-  --display: Georgia, 'Times New Roman', serif;
-  --body: 'Avenir Next', Avenir, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --display: Manrope, system-ui, sans-serif;
+  --body: Manrope, system-ui, sans-serif;
   --edge: max(6vw, (100vw - 1280px) / 2);
   --space: clamp(4.5rem, 8vw, 8rem);
 }
@@ -16,7 +16,7 @@ html { scroll-padding-top: 6rem; scroll-behavior: smooth }
 body { margin: 0; font: 1.0625rem/1.62 var(--body); color: var(--ink); background: var(--paper) }
 ::selection { color: white; background: var(--deep) }
 h1,h2,h3,h4,p,figure { margin: 0 }
-h1,h2,h3,h4,.large-copy,.timeline-intro { font-family: var(--display); line-height: 1.08; letter-spacing: -.037em; font-weight: 400; text-wrap: balance }
+h1,h2,h3,h4,.large-copy,.timeline-intro { font-family: var(--display); line-height: 1.08; letter-spacing: -.048em; font-weight: 660; text-wrap: balance }
 h2 { font-size: clamp(2.5rem,4.35vw,4.25rem) }
 h3,h4 { font-size: clamp(1.8rem,2.6vw,2.75rem) }
 p { max-width: 65ch; text-wrap: pretty }
@@ -43,8 +43,6 @@ button { background: transparent; border: 0; padding: 0 }
 .header,.footer-top,.footer-bottom,.dialog-top { justify-content: space-between; gap: 1rem }
 .header { position: sticky; top: 0; z-index: 5; background: white; padding: 1.12rem var(--edge); border-bottom: 1px solid transparent }
 .header.is-scrolled { border-color: #ddd }
-.brand { gap: .8rem; font: 600 clamp(1.35rem,1.85vw,1.9rem)/1.1 var(--display); letter-spacing: -.035em; text-decoration: none; white-space: nowrap }
-.monogram { width: 1.9em; display: inline-flex; color: var(--red) }
 .monogram svg { width: 100%; height: auto }
 #nav { gap: clamp(1.25rem,2.5vw,2.75rem); font-weight: 600; font-size: .975rem }
 #nav a { text-decoration: none; display: flex; align-items: center; min-height: 44px }
@@ -52,16 +50,6 @@ button { background: transparent; border: 0; padding: 0 }
 #nav a:not(.button):is(:hover,[aria-current]) { color: var(--red); text-decoration: underline; text-underline-offset: .45em }
 .menu-toggle { display: none }
 
-/* A full-width portrait spread. The text sets the height when zoomed. */
-.hero { display: grid; grid-template-columns: 54% 46%; color: white; background: var(--red) }
-.hero-copy { grid-area: 1/1; align-self: center; padding: clamp(3.5rem,5vw,6rem) 5vw clamp(3.5rem,5vw,6rem) var(--edge) }
-.hero-photo { grid-area: 1/2; position: relative; min-height: min(45vw,43rem); background: #eee }
-.hero-photo img { position: absolute; height: 100%; object-fit: cover; object-position: 50% 30% }
-h1 { font-size: clamp(4rem,6.8vw,7.1rem); line-height: .99; letter-spacing: -.046em }
-.hero-copy p { margin: 1.7rem 0 2.05rem; font-size: clamp(1.125rem,1.46vw,1.4rem); line-height: 1.55; max-width: 43ch }
-.hero .button { color: var(--deep); background: white }
-.hero .button:hover { color: white; background: var(--ink) }
-.hero .text-link { color: white }
 .about,.approach-intro,.media-grid,.faq-grid,.contact-grid,.timeline { display: grid; align-items: start; gap: 3rem 7vw; grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
 .about { align-items: center; grid-template-columns: 1.12fr 1fr }
 .portrait img { aspect-ratio: 1.34; object-fit: cover; object-position: 64% top }
@@ -78,7 +66,7 @@ summary:hover,details[open] summary { color: var(--red) }
 summary span:last-child { font: 400 1.85rem/1 var(--body); color: var(--red); transition: transform .18s }
 details[open] summary span:last-child { transform: rotate(45deg) }
 .service summary { display: grid; grid-template-columns: 36% 1fr 2rem; gap: 0 4%; padding: 1.85rem 0 }
-.service summary span:first-child { font: 400 clamp(1.55rem,2.45vw,2.6rem)/1.18 var(--display); letter-spacing: -.035em }
+.service summary span:first-child { font: 610 clamp(1.55rem,2.45vw,2.6rem)/1.18 var(--display); letter-spacing: -.035em }
 .service .prompt { font-size: 1.0625rem; font-weight: 500 }
 .service-body { margin-left: 40%; padding: .85rem 3rem 2rem 0 }
 .service-body strong { display: block; color: var(--ink); font-size: .975rem }
@@ -165,15 +153,10 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
 .info-links { display: grid; gap: .85rem; margin-block: 1rem; color: var(--red) }
 #copy-status { margin: 1rem 0 0 }
 @media (min-width: 1800px) {
-  .hero { grid-template-columns: 1fr 50rem; padding-inline: calc((100vw - 1680px) / 2) }
-  .hero-copy { padding-inline: 0 5rem }
-  .hero-photo { min-height: 48rem }
 }
 @media (max-width: 1050px) {
   :root { --edge: 4vw }
   #nav { gap: 1.2rem }
-  .hero-copy { padding-right: 3vw }
-  .hero-copy .actions { gap: .6rem 1.25rem }
   .about,.media-grid,.approach-intro,.timeline,.contact-grid { column-gap: 5vw }
   .timeline-nav a { display: grid }
   .about { grid-template-columns: .9fr 1.1fr }
@@ -188,10 +171,7 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
   html:not(.has-menu) #nav { flex-wrap: wrap; gap: .5rem 1rem }
   .has-menu #nav:not(.is-open) { display: none }
   .has-menu #nav { position: absolute; inset: 100% 0 auto; padding: 1rem var(--edge) 1.5rem; background: white; border-block: 1px solid #ddd; max-height: calc(100dvh - 5rem); overflow: auto }
-  .has-menu #nav.is-open { display: grid; gap: .45rem }
-  .hero-copy { padding-block: 2.75rem }
-  h1 { font-size: 7.25vw }
-  .hero-copy p { font-size: 1.05rem; margin-block: 1.25rem 1.5rem }
+  .has-menu #nav.is-open { color: var(--ink); display: grid; gap: .45rem }
   .button { padding-inline: 1.15rem }
   .media-grid,.contact-grid { grid-template-columns: 1fr }
   .reading-list { max-width: 65ch }
@@ -203,14 +183,6 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
   :root { --edge: 6vw; --space: 3.75rem }
   html { scroll-padding-top: 4.75rem }
   body { font-size: 1rem }
-  .brand { font-size: 1.25rem; gap: .55rem }
-  .hero,.about,.approach-intro,.timeline,.faq-grid,.service summary { grid-template-columns: minmax(0,1fr) }
-  .hero-photo { grid-area: 1/1; min-height: 0; height: clamp(17rem,79vw,26rem) }
-  .hero-photo img { object-position: 50% 28% }
-  .hero-copy { grid-area: 2/1; padding: 2rem var(--edge) 2.5rem }
-  h1 { font-size: clamp(2.8rem,11.4vw,4.7rem); line-height: 1.04 }
-  h1 br:nth-of-type(2) { display: none }
-  .hero-copy p { max-width: 37ch }
   .actions { gap: .5rem 1rem }
   .portrait img { aspect-ratio: 2; object-position: center }
   .about,.approach-intro,.timeline,.media-grid { gap: 1.8rem }
@@ -233,11 +205,7 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
   .footer-bottom { flex-direction: column }
 }
 @media(max-width: 380px) {
-  .brand { font-size: 1.08rem }
   .menu-toggle { font-size: .925rem; gap: .5rem }
-  .hero-copy .actions { gap: .5rem .9rem }
-  .hero .button { padding-inline: .85rem }
-  .hero .actions a { font-size: .935rem }
 }
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
@@ -245,15 +213,13 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
 }
 
 /* GameHub design-taste-frontend moments. See effects.js for the MIT license. */
-.hero-copy { position: relative; align-self: stretch; display: grid; align-content: center; isolation: isolate }
 .print-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .47; pointer-events: none }
 .hero-photo,.portrait,.video-poster { overflow: hidden }
-.hero-photo { background: var(--deep) }
-.question strong { font-weight: inherit; color: #efd19b }
-.approach-intro .question { font: 400 clamp(1.55rem,2.35vw,2.5rem)/1.28 var(--display); letter-spacing: -.02em }
+.question strong { font-weight: inherit; color: #ff7796 }
+.approach-intro .question { font: 550 clamp(1.55rem,2.35vw,2.5rem)/1.28 var(--display); letter-spacing: -.02em }
 .mo-wh .mo-w { color: #999; transition: color 160ms ease }
 .mo-wh .mo-w.is-on { color: white }
-.mo-wh strong .mo-w.is-on { color: #efd19b }
+.mo-wh strong .mo-w.is-on { color: #ff7796 }
 /* window-parallax: the picture is cut taller than its frame by --mo-travel each way and moved by
    transform with the scroll. */
 .mo-wp { --mo-travel: 12%; position: relative; overflow: hidden; isolation: isolate; }
@@ -269,8 +235,6 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
   [data-moment="headline-arrives"].is-live:not(.is-done):not(h1):not(h2) > :not(h1):not(h2) { opacity: 0; }
   .mo-pd--film.is-armed > img { filter: grayscale(1) contrast(.55) brightness(1.32); transform: scale(1.06) }
   .portrait img { transform-origin: 64% 0 }
-  .hero-photo img { animation: portrait-in 1.35s var(--out) both; transform-origin: 50% 30% }
-  .print-field { animation: ink-in 1.65s var(--out) both }
   #nav a:not(.button) { position: relative }
   #nav a:not(.button):is(:hover,[aria-current]) { text-decoration: none }
   #nav a:not(.button)::after { content: ""; position: absolute; bottom: .25rem; inset-inline: 0; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .28s var(--out) }
@@ -299,18 +263,152 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
     .header::after { content: ""; position: absolute; width: 100%; height: 3px; bottom: -1px; left: 0; background: var(--red); transform-origin: left; animation: read-page linear both; animation-timeline: scroll(root) }
   }
 }
-@media (max-width: 720px) { .print-field { opacity: .31 } }
-@keyframes portrait-in {
-  from { clip-path: inset(0 0 0 94%); transform: scale(1.1) }
-  to { clip-path: inset(0); transform: scale(1) }
-}
-@keyframes ink-in { from { opacity: 0; transform: translateX(-12%) } }
 @keyframes read-page { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 @keyframes open-panel { from { opacity: .1; transform: translateY(10px) } }
 @keyframes dim { from { opacity: 0 } }
 @media (prefers-reduced-motion: reduce), print {
   .print-field { display: none }
   .mo-wh .mo-w { color: white }
-  .mo-wh strong .mo-w { color: #efd19b }
+  .mo-wh strong .mo-w { color: #ff7796 }
   .hero-copy *, .portrait img { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important }
+}
+
+@font-face { font-family: Manrope; src: url("assets/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap }
+:root { --night: #08080b; --bright: #dc1046; --head: 5.6rem }
+body { letter-spacing: -.016em }
+.button { border-radius: 100px; font-weight: 700; gap: .55rem }
+.brand { text-decoration: none; gap: 1rem; letter-spacing: -.045em; font-size: 1.35rem; font-weight: 750 }
+.header .brand-name { display: none }
+.monogram { display: flex; color: inherit }
+.monogram svg { width: 3.9rem }
+.header { min-height: var(--head); background: var(--night); color: white; padding-block: .95rem; border: 0 }
+.header.is-scrolled { box-shadow: 0 1px 0 #ffffff24 }
+#nav { font-size: .94rem; font-weight: 550; gap: clamp(1.25rem,3vw,3.75rem) }
+#nav a:not(.button):is(:hover,[aria-current]) { color: inherit }
+#nav .button { font-weight: 660; padding: .76rem 1.4rem; background: white; color: var(--ink) }
+#nav .button span { font-size: 1.3rem; line-height: 1 }
+#nav .button:hover { background: #eee }
+.hero { position: relative; display: flex; isolation: isolate; overflow: hidden; background: var(--night); color: white; min-height: max(42rem, min(calc(100svh - var(--head)),65vw)); align-items: center }
+.silk,.silk canvas,.hero::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.silk { z-index: -3; background: #08080b; overflow: hidden }
+.silk canvas { display: none }
+.silk.shaded canvas { display: block }
+.silk:not(.shaded)::before { content: ""; position: absolute; inset: -30%; background: repeating-linear-gradient(125deg,#08080b 20%,#4e031b 30%,#ca0b38 38%,#140510 48%); mask-image: linear-gradient(90deg, transparent 25%, black 65%); animation: folds 7s ease-in-out infinite alternate paused }
+.silk.moving::before { animation-play-state: running }
+@keyframes folds { to { transform: translate(10%,-7%) rotate(-8deg) scale(1.12) } }
+.hero::after { content: ""; z-index: -1; background: linear-gradient(to bottom,var(--night),transparent 18%,transparent 72%,#08080beb), linear-gradient(90deg,#08080bba,transparent 64%) }
+.hero-photo { position: absolute; bottom: 0; right: max(-4vw,(100vw - 1550px)/2); width: min(63vw, max(94svh,40rem),62rem); aspect-ratio: 1; z-index: -2; pointer-events: none }
+@media(min-width:721px) {
+  .hero-photo { mask-image: linear-gradient(90deg,transparent,black 18%,black 84%,transparent),linear-gradient(0deg,transparent,black 20%); mask-composite: intersect }
+}
+.hero-photo svg { position: absolute }
+.hero-photo img { clip-path: url(#cutout); filter: grayscale(1) contrast(1.13); transform-origin: bottom }
+.hero-copy { padding: 4.5rem var(--edge) 8rem; width: 100% }
+h1 { font-size: clamp(5rem,9.45vw,10.75rem); font-weight: 640; letter-spacing: -.057em; line-height: .98 }
+.hero-copy p { max-width: min(40vw,30rem); margin: 2rem 0 2.4rem; font-size: clamp(1.125rem,1.5vw,1.42rem); line-height: 1.5; letter-spacing: -.021em; color: #f5eef2 }
+.hero .actions { gap: 1rem 2rem }
+.hero .button { background: var(--red); padding: 1.12rem 1.65rem }
+.hero .button:hover { background: #cf1043 }
+.watch,.watch span,.hero-tools,.hero-tools a,.pause:not([hidden]) { display: flex; align-items: center }
+.watch { gap: .8rem; min-height: 48px; font-size: 1rem; font-weight: 640 }
+.watch span,.pause { width: 2.85rem; height: 2.85rem; border: 1px solid #ffffff90; border-radius: 50%; justify-content: center }
+.watch span::after,.pause[data-paused=true] span { content: ""; border-block: 5px solid transparent; border-left: 8px solid white; margin-left: 3px }
+.pause:not([data-paused=true]) span { width: 9px; height: 12px; border-inline: 3px solid white }
+.hero-tools { position: absolute; inset: auto var(--edge) 1.85rem; justify-content: space-between }
+.hero-tools a { color: #f2f2f2; min-height: 44px; font-size: .875rem; gap: .8rem; font-weight: 550; text-decoration: none }
+.hero-tools a span { font: 1.6rem/1 system-ui }
+.pause { background: #08080b50 }
+.pause:hover,.watch:hover span { border-color: white; background: #ffffff26 }
+.statement { grid-column: 1/-1; font-size: clamp(3rem,6.6vw,7rem); line-height: 1.05; margin: 0 auto 5vw; max-width: 15ch; font-weight: 650; text-align: center; text-wrap: balance; letter-spacing: -.052em }
+.statement strong { font-weight: inherit; color: var(--red) }
+.statement .mo-w { color: #747478 }
+.statement .mo-w.is-on { color: var(--ink) }
+.statement strong .mo-w.is-on { color: var(--red) }
+.about-copy .large-copy { font-weight: 540; letter-spacing: -.035em }
+.portrait,.window,.video-poster,.inquiry { border-radius: 1.4rem }
+.work { background: #f5f5f7 }
+h2 { font-size: clamp(2.45rem,5.1vw,5.7rem); line-height: 1.04 }
+.service summary { padding-block: 2.2rem }
+.service summary span:first-child { letter-spacing: -.05em }
+.service summary span:last-child { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: white; color: var(--ink); font: 300 1.8rem/1 system-ui; justify-self: end }
+.service[open] summary span:last-child,.service summary:hover span:last-child { color: white; background: var(--red) }
+.approach { background: var(--night) }
+.timeline-nav a,.timeline-nav a::before { border-radius: .8rem; border: none }
+.stage-milestone { border-left: 3px solid var(--bright); padding-left: 1.4rem }
+.stage-milestone span { color: #ff8da9 }
+.timeline-stage .phase-weeks,.timeline-intro,.section-note,time { font-weight: 650 }
+.video-poster .play { width: 5rem; height: 5rem; background: white; color: var(--ink); font-size: 1.7rem }
+.video-poster:hover .play { color: var(--red) }
+.contact { background: var(--red); position: relative; isolation: isolate; overflow: hidden }
+.contact .print-field { opacity: .48 }
+.contact h2 { font-size: clamp(3.8rem,7.6vw,8.3rem); line-height: .98; letter-spacing: -.068em }
+.inquiry { background: var(--paper); padding: clamp(1.4rem,3.2vw,4rem); color: var(--ink) }
+.inquiry p { color: #555 }
+.inquiry .button { color: white; background: var(--ink) }
+.inquiry .button:hover { background: var(--red) }
+dialog { border-radius: 1.25rem }
+input,textarea,select { border-radius: .65rem; border-color: #89898c; padding: .88rem }
+.footer .monogram { color: var(--ink) }
+@media (prefers-reduced-motion:no-preference) {
+
+  .hero-photo { animation: enter-photo 1.45s cubic-bezier(.22,.8,.19,1) both }
+  @keyframes enter-photo { from { opacity: .12; transform: scale(1.08) translateY(5%) } }
+  .watch span,.hero-tools a span,.monogram svg path { transition: transform .4s var(--out) }
+  .watch:hover span { transform: scale(1.13) }
+  .hero-tools a:hover span { transform: translateY(.35rem) }
+  .brand:hover .monogram path:last-child { transform: translateX(4px) }
+  .service summary { transition: color .22s }
+  @supports (animation-timeline: view()) {
+    .portrait,.video-feature,.inquiry { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 48% }
+    @keyframes rise-in { from { transform: translateY(3rem) scale(.96) } }
+  }
+}
+@media(max-width:1050px) {
+  .hero { min-height: 40rem }
+  .hero-photo { width: 68vw; right: -10vw }
+  .hero .actions { gap: .8rem 1.2rem }
+  .hero-copy p { max-width: 45vw }
+  .hero .button { padding-inline: 1.25rem }
+  .hero .button,.watch { font-size: .93rem }
+  .has-menu #nav .button { background: var(--ink); color: white }
+}
+@media(max-width:880px) {
+  :root { --head: 4.5rem }
+  .header { padding-block: .65rem }
+  .monogram svg { width: 3.35rem }
+  .hero-photo { bottom: 0; width: 75vw; right: -13vw }
+  .hero .button::after { display: none }
+  .has-menu #nav.is-open { gap: .75rem }
+  .has-menu #nav .button { justify-self: start }
+  .hero .actions { gap: .8rem }
+  .hero-copy p { font-size: 1.04rem }
+}
+@media(max-width:720px) {
+  .about,.approach-intro,.timeline,.faq-grid,.service summary { grid-template-columns: minmax(0,1fr) }
+  .hero { align-items: flex-end; min-height: min(calc(100svh - var(--head)),60rem) }
+  .hero-photo { width: min(115vw,34rem); right: auto; left: 50%; translate: -50% 0; bottom: auto; top: -2.25rem }
+  .hero::after { background: linear-gradient(to bottom,#08080b,transparent 14%,transparent min(53vw,16rem),#08080b min(97vw,29rem)) }
+  .hero-copy { padding-block: min(80vw,24rem) 6.25rem; text-align: center }
+  h1 { font-size: clamp(3.65rem,15.4vw,5.3rem); line-height: .97 }
+  .hero-copy p { font-size: 1rem; margin: 1.3rem auto 1.7rem; max-width: 37ch }
+  .hero .actions { justify-content: center; gap: 1rem }
+  .hero-tools { bottom: 1rem }
+  .hero-tools a { font-size: .8rem }
+  .hero .button { padding: 1rem 1.05rem }
+  .watch { gap: .5rem }
+  .watch span { width: 2.2rem; height: 2.2rem }
+  .service summary { grid-template-columns: minmax(0,1fr) auto; padding-block: 1.6rem }
+  .statement { font-size: clamp(2.5rem,9vw,4.4rem); margin-bottom: 1.6rem }
+  .contact .print-field { opacity: .24 }
+  .portrait,.window,.video-poster { border-radius: 1rem }
+}
+@media(max-width:380px) {
+  .hero .button,.watch { font-size: .78rem }
+  .hero .actions { gap: .5rem }
+  .hero .button { padding-inline: .75rem }
+}
+@media(prefers-reduced-motion:reduce) {
+  .silk::before { animation: none !important }
+  .statement .mo-w { color: var(--ink) }
+  .statement strong .mo-w { color: var(--red) }
 }

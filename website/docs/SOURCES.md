@@ -25,3 +25,7 @@ College imagery and film are credited and do not imply endorsement. Availability
 - [Benedictine College’s web stylesheet](https://www.benedictine.edu/wp-content/themes/main/style.css?ver=1.0.162) supplies the red, dark red, near-black, and white colors. The TS monogram belongs to this design.
 - [The supplied Instagram Reel](https://www.instagram.com/reels/DeKEFjuRrOc/) provided the visual and writing checklist. No third-party scripts or embeds from the Reel are used.
 - The coaching question and school scenarios illustrate possible conversations. They are not attributed quotations or reported outcomes. Tyler’s role and college contact destination were rechecked against his [faculty profile](https://www.benedictine.edu/person/tyler-shephard).
+
+## Typography and motion
+
+Manrope variable Latin comes from @fontsource-variable/manrope 5.2.8. The SIL Open Font License is included in dist/assets/manrope-license.txt. See DESIGN.md for the GameHub motion sources and dist/effects.js for the MIT notice. Tyler’s portrait uses CSS clipping and monochrome styling. The original image file remains intact.

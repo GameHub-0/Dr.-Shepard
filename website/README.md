@@ -16,7 +16,8 @@ The local preview is http://127.0.0.1:4173. All deployable files live in `dist/`
 
 - `dist/index.html`: semantic content, proposed service descriptions, source links, and dialogs.
 - `dist/styles.css`: responsive layout and design tokens.
-- `dist/app.js`: navigation, scroll-aware formation timeline, inquiry preparation, opt-in video, and motion.
+- `dist/app.js`: navigation, scroll-aware formation timeline, inquiry preparation, and opt-in video.
+- `dist/effects.js`: WebGL fabric, ink, photo and type effects adapted from GameHub. See `docs/DESIGN.md` for provenance.
 - `dist/assets/`: locally bundled photographs and favicon.
 - `.openai/hosting.json`: Sites project identity and static output configuration.
 - `docs/`: design rationale, provenance, and verification notes.
@@ -35,7 +36,7 @@ Vimeo is loaded only after the visitor activates the film. Playback depends on V
 
 Before publishing a source change, run checks and review the affected desktop and phone views. Keep the Site's existing audience. Save and deploy the archive produced by the Sites source workflow. To roll back, redeploy the previous saved version; do not rewrite Git history. Deployment credentials must stay in memory and be passed only through the helper's stdin.
 
-Current code uses system fonts and no runtime dependencies. The initial document does not load a third-party player. These are performance measures, not a claimed Lighthouse score or availability guarantee. Production monitoring and direct delivery need their own operating arrangements.
+The site hosts Manrope locally and has no third-party runtime dependencies. The initial document does not load a third-party player. These are performance measures, not a claimed Lighthouse score or availability guarantee. Production monitoring and direct delivery need their own operating arrangements.
 
 ## Repository
 
