@@ -298,13 +298,13 @@ body { letter-spacing: -.016em }
 @keyframes folds { to { transform: translate(10%,-7%) rotate(-8deg) scale(1.12) } }
 .hero::after { content: ""; z-index: -1; background: linear-gradient(to bottom,var(--night),transparent 18%,transparent 72%,#08080beb), linear-gradient(90deg,#08080bba,transparent 64%) }
 .hero-photo { position: absolute; bottom: 0; right: max(-4vw,(100vw - 1550px)/2); width: min(63vw, max(94svh,40rem),62rem); aspect-ratio: 1; z-index: -2; pointer-events: none }
-@media(min-width:721px) {
+@media(min-width:480px) {
   .hero-photo { mask-image: linear-gradient(90deg,transparent,black 18%,black 84%,transparent),linear-gradient(0deg,transparent,black 20%); mask-composite: intersect }
 }
 .hero-photo svg { position: absolute }
 .hero-photo img { clip-path: url(#cutout); filter: grayscale(1) contrast(1.13); transform-origin: bottom }
 .hero-copy { padding: 4.5rem var(--edge) 8rem; width: 100% }
-h1 { font-size: clamp(5rem,9.45vw,10.75rem); font-weight: 640; letter-spacing: -.057em; line-height: .98 }
+h1 { font-size: clamp(5rem,9.45vw,10.75rem); font-weight: 640; letter-spacing: -.057em; line-height: 1.035 }
 .hero-copy p { max-width: min(40vw,30rem); margin: 2rem 0 2.4rem; font-size: clamp(1.125rem,1.5vw,1.42rem); line-height: 1.5; letter-spacing: -.021em; color: #f5eef2 }
 .hero .actions { gap: 1rem 2rem }
 .hero .button { background: var(--red); padding: 1.12rem 1.65rem }
@@ -389,7 +389,7 @@ input,textarea,select { border-radius: .65rem; border-color: #89898c; padding: .
   .hero-photo { width: min(115vw,34rem); right: auto; left: 50%; translate: -50% 0; bottom: auto; top: -2.25rem }
   .hero::after { background: linear-gradient(to bottom,#08080b,transparent 14%,transparent min(53vw,16rem),#08080b min(97vw,29rem)) }
   .hero-copy { padding-block: min(80vw,24rem) 6.25rem; text-align: center }
-  h1 { font-size: clamp(3.65rem,15.4vw,5.3rem); line-height: .97 }
+  h1 { font-size: clamp(3.65rem,15.4vw,5.3rem); line-height: 1.035 }
   .hero-copy p { font-size: 1rem; margin: 1.3rem auto 1.7rem; max-width: 37ch }
   .hero .actions { justify-content: center; gap: 1rem }
   .hero-tools { bottom: 1rem }
