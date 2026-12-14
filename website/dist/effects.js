@@ -110,64 +110,62 @@ function split(el, unit = 'words') {
 
 
 const fontsReady = (ms = 900) => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, ms))]);
-const lib = { reduced, clamp, once, scrub, split, fontsReady, coarse };
-
-// headline-arrives
-function headlineArrives(root, opts, lib) {
-  const heading = root.matches('h1, h2') ? root : root.querySelector(opts.heading || 'h1, h2');
-  if (!heading || lib.reduced() || document.documentElement.classList.contains('mo-safe')) { root.classList.add('is-done'); return {}; }
-  const unit = opts.unit === 'chars' ? 'chars' : 'words';
-  const inners = lib.split(heading, unit);
-  const rest = root === heading ? [] : [...root.children].filter(c => c !== heading);
-  root.classList.add('is-live');
-  const dur = opts.duration || 900, delay = opts.delay ?? 120, step = opts.stagger ?? (unit === 'chars' ? 22 : 38);
-  const EASE = 'cubic-bezier(.16, 1, .3, 1)';
-  const anims = [];
-  let done = false;
-  const finish = () => { if (done) return; done = true; root.classList.add('is-done'); root.classList.remove('is-live'); anims.forEach(a => { try { a.cancel(); } catch { /* finished */ } }); };
-  lib.fontsReady(500).then(() => {
-    if (done) return;
-    inners.forEach((i, k) => anims.push(i.animate([{ transform: 'translateY(108%)', opacity: 0.001 }, { transform: 'none', opacity: 1 }], { duration: dur, delay: delay + k * step, easing: EASE, fill: 'both' })));
-    const after = delay + Math.min(inners.length, 14) * step + 160;
-    rest.forEach((el, k) => anims.push(el.animate([{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700, delay: after + k * 110, easing: EASE, fill: 'both' })));
-    Promise.all(anims.map(a => a.finished)).then(finish, finish);
-  }).catch(finish);
-  setTimeout(finish, 2800);   // failsafe: whatever stalled, show the heading even if font loading stalls
-  return { destroy: finish };
+function lines(words) {
+  const out = [];
+  let top = null;
+  for (const w of words) {
+    const t = w.offsetTop;
+    if (top === null || Math.abs(t - top) > 2) { out.push([]); top = t; }
+    out[out.length - 1].push(w);
+  }
+  return out;
 }
 
-// picture-develops (film variant only)
-function film(root, img, opts, lib) {
-  const dur = Math.max(1000, +opts.duration || 1600);
-  let done = false, anim = null;
-  root.classList.add('mo-pd--film');
-  const finish = () => { if (done) return; done = true; anim?.cancel(); root.classList.remove('is-armed', 'is-live'); root.classList.add('is-done'); };
-  const arm = () => { if (!done) root.classList.add('is-armed'); };
-  const run = async () => {
+const lib = { reduced, clamp, once, scrub, split, fontsReady, coarse, lines, lerp: (a,b,t) => a+(b-a)*t };
+
+function linesRise(root, opts, lib) {
+  const heading = root.querySelector(opts.heading || 'h2, h1, h3');
+  if (!heading || lib.reduced() || document.documentElement.classList.contains('mo-safe')) { root.classList.add('is-done'); return {}; }
+  const inners = lib.split(heading, 'words');
+  const words = inners.map(i => i.parentElement);
+  const follow = [...root.querySelectorAll(opts.follow || '.section-head > :not(h1):not(h2):not(h3), .mo-lr__follow')].filter(el => el !== heading && !el.contains(heading));
+  // .is-live (the masks) is set only once the section nears the screen (see arm below): a section no observer reports keeps its heading
+  const EXPO = 'cubic-bezier(.16, 1, .3, 1)';
+  const anims = [];
+  let done = false, seen = null, arm = null;
+  const finish = () => { if (done) return; done = true; root.classList.add('is-done'); root.classList.remove('is-live'); anims.forEach(a => { try { a.cancel(); } catch { /* finished */ } }); };
+  lib.fontsReady().then(() => {
     if (done) return;
-    arm();
-    try { if (!img.complete) await new Promise(r => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }); } catch { /* shows anyway */ }
-    if (done) return;
-    root.classList.add('is-live');
-    // the darks come first (contrast), the colour last (saturation); the zoom settles over the whole run.
-    // The change starts on the first frame and runs evenly to a soft landing: a print that sat still for
-    // half a second would read as a picture still loading
-    anim = img.animate([
-      { filter: 'grayscale(1) contrast(.55) brightness(1.32)', transform: 'scale(1.06)' },
-      { filter: 'grayscale(.8) contrast(.82) brightness(1.14)', offset: 0.3 },
-      { filter: 'grayscale(.35) contrast(.95) brightness(1.04)', offset: 0.62 },
-      { filter: 'grayscale(0) contrast(1) brightness(1)', transform: 'none' },
-    ], { duration: dur, easing: 'cubic-bezier(.3, .2, .3, 1)', fill: 'both' });
-    root.classList.remove('is-armed');
-    anim.finished.then(finish, finish);
-  };
-  const r0 = root.getBoundingClientRect();
-  if (r0.bottom > 0 && r0.top < innerHeight * 1.25) arm();
-  const near = lib.once(root, arm, { threshold: 0, margin: '0px 0px 25% 0px' });
-  // it develops once a quarter of it is on screen (less of a frame taller than half the screen), so the
-  // faint print is seen only briefly before it starts to change
-  const seen = lib.once(root, run, { threshold: Math.min(0.25, 0.4 * innerHeight / Math.max(1, r0.height)) });
-  return { destroy() { near.destroy(); seen.destroy(); finish(); } };
+    const groups = lib.lines(words);
+    const lineOf = new Map();
+    groups.forEach((g, li) => g.forEach(w => lineOf.set(w, li)));
+    arm = lib.once(root, () => { if (!done) root.classList.add('is-live'); }, { threshold: 0, margin: '0px 0px 25% 0px' });
+    seen = lib.once(root, () => {
+      root.classList.add('is-live');
+      words.forEach(w => anims.push(w.querySelector('.mo-i').animate([{ transform: 'translateY(106%)' }, { transform: 'none' }], { duration: 1000, delay: lineOf.get(w) * 90, easing: EXPO, fill: 'both' })));
+      const after = groups.length * 90 + 160;
+      follow.forEach((el, k) => anims.push(el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: after + k * 100, easing: EXPO, fill: 'both' })));
+      Promise.all(anims.map(a => a.finished)).then(finish, finish);
+    }, { threshold: Math.min(opts.threshold ?? 0.3, 0.6 * innerHeight / Math.max(1, root.getBoundingClientRect().height)) });
+  }).catch(finish);
+  return { destroy() { arm?.destroy(); seen?.destroy(); finish(); } };
+}
+
+function giantTypePass(root, opts, lib) {
+  const type = root.querySelector('.mo-gt__type') || root.querySelector('h1, h2');
+  if (!type) return {};
+  const src = opts.image || type.dataset.image;
+  if (!src) return {};
+  type.style.setProperty('--mo-img', `url("${src}")`);
+  type.style.setProperty('--mo-x', `${lib.clamp(+(opts.focus ?? 50), 0, 100)}%`);
+  const fy = lib.clamp(+(opts.focusY ?? 62), 0, 100);
+  type.style.setProperty('--mo-y', `${fy}%`);
+  root.classList.add('is-live');
+  if (lib.reduced()) return {};
+  const travel = Math.max(0, Math.min(100, +opts.travel || 60));
+  const lo = lib.clamp(fy - travel / 2, 0, 100), hi = lib.clamp(fy + travel / 2, 0, 100);
+  const s = lib.scrub(root, p => { type.style.setProperty('--mo-y', `${lib.lerp(hi, lo, p).toFixed(2)}%`); }, { mode: 'view' });
+  return { destroy() { s.destroy(); root.classList.remove('is-live'); type.style.removeProperty('--mo-y'); } };
 }
 
 // word-highlight
@@ -268,209 +266,279 @@ function printField(root) {
 
 
 
-// GameHub silk-folds. Retain the analytic surface derivatives and satin lighting.
-// Map the lighting into our black-to-Benedictine-red range behind the photograph.
-const satin = `
-precision highp float;
-uniform vec2 resolution;
-uniform vec2 pointer;
-uniform float tick;
-float fx_hash(vec2 p) {
-  p = mod(floor(p), 1024.0);
-  vec3 q = fract(vec3(p.x, p.y, p.x + p.y) * vec3(0.1031, 0.11369, 0.13787) + fract(37.0 * 0.00731));
-  q += dot(q, q.yzx + 31.32);
-  return fract((q.x + q.y) * q.z);
-}
 
-vec2 fx_grad(vec2 i) { float a = fx_hash(i) * 6.2831853; return vec2(cos(a),sin(a)); }
-vec3 nd(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-  vec2 du = 30.0 * f * f * (f * (f - 2.0) + 1.0);
-  vec2 ga = fx_grad(i), gb = fx_grad(i + vec2(1.0, 0.0)), gc = fx_grad(i + vec2(0.0, 1.0)), gd = fx_grad(i + vec2(1.0, 1.0));
-  float va = dot(ga, f), vb = dot(gb, f - vec2(1.0, 0.0)), vc = dot(gc, f - vec2(0.0, 1.0)), vd = dot(gd, f - vec2(1.0, 1.0));
-  float k4 = va - vb - vc + vd;
-  float v = va + u.x * (vb - va) + u.y * (vc - va) + u.x * u.y * k4;
-  vec2 d = ga + u.x * (gb - ga) + u.y * (gc - ga) + u.x * u.y * (ga - gb - gc + gd) + du * (u.yx * k4 + vec2(vb, vc) - va);
-  return vec3(v, d);
-}
-
-
+// GameHub liquid-hover, only mounted around the opt-in film poster.
+const VERT = 'attribute vec2 a_pos; varying vec2 v_uv; void main() { v_uv = a_pos * 0.5 + 0.5; gl_Position = vec4(a_pos, 0.0, 1.0); }';
+// the flow map: a 2-channel vector field stored around 0.5 in 8 bits; each frame it diffuses, decays,
+// loses a dead zone of 1.5 levels (so a stored value within a level of the centre drains to zero) and
+// takes the pointer's velocity under a gaussian brush
+const FLOW = `precision mediump float; varying vec2 v_uv;
+uniform sampler2D u_prev; uniform vec2 u_pointer; uniform vec2 u_vel; uniform float u_decay; uniform float u_drain; uniform float u_radius; uniform vec2 u_texel; uniform float u_aspect;
 void main() {
-  vec2 uv = gl_FragCoord.xy / resolution;
-  vec2 p = (gl_FragCoord.xy - .5 * resolution) / resolution.y - pointer * .18;
-  float t = tick * .32 + .6;
-  // fold frame: a runs across the folds, b along them
-  float ang = radians(-34.0);
-  vec2 T = vec2(sin(ang), cos(ang));
-  vec2 A = vec2(T.y, -T.x);
-  float a = dot(p, A), b = dot(p, T);
-
-  // calm area: flatter cloth, no sheen, a lightness the page text reads on
-  float m = 0.0;
-  float mm = smoothstep(0.0, 0.5, m);
-  float depth = (0.12 + 0.32 * 0.92) * (1.0 - 0.8 * mm);
-
-  // uneven spacing: the across coordinate is stretched and squeezed by slow noise
-  vec3 wv = nd(vec2(a * 0.9 + 5.0, b * 0.35 - t * 0.6));
-  float aw = a + 0.2 * wv.x;
-  float dawA = 1.0 + 0.2 * 0.9 * wv.y, dawB = 0.2 * 0.35 * wv.z;
-
-  // folds gather a little toward one end, like hanging cloth
-  float fan = 1.0 + 0.36 * b;
-  float af = aw * fan;
-  vec2 dAF = vec2(fan * dawA, fan * dawB + 0.36 * aw);   // (d/da, d/db)
-
-  // slow bends of each fold, from noise along the fold and time
-  vec3 w1 = nd(vec2(b * 0.75 + 3.1, a * 0.3 + t * 2.0));
-  vec3 w2 = nd(vec2(b * 1.1 - 7.3, a * 0.45 - t * 1.6 + 5.0));
-  float ph1 = 2.1 * w1.x, ph2 = 2.4 * w2.x;
-  vec2 dph1 = 2.1 * vec2(0.3 * w1.z, 0.75 * w1.y);
-  vec2 dph2 = 2.4 * vec2(0.45 * w2.z, 1.1 * w2.y);
-
-  float f1 = 7.4, f2 = 12.9, f3 = 3.9;
-  float s1 = f1 * af + ph1 + t * 1.7;
-  float s2 = f2 * af + ph2 - t * 1.2 + 1.3;
-  float s3 = f3 * af + 0.8 * ph2 + 2.2;
-  // the second fold set comes and goes along the cloth, so the folds are not a row of equal stripes
-  float k2 = 0.22 + 0.3 * (0.5 + 0.5 * w1.x);
-  float h = sin(s1) + k2 * sin(s2) + 0.6 * sin(s3);
-  vec2 dh = cos(s1) * (f1 * dAF + dph1) + k2 * cos(s2) * (f2 * dAF + dph2) + 0.6 * cos(s3) * (f3 * dAF + 0.8 * dph2);
-  float hs = h - 0.12 * h * h;
-  dh *= 1.0 - 0.24 * h;
-
-  vec2 g = (A * dh.x + T * dh.y) * depth / 4.6;
-  vec3 n = normalize(vec3(-g, 1.0));
-
-  // light from the upper left, the viewer straight ahead
-  vec3 L = normalize(vec3(-0.5, 0.62, 0.6));
-  vec3 V = vec3(0.0, 0.0, 1.0);
-  vec3 H = normalize(L + V);
-  float diff = clamp((dot(n, L) + 0.25) / 1.25, 0.0, 1.0);
-  diff = diff * diff * (3.0 - 2.0 * diff);
-
-  // anisotropic sheen, broad: wider across the folds than a thin line, long along them
-  vec3 X = normalize(vec3(A, 0.0) - n * dot(vec3(A, 0.0), n));
-  vec3 Y = normalize(cross(n, X));
-  float hx = dot(H, X), hy = dot(H, Y), hn = max(dot(H, n), 0.05);
-  float spec = exp(-(hx * hx / 0.034 + hy * hy / 0.9) / (hn * hn));
-  float broad = exp(-(hx * hx / 0.14 + hy * hy / 1.8) / (hn * hn));
-  float sk = 0.94 * (1.0 - mm);
-
-  float ao = 0.84 + 0.16 * smoothstep(-1.4, 0.8, hs);
-
-
-  float value = clamp(diff * ao * .78 + .34 * broad + .4 * spec,0.,1.4);
-  float weight = smoothstep(-.14,.74,uv.x + .13 * (1.0 - uv.y));
-  vec3 base = vec3(.031,.030,.042);
-  vec3 hue = vec3(.72,.017,.18) * value + vec3(.19,.034,.048)*spec;
-  gl_FragColor = vec4(base + hue * weight,1.);
+  vec4 c = texture2D(u_prev, v_uv);
+  vec4 n = texture2D(u_prev, v_uv + vec2(u_texel.x, 0.0)) + texture2D(u_prev, v_uv - vec2(u_texel.x, 0.0)) + texture2D(u_prev, v_uv + vec2(0.0, u_texel.y)) + texture2D(u_prev, v_uv - vec2(0.0, u_texel.y));
+  vec2 enc = mix(c.xy, n.xy * 0.25, 0.42);
+  vec2 fl = (enc - 0.5) * 2.0 * u_decay;
+  fl = sign(fl) * max(abs(fl) - vec2(u_drain), vec2(0.0));
+  vec2 d = (v_uv - u_pointer) * vec2(u_aspect, 1.0);
+  float g = exp(-dot(d, d) / (u_radius * u_radius));
+  fl += u_vel * g;
+  fl = clamp(fl, -1.0, 1.0);
+  gl_FragColor = vec4(fl * 0.5 + 0.5, 0.0, 1.0);
 }`;
+// the picture, displaced by the flow (the same dead zone, so a resting map draws the plain picture),
+// with a hair of colour split along the push and a wet shine: the slope of the flow's strength is
+// lit from the upper left, so a ripple has a bright crest and a shaded trough like water does
+const DRAW = `precision mediump float; varying vec2 v_uv;
+uniform sampler2D u_img; uniform sampler2D u_flow; uniform vec2 u_cover; uniform float u_amp; uniform vec2 u_ftex;
+vec2 flow(vec2 p) { vec2 f = (texture2D(u_flow, p).xy - 0.5) * 2.0; return sign(f) * max(abs(f) - vec2(1.5 / 255.0), vec2(0.0)); }
+void main() {
+  vec2 fl = flow(v_uv);
+  float m = length(fl);
+  float sx = length(flow(v_uv + vec2(u_ftex.x, 0.0))) - length(flow(v_uv - vec2(u_ftex.x, 0.0)));
+  float sy = length(flow(v_uv + vec2(0.0, u_ftex.y))) - length(flow(v_uv - vec2(0.0, u_ftex.y)));
+  float shine = clamp((sy - sx) * 2.5, -0.12, 0.28);
+  vec2 uv = (v_uv - 0.5) * u_cover + 0.5;
+  vec2 o = fl * u_amp;
+  vec3 col;
+  col.r = texture2D(u_img, uv - o * 1.01).r;
+  col.g = texture2D(u_img, uv - o).g;
+  col.b = texture2D(u_img, uv - o * 0.99).b;
+  col += shine + smoothstep(0.03, 0.5, m) * 0.06;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+const FS = 128;
 
-function silk(root) {
-  const canvas = root.querySelector('canvas');
-  const toggle = document.querySelector('.pause');
-  const gl = canvas.getContext('webgl', {alpha:false, depth:false, antialias:false});
-  let frame = 0, last = 0, elapsed = 0, visible = false;
-  let x = 0, y = 0, aimX = 0, aimY = 0;
-  const paused = () => toggle.dataset.paused === 'true';
-  const canRun = () => !paused() && visible && !document.hidden;
-  let render = () => {};
-  let release = () => {};
-  if (gl) {
-    const program = gl.createProgram();
-    const compile = (type, source) => {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-      gl.deleteShader(shader);
-    };
-    compile(gl.VERTEX_SHADER, 'attribute vec2 pos;void main(){gl_Position=vec4(pos,0.,1.);}');
-    compile(gl.FRAGMENT_SHADER, satin);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) gl.deleteProgram(program);
-    else {
-      gl.useProgram(program);
-      const plane = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, plane);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
-      release = () => {
-        gl.deleteBuffer(plane);
-        gl.useProgram(null);
-        gl.deleteProgram(program);
-      };
-      const pos = gl.getAttribLocation(program,'pos');
-      gl.enableVertexAttribArray(pos);
-      gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-      const uniforms = ['resolution','pointer','tick'].map(name => gl.getUniformLocation(program,name));
-      render = () => {
-        gl.viewport(0,0,canvas.width,canvas.height);
-        gl.uniform2f(uniforms[0], canvas.width, canvas.height);
-        gl.uniform2f(uniforms[1], x, y);
-        gl.uniform1f(uniforms[2], elapsed);
-        gl.drawArrays(gl.TRIANGLES,0,3);
-      };
-      root.classList.add('shaded');
-    }
-  }
-  const resize = () => {
-    const scale = Math.min(1, 1100 / root.clientWidth, 900 / root.clientHeight);
-    canvas.width = Math.ceil(root.clientWidth * scale);
-    canvas.height = Math.ceil(root.clientHeight * scale);
-    render();
+function liquidHover(root, opts, lib) {
+  const img = root.querySelector('img');
+  if (!img) return {};
+  root.classList.add('mo-lq');
+  if (lib.reduced() || lib.coarse() || root.dataset.momentOff != null) return {};
+  const amp = 0.2 * lib.clamp(+opts.strength || 0.7, 0.1, 1);
+  const radius = lib.clamp(+opts.radius || 0.14, 0.05, 0.3);
+  const decay = lib.clamp(+opts.decay || 0.985, 0.9, 0.995);
+  let canvas = null, gl = null, progFlow = null, progDraw = null, tex = null, fbo = [], raf = 0, near = false, dead = false, energy = 0, ping = 0, freeTimer = 0, lastT = 0;
+  const pt = { x: 0.5, y: 0.5, vx: 0, vy: 0, has: false };
+  // the page's one count of live WebGL contexts (window.__tpGl, at most __tpGlMax or 4): refused, the photograph stays as it is
+  const tpMax = () => window.__tpGlMax || 4;
+  let held = false;
+  const take = () => { const n = window.__tpGl || 0; if (n >= tpMax()) return false; window.__tpGl = n + 1; held = true; return true; };
+  const give = () => { if (held) { window.__tpGl = Math.max(0, (window.__tpGl || 0) - 1); held = false; } };
+  const fail = why => { give(); if (canvas) { try { gl?.getExtension('WEBGL_lose_context')?.loseContext(); } catch { /* gone */ } canvas.remove(); } canvas = gl = null; fbo = []; root.dataset.momentFallback = why; dead = true; };
+
+  const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader'); return s; };
+  const program = frag => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, frag)); gl.bindAttribLocation(p, 0, 'a_pos'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link'); return p; };
+  const target = () => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, FS, FS, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return { t, f };
   };
-  const draw = now => {
-    if (!canRun()) return;
-    if (now - last >= 32) {
-      elapsed += Math.min(now - last, 64) / 1000;
-      last = now;
-      x += (aimX - x) * .12;
-      y += (aimY - y) * .12;
-      render();
-    }
-    frame = requestAnimationFrame(draw);
+  // both flow buffers to the centre value: no flow anywhere
+  const clear = () => {
+    if (!gl) return;
+    gl.clearColor(0.5, 0.5, 0, 1);
+    for (const { f } of fbo) { gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.clear(gl.COLOR_BUFFER_BIT); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   };
-  const sync = () => {
-    cancelAnimationFrame(frame);
-    root.classList.toggle('moving', canRun());
-    if (canRun() && root.classList.contains('shaded')) frame = requestAnimationFrame(draw);
+  const size = () => {
+    const w = root.clientWidth, h = root.clientHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const cap = Math.sqrt(1.2e6 / Math.max(1, w * h));          // about 1.2 megapixels at most
+    const s = Math.min(dpr, cap);
+    canvas.width = Math.max(2, Math.round(w * s)); canvas.height = Math.max(2, Math.round(h * s));
   };
-  const play = () => {
-    const stop = !paused();
-    toggle.dataset.paused = String(stop);
-    toggle.setAttribute('aria-label',stop ? 'Play background motion' : 'Pause background motion');
-    sync();
+  const mount = () => {
+    if (dead || canvas || !img.naturalWidth) return;
+    if (!take()) return;
+    canvas = document.createElement('canvas');
+    canvas.className = 'mo-lq__gl';
+    canvas.setAttribute('aria-hidden', 'true');
+    const attrs = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power' };
+    gl = canvas.getContext('webgl', attrs) || canvas.getContext('experimental-webgl', attrs);
+    if (!gl) return fail('no-webgl');
+    try {
+      progFlow = program(FLOW); progDraw = program(DRAW);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      if (gl.getError() !== gl.NO_ERROR) throw new Error('texture');
+      fbo = [target(), target()];
+      clear();
+    } catch (e) { console.warn('liquid-hover:', e.message); return fail('shader-error'); }
+    size();
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); free(); }, { once: true });
+    root.append(canvas);
+    draw();
   };
+  const free = () => { give(); if (!canvas) return; try { gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch { /* gone */ } canvas.remove(); canvas = gl = null; fbo = []; if (raf) cancelAnimationFrame(raf); raf = 0; energy = 0; };
+  const u = (p, n) => gl.getUniformLocation(p, n);
+  const draw = () => {
+    if (!gl) return;
+    const ca = canvas.width / canvas.height, ia = img.naturalWidth / img.naturalHeight;
+    // the decay and the drain are per 16.7 ms of wall time, not per frame, so a ripple lives about a
+    // second on a slow machine too (a dropped frame decays as the frames it stood for, 6 at most)
+    const now = performance.now(), frames = lastT ? Math.min(6, Math.max(0.25, (now - lastT) / 16.67)) : 1;
+    lastT = now;
+    const decayF = Math.pow(decay, frames), drain = Math.min(0.04, 1 / 255 * frames);
+    // the flow step
+    gl.useProgram(progFlow);
+    gl.viewport(0, 0, FS, FS);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo[1 - ping].f);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fbo[ping].t);
+    gl.uniform1i(u(progFlow, 'u_prev'), 0);
+    gl.uniform2f(u(progFlow, 'u_pointer'), pt.x, pt.y);
+    gl.uniform2f(u(progFlow, 'u_vel'), pt.vx, pt.vy);
+    gl.uniform1f(u(progFlow, 'u_decay'), decayF);
+    gl.uniform1f(u(progFlow, 'u_drain'), drain);
+    gl.uniform1f(u(progFlow, 'u_radius'), radius);
+    gl.uniform2f(u(progFlow, 'u_texel'), 1 / FS, 1 / FS);
+    gl.uniform1f(u(progFlow, 'u_aspect'), ca);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    ping = 1 - ping;
+    // the picture
+    gl.useProgram(progDraw);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fbo[ping].t);
+    gl.uniform1i(u(progDraw, 'u_img'), 0);
+    gl.uniform1i(u(progDraw, 'u_flow'), 1);
+    gl.uniform2f(u(progDraw, 'u_cover'), ia > ca ? ca / ia : 1, ia > ca ? 1 : ia / ca);
+    gl.uniform1f(u(progDraw, 'u_amp'), amp);
+    gl.uniform2f(u(progDraw, 'u_ftex'), 1 / FS, 1 / FS);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // the strongest flow the map can still hold: what this frame injected plus what was there, decayed
+    // and drained exactly as the shader does it (diffusion only lowers it further), so the loop stops
+    // only once the map is really empty. The pointer's push is spent over a few frames whatever the
+    // frame rate, so a slow machine injects the same push in fewer, larger steps.
+    energy = Math.min(1, Math.max(0, energy * decayF - drain) + Math.hypot(pt.vx, pt.vy));
+    pt.vx *= 0.55; pt.vy *= 0.55;
+  };
+  const loop = () => {
+    raf = 0;
+    if (!gl || !near || document.hidden) return;
+    draw();
+    if (energy > 0) raf = requestAnimationFrame(loop);
+    else { pt.vx = pt.vy = 0; clear(); draw(); energy = 0; lastT = 0; }   // the ripple spent: no flow, the plain picture
+  };
+  const wake = () => { if (!raf && gl && near) { if (!energy) lastT = 0; raf = requestAnimationFrame(loop); } };
   const move = e => {
-    aimX = e.clientX / innerWidth - .5;
-    aimY = .5 - e.clientY / innerHeight;
+    const r = root.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
+    if (pt.has) { pt.vx = lib.clamp(pt.vx + (x - pt.x) * 4.0, -1, 1); pt.vy = lib.clamp(pt.vy + (y - pt.y) * 4.0, -1, 1); }
+    pt.x = x; pt.y = y; pt.has = true;
+    wake();
   };
-  const io = new IntersectionObserver(entries => { visible = entries.at(-1).isIntersecting; sync(); });
+  const leave = () => { pt.has = false; };
+  const io = new IntersectionObserver(es => {
+    near = es[es.length - 1].isIntersecting;
+    clearTimeout(freeTimer);
+    if (near) { if (img.complete && img.naturalWidth) mount(); else img.addEventListener('load', mount, { once: true }); wake(); }
+    else freeTimer = setTimeout(free, 4000);
+  }, { rootMargin: '20% 0px' });
   io.observe(root);
-  resize();
-  toggle.hidden = false;
-  toggle.addEventListener('click', play);
-  addEventListener('resize', resize);
-  addEventListener('pointermove', move, {passive:true});
-  document.addEventListener('visibilitychange', sync);
-  return { destroy() {
-    io.disconnect();
-    cancelAnimationFrame(frame);
-    release();
-    toggle.hidden = true;
-    toggle.removeEventListener('click',play);
-    removeEventListener('resize',resize);
-    removeEventListener('pointermove',move);
-    document.removeEventListener('visibilitychange',sync);
-    root.classList.remove('moving','shaded');
-  }};
+  const ro = new ResizeObserver(() => { if (canvas) { size(); draw(); } });
+  ro.observe(root);
+  root.addEventListener('pointermove', move, { passive: true });
+  root.addEventListener('pointerleave', leave);
+  const vis = () => { if (!document.hidden) wake(); };
+  document.addEventListener('visibilitychange', vis);
+  return { destroy() { near = false; img.removeEventListener('load', mount); io.disconnect(); ro.disconnect(); clearTimeout(freeTimer); root.removeEventListener('pointermove', move); root.removeEventListener('pointerleave', leave); document.removeEventListener('visibilitychange', vis); free(); } };
+}
+
+
+// GameHub photo-chapters. Leave the headline and controls stable during a wipe.
+// Buttons move to the same scroll positions as a wheel or touch gesture.
+function photoChapters(root) {
+  const stage = root.querySelector('.hero-stage');
+  const pics = [...stage.querySelectorAll('.chapter')];
+  const controls = stage.querySelector('.chapter-controls');
+  const count = controls.querySelector('.chapter-count');
+  const status = controls.querySelector('[role=status]');
+  let current = -1, frame = 0, travel = 0, head = 0;
+  function show(k) {
+    if (k === current) return;
+    current = k;
+    count.textContent = (k + 1) + ' / ' + pics.length;
+    pics.forEach((img,i) => img.setAttribute('aria-hidden', String(i !== k)));
+  }
+  function draw(p) {
+    const seg = 1 / pics.length;
+    let k = 0;
+    pics.forEach((pic,i) => {
+      const u = i === 0 ? 1 : clamp((p - (i - .25) * seg) / (.45 * seg));
+      const e = 1 - (1 - u) ** 3;
+      pic.style.setProperty('--cut', ((1-e)*100).toFixed(2) + '%');
+      pic.style.setProperty('--zoom', (1 + .055 * (1-e)).toFixed(4));
+      if (u >= .5) k = i;
+    });
+    show(k);
+  }
+  const tick = () => {
+    frame = 0;
+    if (!travel) return;
+    draw(clamp((head - root.getBoundingClientRect().top) / travel));
+  };
+  const request = () => { if (!frame && travel) frame = requestAnimationFrame(tick); };
+  function size() {
+    head = document.querySelector('.header').getBoundingClientRect().height;
+    const height = stage.offsetHeight;
+    const fits = !reduced() && height + head <= innerHeight + 2 && innerHeight >= 600;
+    travel = fits ? Math.round(height * 1.18) : 0;
+    root.style.setProperty('--travel',travel + 'px');
+    root.classList.toggle('held',fits);
+    if (fits) tick();
+    else draw(Math.max(0,current) / (pics.length-1));
+  }
+  controls.hidden = false;
+  controls.addEventListener('click', event => {
+    const step = event.target.closest('button')?.dataset.step;
+    if (!step) return;
+    const next = (current + Number(step) + pics.length) % pics.length;
+    if (travel) {
+      const start = scrollY + root.getBoundingClientRect().top - head;
+      scrollTo({top:start + travel * next / (pics.length-1), behavior:'smooth'});
+    } else draw(next / (pics.length-1));
+    status.textContent = pics[next].alt;
+  });
+  addEventListener('scroll', request, {passive:true});
+  addEventListener('resize',size);
+  rq.addEventListener('change',size);
+  if (window.ResizeObserver) new ResizeObserver(size).observe(stage);
+  size();
+}
+
+// Iris opens from the first visible part of the audience selector.
+// Keep the entire surface available if a visitor tabs into it.
+function irisOpens(root) {
+  const inner = root.querySelector('.audience-inner');
+  const s = scrub(root, (p,r) => {
+    const u = clamp((innerHeight*.98 - r.top) / (innerHeight*.64));
+    const t = 1 - (1-u)**2;
+    const radius = Math.hypot(r.width * .5, r.height * .75) + 2;
+    inner.style.setProperty('--radius', (radius * t).toFixed(1)+'px');
+  }, {mode:'view'});
+  return {destroy() { s.destroy(); inner.style.removeProperty('--radius'); }};
 }
 
 const target = name => document.querySelector('[data-moment="' + name + '"]');
-const hero = target('headline-arrives');
+const hero = target('lines-rise');
 const question = target('word-highlight');
-const original = [hero.querySelector('h1'), question, document.querySelector('.statement')].map(el => [el, el.cloneNode(true)]);
+const original = [hero.querySelector('h1'),question].map(el => [el,el.cloneNode(true)]);
 let running = [];
 function syncMotion() {
   for (const effect of running) effect.destroy?.();
@@ -480,16 +548,15 @@ function syncMotion() {
   }
   hero.classList.remove('is-done');
   if (reduced()) return;
-  const photo = target('picture-develops');
-  photo.classList.remove('is-done');
-  running.push(headlineArrives(hero, { stagger: 88, delay: 55, duration: 940 }, lib));
-  running.push(film(photo, photo.querySelector('img'), { duration: 1550 }, lib));
-  running.push(wordHighlight(question, { from: .88, to: .65 }, lib));
-  running.push(windowParallax(target('window-parallax'), { travel: 10 }, lib));
-  running.push(wordHighlight(document.querySelector('.statement'), { from: .95, to: .67 }, lib));
-  running.push(silk(target('silk-folds')));
+  running.push(linesRise(hero, { threshold:.12 }, lib));
+  running.push(irisOpens(target('iris-opens')));
+  running.push(giantTypePass(target('giant-type-pass'), { travel:94, focusY:50 }, lib));
+  running.push(wordHighlight(question, {from:.88, to:.65}, lib));
+  running.push(windowParallax(target('window-parallax'), { travel:10 }, lib));
   running.push(printField(target('halftone-screen')));
+  if (window.ResizeObserver) running.push(liquidHover(target('liquid-hover'), {strength:.42, radius:.12}, lib));
 }
+photoChapters(target('photo-chapters'));
 rq.addEventListener('change', syncMotion);
 syncMotion();
 })();

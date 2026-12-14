@@ -17,7 +17,7 @@ The local preview is http://127.0.0.1:4173. All deployable files live in `dist/`
 - `dist/index.html`: semantic content, proposed service descriptions, source links, and dialogs.
 - `dist/styles.css`: responsive layout and design tokens.
 - `dist/app.js`: navigation, scroll-aware formation timeline, inquiry preparation, and opt-in video.
-- `dist/effects.js`: WebGL fabric, ink, photo and type effects adapted from GameHub. See `docs/DESIGN.md` for provenance.
+- `dist/effects.js`: Scroll chapters, WebGL liquid hover, ink, photo and type effects adapted from GameHub. See `docs/DESIGN.md` for provenance.
 - `dist/assets/`: locally bundled photographs and favicon.
 - `.openai/hosting.json`: Sites project identity and static output configuration.
 - `docs/`: design rationale, provenance, and verification notes.

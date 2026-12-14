@@ -60,6 +60,25 @@ const sections = [...document.querySelectorAll('main > section[id]')];
 const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
 const stageLinks = [...document.querySelectorAll('[data-timeline-link]')];
 const stages = [...document.querySelectorAll('.timeline-stage')];
+// Pinned chapters retain real article anchors. The fixed guide shows the
+// active range and the weeks that have already passed in this 15-week example.
+const weeks = Array.from({length:15}, () => {
+  const bar = document.createElement('span');
+  $('[data-moment="pinned-chapters"] .week-strip').append(bar);
+  return bar;
+});
+const weekEnds = [3,9,12,15];
+function showPhase(active) {
+  const index = stages.indexOf(active);
+  if (index < 0 || active.classList.contains('is-current')) return;
+  markCurrent(stageLinks, active.id);
+  stages.forEach(stage => stage.classList.toggle('is-current',stage===active));
+  const start = weekEnds[index-1] || 0;
+  weeks.forEach((bar,i) => {
+    bar.classList.toggle('passed', i < start);
+    bar.classList.toggle('current', i >= start && i < weekEnds[index]);
+  });
+}
 function markCurrent(links, id) {
   for (const link of links) {
     const current = link.hash === '#' + id;
@@ -74,9 +93,9 @@ function updateReadingPosition() {
   const boundary = Math.min(innerHeight * .42, 300);
   const current = sections.filter(section => section.getBoundingClientRect().top <= boundary).at(-1);
   markCurrent(navLinks, current?.id);
-  const active = stages.filter(stage => stage.getBoundingClientRect().top <= boundary).at(-1) || stages[0];
-  markCurrent(stageLinks, active?.id);
-  stages.forEach(stage => stage.classList.toggle('is-current', stage === active));
+  const phaseBoundary = Math.max(195,innerHeight*.5);
+  const active = stages.filter(stage => stage.getBoundingClientRect().top <= phaseBoundary).at(-1) || stages[0];
+  showPhase(active);
   document.querySelector('.header').classList.toggle('is-scrolled', scrollY > 20);
 }
 function requestReadingUpdate() { if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateReadingPosition); } }
@@ -88,3 +107,57 @@ stageLinks.forEach(link => link.addEventListener('click', () => {
   target?.focus({preventScroll:true});
 }));
 updateReadingPosition();
+
+// Keep the expanded photograph until another one is selected.
+const panels = $$('[data-panel]');
+for (const panel of panels) {
+  panel.addEventListener('click', () => {
+    for (const item of panels) item.setAttribute('aria-pressed',String(item === panel));
+  });
+}
+
+const audience = $('.audience');
+const choices = $$('[data-service]',audience);
+const audienceTitle = $('.audience-copy h2',audience);
+const audienceLink = $('.audience-copy a',audience);
+const audiencePicture = $('.audience-photo img',audience);
+const messages = {
+  'student-formation':[audienceTitle.textContent, audienceLink.textContent, 'mentoring'],
+  advising:['Help first-year students find their people.', 'Explore campus advising', 'teaching'],
+  development:['Turn hard moments into teachable ones.', 'Explore workshops', 'speaking']
+};
+let previousPicture;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+for (const choice of choices) {
+  choice.addEventListener('click', () => {
+    if (choice.getAttribute('aria-pressed') === 'true') return;
+    const id = choice.dataset.service;
+    const [title,label,photo] = messages[id];
+    const source = $('[data-panel="' + photo + '"] img');
+    choices.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
+    audienceTitle.textContent = title;
+    audienceLink.textContent = label;
+    audienceLink.hash = id;
+    previousPicture?.remove();
+    const last = audiencePicture.cloneNode();
+    last.alt = '';
+    previousPicture = last;
+    audiencePicture.src = source.src;
+    audiencePicture.alt = source.alt;
+    if (reduce.matches || !audiencePicture.animate) return;
+    const ease = 'cubic-bezier(.2,.85,.25,1)';
+    audienceTitle.animate([{transform:'translateY(14px)',opacity:.2},{transform:'none',opacity:1}],{duration:380,easing:ease});
+    audiencePicture.before(last);
+    const reveal = audiencePicture.animate([
+      {clipPath:'inset(100% 0 0)',transform:'scale(1.07)'},
+      {clipPath:'inset(0)',transform:'none'}
+    ],{duration:680,easing:ease});
+    reveal.finished.then(()=>last.remove(),()=>last.remove());
+  });
+}
+$('.audience-choices').hidden = false;
+audienceLink.addEventListener('click', () => {
+  const service = $(audienceLink.hash);
+  service.open = true;
+  requestAnimationFrame(() => $('summary', service).focus({preventScroll:true}));
+});

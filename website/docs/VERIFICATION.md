@@ -64,3 +64,9 @@ Checked the opening and classroom photo before and after the reveal. Tested poin
 ## December 14, 2026 identity and WebGL redesign
 
 Verified the new angular TS mark, monochrome portrait, headline, and shader in the in-app browser. The shader reached its running state, stopped on pause and on scroll away, and resumed on play. Enabling reduced motion restored a still opening. The film button launched the official dialog. Escape removed its iframe and restored focus. No horizontal overflow appeared in the checked viewports from 320 through 1920 pixels. The local asset total is 877,484 bytes including the variable font and license.
+
+## December 14, 2026 classroom and audience update
+
+Checked the scroll and button paths through all three photos and back. Fixed a sticky layout gap by moving scroll space from padding into the hero’s content box. Reviewed the speaking crop at 1280 × 600 and the gallery at 390 × 844. Checked layouts at 320, 390, 1024, 1152 and 1440 CSS pixels. At 320 × 568, enabling reduced motion removed the pin and left photo buttons working.
+
+Tested the three audience links, the expanding Speaking photo, focus on the workshop and school disclosures, the photographic headline, the 23-word highlight, the Weeks 10–12 phase and the WebGL poster canvas. The browser reported no errors during the checks. The automated delivery check measured 28,393 bytes of compressed HTML, CSS and JavaScript and 877,484 bytes of media.

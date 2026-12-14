@@ -30,10 +30,17 @@ for (const [,interest] of html.matchAll(/data-interest="([^"]+)"/g)) {
   if (!options.includes(interest)) problems.push(`Engagement has no inquiry option: ${interest}`);
 }
 // Keep the motion layer optional and include it in the same delivery budget.
-for (const name of ['silk-folds','headline-arrives','halftone-screen','picture-develops','word-highlight','window-parallax']) {
+for (const name of ['photo-chapters','lines-rise','giant-type-pass','iris-opens','pinned-chapters','liquid-hover','word-highlight']) {
   if (!html.includes('data-moment="' + name + '"')) problems.push('Missing effect target ' + name);
 }
 if (!html.includes('<script src="effects.js" defer></script>')) problems.push('Missing deferred effects');
+if (!html.includes('href="assets/tyler-classroom.webp" as="image"') || html.includes('silk-folds')) problems.push('Classroom must lead the homepage');
+for (const [,id] of html.matchAll(/data-service="([^"]+)"/g)) {
+  if (!html.includes('<details class="service" id="' + id + '"')) problems.push('Unmatched audience service ' + id);
+}
+for (const item of ['data-service=', 'data-panel=', 'class="chapter"']) {
+  if (html.split(item).length !== 4) problems.push('Expected three choices for ' + item);
+}
 let assetBytes = 0;
 for (const entry of await readdir(new URL('assets/',root))) {
   assetBytes += (await stat(new URL(`assets/${entry}`,root))).size;

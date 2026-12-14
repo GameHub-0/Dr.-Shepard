@@ -10,7 +10,7 @@ Verified November 16, 2026.
 
 ## Assets
 
-- `dist/assets/tyler-classroom.webp`: user-supplied `hero-2.webp`, 2000 × 1000 pixels. Used unchanged in the Meet Tyler section at the user’s request. Responsive CSS framing keeps Tyler and the classroom visible.
+- `dist/assets/tyler-classroom.webp`: user-supplied `hero-2.webp`, 2000 × 1000 pixels. Shown in the opening scene, Meet Tyler gallery, university panel and approach headline. Responsive CSS framing keeps Tyler and the classroom visible.
 
 - `dist/assets/portrait.jpg`: official 800-pixel portrait from Tyler's profile. Browser download originated from Benedictine's image CDN; user approved. Converted from downloaded WebP to correctly identified JPEG.
 - `dist/assets/education.jpg`: official Freedom Fellows photograph, downloaded from the provided program page; resized to 1800 pixels and converted to JPEG.
@@ -28,4 +28,4 @@ College imagery and film are credited and do not imply endorsement. Availability
 
 ## Typography and motion
 
-Manrope variable Latin comes from @fontsource-variable/manrope 5.2.8. The SIL Open Font License is included in dist/assets/manrope-license.txt. See DESIGN.md for the GameHub motion sources and dist/effects.js for the MIT notice. Tyler’s portrait uses CSS clipping and monochrome styling. The original image file remains intact.
+Manrope variable Latin comes from @fontsource-variable/manrope 5.2.8. The SIL Open Font License is included in dist/assets/manrope-license.txt. See DESIGN.md for the GameHub motion sources and dist/effects.js for the MIT notice. Tyler’s portrait appears beside the Meet Tyler heading. The original image file remains intact.
