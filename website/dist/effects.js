@@ -461,20 +461,36 @@ function liquidHover(root, opts, lib) {
 }
 
 
-// GameHub photo-chapters. Leave the headline and controls stable during a wipe.
+// GameHub photo-chapters. Keep each photograph, example and inquiry topic together.
 // Buttons move to the same scroll positions as a wheel or touch gesture.
 function photoChapters(root) {
   const stage = root.querySelector('.hero-stage');
   const pics = [...stage.querySelectorAll('.chapter')];
-  const controls = stage.querySelector('.chapter-controls');
-  const count = controls.querySelector('.chapter-count');
-  const status = controls.querySelector('[role=status]');
-  let current = -1, frame = 0, travel = 0, head = 0;
+  const controls = stage.querySelector('.audience-choices');
+  const choices = [...controls.querySelectorAll('button')];
+  const copy = stage.querySelector('.scene-copy');
+  const [heading, intro, link] = copy.children;
+  const messages = [
+    [heading.textContent, intro.textContent, link.textContent],
+    ['Help first-year students find their people.', 'Walk through a student’s first weeks on campus and find the moments when a personal invitation could make a difference.', 'Explore campus advising'],
+    ['What do you say after a student falls short?', 'Bring a conversation you’ve been putting off. Practice giving honest feedback while keeping the student engaged.', 'Explore educator workshops']
+  ];
+  link.addEventListener('click', () => {
+    const service = document.querySelector(link.hash);
+    service.open = true;
+    requestAnimationFrame(() => service.querySelector('summary').focus({preventScroll:true}));
+  });
+  let current = -1, frame = 0, travel = 0, head = 0, releaseTimer = 0;
   function show(k) {
     if (k === current) return;
     current = k;
-    count.textContent = (k + 1) + ' / ' + pics.length;
-    pics.forEach((img,i) => img.setAttribute('aria-hidden', String(i !== k)));
+    pics.forEach((img,i) => {
+      img.setAttribute('aria-hidden', String(i !== k));
+      choices[i].setAttribute('aria-pressed',String(i === k));
+    });
+    [heading.textContent, intro.textContent, link.textContent] = messages[k];
+    link.hash = choices[k].dataset.service;
+    if (!reduced()) copy.animate([{opacity:.3,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.2,1)'});
   }
   function draw(p) {
     const seg = 1 / pics.length;
@@ -490,7 +506,7 @@ function photoChapters(root) {
   }
   const tick = () => {
     frame = 0;
-    if (!travel) return;
+    if (!travel || releaseTimer) return;
     draw(clamp((head - root.getBoundingClientRect().top) / travel));
   };
   const request = () => { if (!frame && travel) frame = requestAnimationFrame(tick); };
@@ -505,16 +521,33 @@ function photoChapters(root) {
     else draw(Math.max(0,current) / (pics.length-1));
   }
   controls.hidden = false;
-  controls.addEventListener('click', event => {
-    const step = event.target.closest('button')?.dataset.step;
-    if (!step) return;
-    const next = (current + Number(step) + pics.length) % pics.length;
+  function release() {
+    clearTimeout(releaseTimer);
+    releaseTimer = 0;
+    request();
+  }
+  function waitForScroll() {
+    clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(release, 140);
+  }
+  addEventListener('scroll', () => { if (releaseTimer) waitForScroll(); }, {passive:true});
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    const start = scrollY + root.getBoundingClientRect().top - head;
+    const progress = index / (choices.length - 1);
+    // Selecting a destination skips intermediate chapters. Wheel and touch still scrub.
     if (travel) {
-      const start = scrollY + root.getBoundingClientRect().top - head;
-      scrollTo({top:start + travel * next / (pics.length-1), behavior:'smooth'});
-    } else draw(next / (pics.length-1));
-    status.textContent = pics[next].alt;
-  });
+      waitForScroll();
+      scrollTo({top:start + travel * progress, behavior:'smooth'});
+    } else {
+      root.scrollIntoView({block:'start', behavior:reduced() ? 'instant' : 'smooth'});
+    }
+    if (current !== index && !reduced()) {
+      stage.querySelector('.chapter-photos').animate(
+        [{opacity:.4, transform:'scale(1.045)'},{opacity:1, transform:'scale(1)'}],
+        {duration:550, easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+    draw(progress);
+  }));
   addEventListener('scroll', request, {passive:true});
   addEventListener('resize',size);
   rq.addEventListener('change',size);
@@ -522,7 +555,7 @@ function photoChapters(root) {
   size();
 }
 
-// Iris opens from the first visible part of the audience selector.
+// Iris reveals the biography gallery as it enters the viewport.
 // Keep the entire surface available if a visitor tabs into it.
 function irisOpens(root) {
   const inner = root.querySelector('.audience-inner');

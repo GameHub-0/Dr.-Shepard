@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Dr. Tyler Shephard">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/tyler-classroom.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/portrait.jpg" as="image" fetchpriority="high">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -24,62 +24,52 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header">
-    <a class="brand" href="#home" aria-label="Dr. Tyler Shephard home"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 80 60" width="64" height="48" aria-hidden="true" fill="currentColor"><path d="M12 2H78L70 14H47L16 58H1L32 14H4Z"/><path fill="#ed174b" d="M49 18H76L68 29H50L66 44L56 58H22L30 47H53L37 32Z"/></svg></span><span class="brand-name">Dr. Tyler Shephard</span></a>
+    <a class="brand" href="#home" aria-label="Dr. Tyler Shephard home"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 68 60" width="68" height="60" aria-hidden="true" fill="currentColor"><path d="M0 2h51l1 13h-2C48 7 46 5 33 5h-2v32c0 6 2 7 8 7v2H10v-2c7 0 9-1 9-7V5h-2C6 5 4 8 2 17H0Z"/><path d="M63 11v14h-2C58 12 41 11 41 20c0 9 25 9 25 24 0 16-17 17-29 12l-3 2h-1V48h6c6 11 19 9 19 1 0-10-24-9-24-24 0-12 14-16 26-12Z"/></svg></span><span class="brand-name">Dr. Tyler Shephard</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu <span aria-hidden="true"></span></button>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#about">About Tyler</a><a href="#work">Consulting</a><a href="#approach">Approach</a><a href="#perspectives">Media</a><a class="button" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <a href="#work">Consulting</a><a href="#about">About Tyler</a><a href="#approach">Approach</a><a href="#perspectives">Media</a><a class="button" href="#contact"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Get in touch</a>
     </nav>
   </header>
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title" data-moment="photo-chapters">
+    <section id="home" class="cover wrap" aria-labelledby="hero-title">
+      <div class="hero-copy" data-moment="lines-rise">
+        <div class="byline mo-lr__follow">Education consultant &amp; speaker</div>
+        <h1 id="hero-title">Character <em>in practice.</em></h1>
+        <p class="mo-lr__follow">I’m Dr. Tyler Shephard. I help schools and universities turn the values they teach into habits students carry beyond the classroom.</p>
+        <div class="actions mo-lr__follow"><a class="button" href="#work">Work with Tyler</a><a class="bio-link" href="#about">Meet Tyler</a></div>
+      </div>
+      <div class="print-portrait">
+        <div class="plate"></div>
+        <svg viewBox="0 0 800 800" class="likeness" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Dr. Tyler Shephard">
+          <defs><clipPath id="profile"><path d="M0 800Q11 696 75 668L159 632Q227 610 241 586L248 552L248 513Q229 480 225 445Q214 443 215 427L211 332Q210 318 229 328C188 185 295 101 374 95C461 86 590 171 551 319Q572 306 575 334L570 427Q568 438 558 437L546 500L547 548L555 576Q569 603 645 622L727 655Q790 677 800 800Z"/></clipPath></defs>
+          <image href="assets/portrait.jpg" width="800" height="800" clip-path="url(#profile)"/>
+        </svg>
+        <svg class="rays" viewBox="0 0 90 82" fill="currentColor" aria-hidden="true"><path d="M7 55Q13 16 22 4T26 19L12 56Q6 64 7 55M27 58Q68 8 74 16Q81 21 31 62Q23 68 27 58M38 74Q88 56 88 66Q91 72 41 79Q32 80 38 74"/></svg>
+      </div>
+    </section>
+    <section id="work" class="hero" aria-label="Work with Tyler" data-moment="photo-chapters">
       <div class="hero-stage">
+        <div class="audience-choices wrap" role="group" aria-label="Choose your audience" hidden>
+          <span>Explore by audience</span>
+            <button type="button" aria-pressed="true" aria-controls="audience-example" data-service="student-formation"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 10 16 3l14 7M4 10h24v18H4ZM1 28h30M13 28V18h6v10M8 14v2m0 4v2m16-8v2m0 4v2M16 9v3"/></svg>Schools</button>
+            <button type="button" aria-pressed="false" aria-controls="audience-example" data-service="advising"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 10 16 3l14 7v2H2ZM4 25h24M2 29h28M6 15v7m7-7v7m6-7v7m7-7v7"/></svg>Universities</button>
+            <button type="button" aria-pressed="false" aria-controls="audience-example" data-service="development"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6q7-2 14 3 7-5 14-3v19q-7-2-14 2-7-4-14-2ZM16 9v18M6 11l6 1.5M6 16l6 1.5M26 11l-6 1.5M26 16l-6 1.5"/></svg>Educators</button>
+        </div>
+        <div class="scene">
         <div class="chapter-photos">
-          <img class="chapter" src="assets/tyler-classroom.webp" alt="Dr. Tyler Shephard teaching a classroom of students" width="2000" height="1000" fetchpriority="high">
+          <img class="chapter" src="assets/tyler-classroom.webp" alt="Dr. Tyler Shephard teaching a classroom of students" width="2000" height="1000" loading="lazy">
           <img class="chapter" src="assets/education.jpg" alt="Tyler in conversation with two Benedictine students" width="1800" height="900" aria-hidden="true">
           <img class="chapter" src="assets/tyler-teaching.jpg" alt="Tyler presenting to Upward Bound students" width="1108" height="1478" aria-hidden="true">
         </div>
-        <div class="hero-copy" data-moment="lines-rise">
-          <h1 id="hero-title">Who are our <br>students becoming?</h1>
-          <p class="mo-lr__follow">I work with schools and universities to help students build character and find where they belong.</p>
-          <div class="actions mo-lr__follow"><a class="button" href="#work">Work with Tyler</a></div>
-        </div>
-        <div class="chapter-controls" hidden>
-          <button type="button" aria-label="Previous photo" data-step="-1">←</button>
-          <span class="chapter-count" aria-hidden="true">1 / 3</span>
-          <button type="button" aria-label="Next photo" data-step="1"><span>Next photo</span> →</button>
-          <span class="sr-only" role="status"></span>
-        </div>
-      </div>
-    </section>
-    <section class="section wrap about" id="about" aria-labelledby="about-title">
-      <div class="photo-fold" role="group" aria-label="Tyler’s work in photographs">
-        <button type="button" data-panel="mentoring" aria-pressed="true" aria-label="Mentoring"><img src="assets/education.jpg" width="1800" height="900" alt="Tyler talking with two students"><span>Mentoring</span></button>
-        <button type="button" data-panel="teaching" aria-pressed="false" aria-label="Teaching"><img src="assets/tyler-classroom.webp" width="2000" height="1000" alt="Tyler teaching a college class"><span>Teaching</span></button>
-        <button type="button" data-panel="speaking" aria-pressed="false" aria-label="Speaking"><img src="assets/tyler-teaching.jpg" width="1108" height="1478" alt="Tyler speaking to Upward Bound students"><span>Speaking</span></button>
-      </div>
-      <div class="about-copy">
-        <h2 id="about-title"><img src="assets/portrait.jpg" alt="Dr. Tyler Shephard" width="800" height="800" loading="lazy">Meet Tyler</h2>
-        <p class="large-copy">At Benedictine College, Tyler teaches sociology and leads the Center for Human Flourishing.</p>
-        <p>As Associate Dean of Students, he works on student support, belonging, and retention. He also teaches in the college’s graduate program in higher education.</p>
-        <p>Tyler holds an Ed.D. in Higher Education Leadership and Policy Studies from the University of Kansas, an MBA, and a bachelor’s degree in psychology from Benedictine College.</p>
-        <div class="actions"><a class="text-link" href="https://www.benedictine.edu/person/tyler-shephard" target="_blank" rel="noopener noreferrer">Official biography</a><a class="text-link" href="assets/tyler-shephard-speaker-bio.txt" download>Download speaker bio (TXT)</a></div>
-      </div>
-    </section>
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="audience" data-moment="iris-opens">
-        <div class="audience-inner wrap">
-          <div class="audience-choices" role="group" aria-label="Choose your audience" hidden>
-            <button type="button" aria-pressed="true" data-service="student-formation">Schools</button>
-            <button type="button" aria-pressed="false" data-service="advising">Universities</button>
-            <button type="button" aria-pressed="false" data-service="development">Educators</button>
-          </div>
-          <div class="audience-copy" aria-live="polite" aria-atomic="true">
-            <h2>Make belonging part of every school day.</h2>
+          <div class="scene-copy" id="audience-example" aria-live="polite" aria-atomic="true">
+            <h2>Make character part of the school day.</h2>
+            <p>Give mentors a plan for turning one school value into a weekly habit students can try and discuss.</p>
             <a class="button" href="#student-formation">Explore school partnerships</a>
           </div>
-          <div class="audience-photo"><img src="assets/education.jpg" width="1800" height="900" alt="Tyler in conversation with students"></div>
         </div>
       </div>
+    </section>
+    <section class="work" aria-labelledby="work-title">
       <div class="wrap section">
         <h2 id="work-title">Consulting and speaking</h2>
         <p class="section-intro">What would you like to change for your students? Choose a topic to see how you could work with Tyler.</p>
@@ -125,6 +115,20 @@
       </div>
     </section>
 
+    <section class="section wrap about" id="about" aria-labelledby="about-title">
+      <div data-moment="iris-opens"><div class="photo-fold audience-inner" role="group" aria-label="Tyler’s work in photographs">
+        <button type="button" data-panel="mentoring" aria-pressed="true" aria-label="Mentoring"><img src="assets/education.jpg" width="1800" height="900" alt="Tyler talking with two students"><span>Mentoring</span></button>
+        <button type="button" data-panel="teaching" aria-pressed="false" aria-label="Teaching"><img src="assets/tyler-classroom.webp" width="2000" height="1000" alt="Tyler teaching a college class"><span>Teaching</span></button>
+        <button type="button" data-panel="speaking" aria-pressed="false" aria-label="Speaking"><img src="assets/tyler-teaching.jpg" width="1108" height="1478" alt="Tyler speaking to Upward Bound students"><span>Speaking</span></button>
+      </div></div>
+      <div class="about-copy">
+        <h2 id="about-title">Meet <em>Tyler</em></h2>
+        <p class="large-copy">At Benedictine College, Tyler teaches sociology and leads the Center for Human Flourishing.</p>
+        <p>As Associate Dean of Students, he works on student support, belonging, and retention. He also teaches in the college’s graduate program in higher education.</p>
+        <p>Tyler holds an Ed.D. in Higher Education Leadership and Policy Studies from the University of Kansas, an MBA, and a bachelor’s degree in psychology from Benedictine College.</p>
+        <div class="actions"><a class="text-link" href="https://www.benedictine.edu/person/tyler-shephard" target="_blank" rel="noopener noreferrer">Official biography</a><a class="text-link" href="assets/tyler-shephard-speaker-bio.txt" download>Download speaker bio (TXT)</a></div>
+      </div>
+    </section>
     <section class="approach section" id="approach" aria-labelledby="approach-title">
       <div class="wrap">
         <div class="type-pass" data-moment="giant-type-pass">
@@ -168,7 +172,7 @@
     <fieldset id="inquiry-fields" disabled><div class="form-row"><label for="name">Your name<input id="name" name="name" autocomplete="name" maxlength="120" required></label><label for="institution">School or institution<input id="institution" name="institution" autocomplete="organization" maxlength="180" required></label></div><label for="interest">I’d like to discuss<select id="interest" name="interest"><option>Institutional advising</option><option>Educator development</option><option>Student formation</option><option>Speaking or a workshop</option><option>Something else</option></select></label><label for="message">What would you like to discuss?<textarea id="message" name="message" rows="4" maxlength="3000" placeholder="A challenge, an idea, or a question…" required></textarea></label><button class="button" type="submit">Prepare my inquiry</button></fieldset><noscript><p>Please use the direct contact link. JavaScript is needed to prepare an inquiry here.</p></noscript></form><p class="form-note">This prepares text in your browser. Nothing is sent or stored by this website.</p></div></div>
     </section>
   </main>
-  <footer class="footer wrap"><div class="footer-top"><a class="brand" href="#home"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 80 60" width="64" height="48" aria-hidden="true" fill="currentColor"><path d="M12 2H78L70 14H47L16 58H1L32 14H4Z"/><path fill="#ed174b" d="M49 18H76L68 29H50L66 44L56 58H22L30 47H53L37 32Z"/></svg></span><span class="brand-name">Dr. Tyler Shephard</span></a><p>Independent education consulting in Atchison, Kansas</p><a class="text-link" href="#home">Back to top</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Tyler Shephard</span><div><button class="plain-button" data-info="privacy">Privacy</button><button class="plain-button" data-info="credits">Sources & media credits</button></div></div></footer>
+  <footer class="footer wrap"><div class="footer-top"><a class="brand" href="#home"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 68 60" width="68" height="60" aria-hidden="true" fill="currentColor"><path d="M0 2h51l1 13h-2C48 7 46 5 33 5h-2v32c0 6 2 7 8 7v2H10v-2c7 0 9-1 9-7V5h-2C6 5 4 8 2 17H0Z"/><path d="M63 11v14h-2C58 12 41 11 41 20c0 9 25 9 25 24 0 16-17 17-29 12l-3 2h-1V48h6c6 11 19 9 19 1 0-10-24-9-24-24 0-12 14-16 26-12Z"/></svg></span><span class="brand-name">Dr. Tyler Shephard</span></a><p>Independent education consulting in Atchison, Kansas</p><a class="text-link" href="#home">Back to top</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Tyler Shephard</span><div><button class="plain-button" data-info="privacy">Privacy</button><button class="plain-button" data-info="credits">Sources & media credits</button></div></div></footer>
 
   <dialog id="video-dialog" class="video-dialog" aria-labelledby="video-title"><div class="dialog-top"><h2 id="video-title">The Freedom Fellows</h2><button class="close" data-close aria-label="Close video">×</button></div><div id="video-container"></div><p>Official film from Benedictine College. Playing loads Vimeo’s player and is subject to Vimeo’s privacy practices.</p><a href="https://www.benedictine.edu/academics/programs-distinction/freedom" target="_blank" rel="noopener noreferrer">Video not loading? Watch on the college website</a>
     </dialog>

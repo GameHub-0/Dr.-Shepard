@@ -233,8 +233,6 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
   #nav a:not(.button):is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1) }
   .button { transition: transform .18s var(--out), background .18s, color .18s }
   .button:active,.video-poster:active .play { transform: scale(.965) }
-  .hero .button::after { content: "→" / ""; font-size: 1.2em; line-height: 1; margin-left: .7em; transition: transform .28s var(--out) }
-  .hero .button:is(:hover,:focus-visible)::after { transform: translateX(.25em) }
   .service summary span:first-child { transition: transform .3s var(--out) }
   summary span:last-child { transition: transform .32s var(--out) }
   details[open] > :not(summary),dialog[open],#nav.is-open { animation: open-panel .28s var(--out) }
@@ -261,7 +259,6 @@ dialog h2 { font-size: clamp(1.65rem,3vw,2.4rem) }
   .print-field { display: none }
   .mo-wh .mo-w { color: white }
   .mo-wh strong .mo-w { color: #ff7796 }
-  .hero-copy * { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important }
 }
 
 @font-face { font-family: Manrope; src: url("assets/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap }
@@ -330,11 +327,68 @@ input,textarea,select { border-radius: .65rem; border-color: #89898c; padding: .
 #nav { gap: clamp(1rem,2.45vw,3rem) }
 #nav .button { background: var(--ink) }
 #nav .button:hover { background: var(--red) }
-.hero { position: relative; background: var(--night); color: white }
-.hero-stage { display: flex; align-items: end; justify-content: space-between; gap: 1rem; position: relative; isolation: isolate; padding: 6rem var(--edge) clamp(3rem,6.8svh,6rem); min-height: calc(100svh - var(--head)) }
-/* Sticky travel must be inside the containing block's content box. */
-.hero.held::after { content: ""; display: block; height: var(--travel) }
-.hero.held .hero-stage { position: sticky; top: var(--head) }
+/* The paper cover and its three independent print layers. */
+:root { --stock:#faf9f6; --strip:clamp(6rem,13svh,8rem) }
+html { scroll-padding-top:var(--head) }
+.header,.cover { background:var(--stock) }
+.header { box-shadow:inset 0 -1px #19161320 }
+.header .monogram svg { width:3.15rem }
+.header .brand { font-weight:750; font-size:clamp(1.17rem,1.72vw,1.57rem) }
+#nav .button { font-size:.97rem; padding:.78rem 1.4rem }
+.cover { display:grid; grid-template-columns:1.03fr 1fr; align-items:center; min-height:clamp(31rem,100svh - var(--head) - var(--strip),53rem); overflow:hidden; isolation:isolate }
+.hero-copy { padding-block:clamp(2.15rem,4.4svh,5rem); position:relative; z-index:1 }
+.byline,.audience-choices>span { font-weight:750; font-size:clamp(.76rem,1.02vw,.89rem); letter-spacing:.14em; text-transform:uppercase }
+.byline { display:flex; align-items:center; gap:1em }
+.byline::before { content:""; width:3.1em; height:2px; background:var(--red) }
+h1 { font:690 clamp(4rem,min(8.05vw,13.6svh),7.45rem)/1 var(--display); letter-spacing:-.069em; margin:.21em 0 .44em -.049em; text-wrap:initial }
+h1 em,h2 em { font:italic 1.1em/.97 "Times New Roman",Times,serif; color:var(--red); letter-spacing:-.06em }
+h1 em { display:block; width:max-content; position:relative }
+h1 em::after { content:""; position:absolute; left:28%; width:71%; top:98%; height:13%; transform-origin:left; background:var(--red); clip-path:polygon(0 83%,5% 64%,18% 39%,42% 10%,61% 2%,81% 9%,96% 31%,100% 46%,86% 34%,69% 33%,48% 42%,29% 61%,10% 87%,3% 100%) }
+.hero-copy p { max-width:40ch; font-size:clamp(1.06rem,1.43vw,1.34rem); line-height:1.56; color:#383633; font-weight:480; letter-spacing:-.018em }
+.hero-copy .actions { margin-top:clamp(1.5rem,2.4vw,2.75rem) }
+.hero-copy .button { padding:1.07rem 1.85rem }
+.bio-link { display:flex; align-items:center; color:var(--ink); font-size:1rem; min-height:44px; font-weight:680; text-underline-offset:.4em }
+.bio-link:hover { color:var(--red) }
+.print-portrait { position:relative; align-self:stretch; pointer-events:none }
+.plate,.likeness { position:absolute; left:51%; translate:-50% 0 }
+.plate { width:min(94%,65svh); aspect-ratio:1; bottom:-4%; border-radius:50%; background:radial-gradient(circle at 36% 12%,#d81a44,var(--red) 62%,var(--deep)); overflow:hidden }
+.plate::before { content:""; position:absolute; inset:-20%; background:radial-gradient(#520315aa .9px,transparent 1.2px) 0 0 / 4px 4px; transform:rotate(-22deg); mask-image:linear-gradient(145deg,#000 12%,transparent 54%,#000 82%) }
+.likeness { bottom:0; width:115%; height:110%; filter:grayscale(1) contrast(1.08); overflow:visible }
+.rays { position:absolute; right:8%; top:10%; color:var(--red); width:13% }
+@media(prefers-reduced-motion:no-preference) {
+  .plate { animation:ink .95s var(--out) both; transform-origin:50% 70% }
+  .rays { animation:ink .45s .68s var(--out) both; transform-origin:bottom left }
+  .likeness { animation:arrival .85s var(--out) both }
+  h1 em::after { animation:stroke .58s .72s var(--out) both }
+  @supports (animation-timeline:view()) {
+    .print-portrait { view-timeline:--cover }
+    .plate::before { animation:roll linear both; animation-timeline:--cover; animation-range:exit 0% exit 100% }
+  }
+}
+@keyframes ink { from { scale:.1; opacity:0 } }
+@keyframes arrival { from { transform:translateY(9%); opacity:0 } }
+@keyframes stroke { from { scale:0 1 } }
+@keyframes roll { to { transform:rotate(8deg) translateY(12%) } }
+
+/* The audience selector also controls the scroll chapters. */
+.hero { position:relative; background:var(--night); color:white }
+.hero.held::after { display:block; content:""; height:var(--travel) }
+.hero.held .hero-stage { position:sticky; top:var(--head) }
+.audience-choices:not([hidden]) { background:#141414; display:grid; grid-template-columns:1fr repeat(3,1.12fr); min-height:var(--strip); align-items:stretch }
+.audience-choices>span { align-self:center; color:#dedbd6; letter-spacing:.115em }
+.audience-choices button { display:flex; position:relative; align-items:center; justify-content:center; gap:1rem; font-size:clamp(1.18rem,1.8vw,1.8rem); letter-spacing:-.035em; font-weight:570; transition:background .3s }
+.audience-choices button::before { content:""; position:absolute; left:0; height:39%; width:1px; background:#fff4 }
+.audience-choices button::after { content:""; position:absolute; inset:auto 0 0; height:4px; transform:scaleX(0); background:#ef285a; transition:transform .4s var(--out) }
+.audience-choices button[aria-pressed=true]::after { transform:scaleX(1) }
+.audience-choices button[aria-pressed=true] svg { color:#ff557a }
+.audience-choices button:hover { background:var(--red) }
+.audience-choices button:hover svg { color:white }
+.scene { overflow:hidden; min-height:calc(100svh - var(--head) - var(--strip)); display:flex; align-items:end; position:relative; isolation:isolate; padding:clamp(3rem,10svh,8rem) var(--edge) clamp(2rem,6svh,6rem) }
+.scene-copy { max-width:39rem }
+.scene-copy h2 { font-size:clamp(2.55rem,min(5vw,8.4svh),5rem); max-width:16ch }
+.scene-copy p { font-size:clamp(1rem,1.4vw,1.3rem); line-height:1.5; max-width:42ch; margin:1.2em 0 1.6em }
+.scene-copy .button { background:white; color:var(--ink) }
+.scene-copy .button:hover { background:var(--red); color:white }
 .chapter-photos,.chapter,.chapter-photos::after { position: absolute; inset: 0; width: 100%; height: 100% }
 .chapter-photos { overflow: hidden; z-index: -1 }
 .chapter { object-fit: cover; object-position: 60% top; transform: scale(var(--zoom,1)); transform-origin: 65% 20%; clip-path: inset(var(--cut,0%) 0 0) }
@@ -343,55 +397,67 @@ input,textarea,select { border-radius: .65rem; border-color: #89898c; padding: .
 @media (min-aspect-ratio: 2/1) { .chapter:nth-child(3) { object-position: 68% 35% } }
 .chapter:not(:first-child) { --cut: 100% }
 .chapter-photos::after { content: ""; background: linear-gradient(0deg,#090708ed,rgba(9,7,8,.42) 55%,transparent 85%),linear-gradient(90deg,#100b0bab,transparent 70%) }
-.hero-copy { max-width: 74% }
-h1 { font: 670 clamp(3.25rem,min(6.8vw,11svh),7.6rem)/1.025 var(--display); letter-spacing: -.061em; text-wrap: initial }
-.hero-copy p { max-width: 43ch; font-size: clamp(1.1rem,1.55vw,1.41rem); margin: 1.5rem 0 1.95rem; line-height: 1.48; font-weight: 500 }
-.hero-copy .button { padding: 1.08rem 1.65rem; background: var(--red) }
-.hero-copy .button:hover { background: var(--deep) }
-.hero-copy:focus-within .actions { opacity: 1!important; transform: none!important }
-.chapter-controls:not([hidden]) { display: flex; align-items: center; gap: .8rem; flex: none; font-size: .94rem; font-weight: 650 }
-.chapter-controls button { min-width: 46px; min-height: 46px; border-bottom: 1px solid #fffb; font-size: 1.35rem; display: flex; align-items: center; justify-content: center; gap: .7rem }
-.chapter-controls button span { font-size: .94rem }
-.chapter-controls button:hover { border-bottom-width: 3px }
-.chapter-count { font-variant-numeric: tabular-nums }
-@media (max-width: 990px) {
-  .chapter-controls button span { display: none }
-  .chapter-controls:not([hidden]) { gap: .35rem }
-  .header .brand { gap: .5rem }
-  #nav { gap: 1rem }
-  #nav .button { padding-inline: 1rem }
+@media(min-width:721px) {
+  .likeness { width:min(117%,84svh); height:auto; max-height:106% }
+  .print-portrait { max-height:56vw; align-self:end; height:100% }
 }
-@media (max-width: 720px) {
-  .header { padding-block: .6rem }
-  .header .brand { font-size: clamp(.99rem,4.3vw,1.24rem) }
-  .monogram svg { width: 2.75rem }
-  .hero-stage { display: block; align-content: end; padding-block: 12rem 2rem }
-  .hero-copy { max-width: none }
-  h1 { font-size: clamp(2.05rem,9.35vw,4rem) }
-  .hero-copy p { font-size: 1rem; margin-block: 1.15rem 1.5rem; max-width: 35ch }
-  .hero-copy .button { padding: .88rem 1.2rem; font-size: .93rem }
-  .hero-copy .button::after { display: none }
-  .chapter-controls:not([hidden]) { position: absolute; bottom: 2rem; right: var(--edge); gap: .25rem }
-  .chapter-controls button { border: 1px solid #fffa; border-radius: 50% }
-  .chapter { object-position: 62% top }
-  .chapter:nth-child(2) { object-position: 51% center }
-  .chapter-photos::after { background: linear-gradient(0deg,#090708ed 0%,#100b0b98 44%,transparent 80%) }
+@media(max-width:990px) {
+  #nav { gap:.96rem }
+  #nav .button { padding-inline:1rem }
+  .hero-copy p { max-width:35ch }
+  .audience-choices:not([hidden]) { grid-template-columns:repeat(3,1fr) }
+  .audience-choices>span,.audience-choices button:first-of-type::before { display:none }
 }
-@media (max-width: 385px) {
-  .chapter-count { display: none }
-  .header .brand { gap: .4rem }
-  .monogram svg { width: 2.23rem }
-  .header { gap: .4rem }
+@media(max-width:720px), (max-aspect-ratio: 9/10) {
+  :root { --strip:5.35rem }
+  .header .brand { font-size:1.08rem; gap:.51rem }
+  .header .monogram svg { width:2.5rem }
+  .cover { display:flex; flex-direction:column; min-height:calc(100svh - var(--head) - var(--strip)); align-items:center }
+  .hero-copy { text-align:center; padding:clamp(1.5rem,3.7svh,3rem) 0 0 }
+  .byline { justify-content:center; font-size:clamp(.68rem,2.85vw,.83rem) }
+  .byline::before { display:none }
+  h1 { font-size:clamp(3.35rem,min(15.8vw,8.3svh),5.6rem); margin:.22em 0 .43em }
+  h1 em { margin-inline:auto }
+  .hero-copy p { font-size:1rem; max-width:38ch; line-height:1.47 }
+  .hero-copy .actions { justify-content:center; margin-top:1.25rem; gap:1.4rem }
+  .hero-copy .button,.bio-link { font-size:.94rem }
+  .hero-copy .button { padding:.91rem 1.25rem }
+  .print-portrait { flex:1; min-height:clamp(13rem,30svh,26rem); width:min(100%,43svh); align-self:center }
+  .likeness { width:106%; height:auto; max-height:104% }
+  .print-portrait { max-height:none; height:auto }
+  .plate { width:min(86%,34svh); bottom:-8% }
+  .rays { top:13%; right:10%; width:11% }
+  .audience-choices { padding:0 }
+  .audience-choices button { flex-direction:column; gap:.24rem; font-size:clamp(.89rem,3.8vw,1.05rem); letter-spacing:-.015em }
+  .audience-choices button::before { top:24%; height:52% }
+  .audience-choices svg { width:26px; height:26px }
+  .chapter { object-position:62% top }
+  .chapter:nth-child(2) { object-position:51% center }
+  .scene { padding-block:clamp(12rem,30svh,16rem) 2.2rem }
+  .scene-copy h2 { font-size:clamp(2rem,8.4vw,3rem) }
+  .scene-copy p { margin:.9em 0 1.2em }
+  .chapter-photos::after { background:linear-gradient(0deg,#090708fa 0%,#100b0bc4 37%,transparent 74%) }
 }
-@media (max-height: 520px) and (orientation: landscape) {
-  .hero-stage { padding-block: 4rem 1.6rem }
-  h1 { font-size: 2.55rem }
-  .hero-copy p { margin-block: .8rem 1rem; max-width: 36ch }
+@media(min-width:721px) and (max-height:720px) {
+  .hero-copy { padding-block:1.75rem }
+  .hero-copy p { font-size:1.1rem }
+  .hero-copy .actions { margin-top:1.4rem }
+  .plate { width:min(91%,63svh) }
+  .scene-copy p { margin:.9em 0 1.25em; font-size:1.04rem }
 }
-
+@media(max-width:720px) and (max-height:780px) {
+  .hero-copy { padding-top:1.18rem }
+  .hero-copy .actions { margin-top:.96rem }
+  .print-portrait { min-height:13rem; width:min(95%,38svh) }
+  .plate { width:min(81%,29svh) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .plate { animation:ink .95s var(--out) both, move-print linear both; animation-timeline:auto,--cover; animation-range:normal, exit 0% exit 90% }
+  }
+}
+@keyframes move-print { to { transform:translateY(34%) } }
 /* Interactive photo strips */
-#about-title { display: flex; align-items: center; gap: .32em }
-#about-title img { width: 1.18em; height: 1.18em; border-radius: 50% }
 .photo-fold { display: flex; gap: clamp(4px,.5vw,10px); min-width: 0; height: clamp(23rem,40vw,40rem) }
 .photo-fold button { position: relative; overflow: hidden; background: var(--night); border-radius: .5rem; flex: 1 1 0; min-width: 44px; transition: flex-grow .68s cubic-bezier(.2,.85,.25,1) }
 .photo-fold button[aria-pressed=true] { flex-grow: 6 }
@@ -406,28 +472,9 @@ h1 { font: 670 clamp(3.25rem,min(6.8vw,11svh),7.6rem)/1.025 var(--display); lett
   .about-copy { grid-row: 1 }
 }
 
-/* One entrance for each audience. */
-.audience { background: white }
-.audience-inner { color: white; background: var(--red); padding-top: clamp(2rem,5vw,4.75rem); clip-path: circle(var(--radius,150%) at 50% 25%) }
-.audience-inner:focus-within { clip-path: none }
-.audience-choices:not([hidden]) { display: flex; gap: clamp(.7rem,3.4vw,3rem); border-top: 1px solid #fff6 }
-.audience-choices button { padding: .94rem 0; min-height: 44px; font-weight: 650; position: relative; font-size: clamp(.84rem,1.42vw,1.25rem) }
-.audience-choices button::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: white; transform: scaleX(0); transition: transform .36s ease }
-.audience-choices button[aria-pressed=true]::after { transform: scaleX(1) }
-.audience-copy { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-block: 2rem clamp(2.5rem,4vw,4.25rem) }
-.audience-copy h2 { max-width: 18ch; font-size: clamp(2.2rem,4.45vw,4.85rem) }
-.audience-copy .button { background: white; color: var(--ink); flex-shrink: 0 }
-.audience-copy .button:hover { background: var(--night); color: white }
-.audience-copy .button::after { content: "→" / "" }
-.audience-photo { position: relative; overflow: hidden; aspect-ratio: 3.6 }
-.audience-photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center 24% }
-.audience-photo img[src$="webp"] { object-position: center top }
-.audience-photo img[src$="teaching.jpg"] { object-position: center 34% }
-@media(max-width:840px) {
-  .audience-copy { flex-direction: column; align-items: start; gap: 1.55rem }
-  .audience-copy .button { font-size: .9rem; padding-inline: 1rem }
-  .audience-photo { aspect-ratio: 2 }
-}
+.audience-inner { clip-path:circle(var(--radius,150%) at 50% 25%) }
+.audience-inner:focus-within { clip-path:none }
+.about>div { min-width:0 }
 
 /* Giant Type Pass and the semester chapter guide */
 .mo-gt__type { font: 800 clamp(2.4rem,11.65vw,11.2rem)/1 var(--display); letter-spacing: -.073em; margin: 0 auto var(--space); text-align: center; color: white }

@@ -34,7 +34,8 @@ for (const name of ['photo-chapters','lines-rise','giant-type-pass','iris-opens'
   if (!html.includes('data-moment="' + name + '"')) problems.push('Missing effect target ' + name);
 }
 if (!html.includes('<script src="effects.js" defer></script>')) problems.push('Missing deferred effects');
-if (!html.includes('href="assets/tyler-classroom.webp" as="image"') || html.includes('silk-folds')) problems.push('Classroom must lead the homepage');
+if (!html.includes('href="assets/tyler-classroom.webp"') && !html.includes('class="chapter" src="assets/tyler-classroom.webp"')) problems.push('Classroom must lead the photo chapters');
+if (!html.includes('href="assets/portrait.jpg" as="image"') || html.includes('silk-folds')) problems.push('Preload the opening portrait');
 for (const [,id] of html.matchAll(/data-service="([^"]+)"/g)) {
   if (!html.includes('<details class="service" id="' + id + '"')) problems.push('Unmatched audience service ' + id);
 }

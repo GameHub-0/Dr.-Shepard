@@ -70,3 +70,7 @@ Verified the new angular TS mark, monochrome portrait, headline, and shader in t
 Checked the scroll and button paths through all three photos and back. Fixed a sticky layout gap by moving scroll space from padding into the hero’s content box. Reviewed the speaking crop at 1280 × 600 and the gallery at 390 × 844. Checked layouts at 320, 390, 1024, 1152 and 1440 CSS pixels. At 320 × 568, enabling reduced motion removed the pin and left photo buttons working.
 
 Tested the three audience links, the expanding Speaking photo, focus on the workshop and school disclosures, the photographic headline, the 23-word highlight, the Weeks 10–12 phase and the WebGL poster canvas. The browser reported no errors during the checks. The automated delivery check measured 28,393 bytes of compressed HTML, CSS and JavaScript and 877,484 bytes of media.
+
+## December 14, 2026 portrait cover and integrated audience chapters
+
+Verified the revised cover at 1440 × 768, the stacked tablet view at 768 × 1024 and small phone layout at 320 × 568. Scrolled through the three audience scenes at 390 × 844 and checked their destinations. Confirmed pointer activation for Schools, Universities and Educators, keyboard navigation to campus advising and focus on the corresponding service summaries. With reduced motion enabled the pinned area released and the audience buttons remained usable. Tested the Speaking panel in the biography gallery. The local delivery check measured 30,280 bytes of compressed HTML, CSS and JavaScript and 877,599 bytes of media.
