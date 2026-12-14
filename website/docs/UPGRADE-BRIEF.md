@@ -1,4 +1,6 @@
-# Consultancy upgrade
+# December 8, 2026 design history
+
+For the current palette, copy, layout, and interaction decisions, see [Design](DESIGN.md).
 
 Self-authored implementation decisions under the user's direction: “Go ahead and use those skills to make the upgrades you recommended. Keep Tyler’s real pictures and the forest green design.” Audience remains schools, universities, educators. Existing site and photographs are the visual references.
 

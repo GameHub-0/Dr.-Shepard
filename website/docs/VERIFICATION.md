@@ -48,3 +48,11 @@ Replaced the second portrait with the user-supplied classroom WebP. Verified the
 - GitHub Actions configuration runs the same check for website changes. Public sharing and the existing noindex policy are retained.
 
 Direct email delivery remains pending a confirmed consulting contact destination. No full screen-reader audit, cross-browser matrix, uptime monitoring, or backend delivery verification is claimed.
+
+## Benedictine color and design review, December 14, 2026
+
+Reviewed the page against all 15 patterns in the referenced Reel. The current design removes the ivory surface, italic headline accents, scattered slogans, raised portrait note, multi-layered image treatment, repetitive labels, and decorative motion. Service questions now open into the relevant options. The four week ranges in the semester guide represent actual program dates.
+
+The local preview had no horizontal document overflow at 320, 390, 768, 900, 1024, 1280, 1440, and 1920 CSS pixels. Visual review covered the opening, phone classroom crop, service disclosures, and teaching section. All four photographs loaded. Checked the mobile menu, keyboard service expansion, inquiry topic selection, local message preview, active semester phase and focus, Vimeo controls, Escape dismissal, and return of focus. No external message was sent. Browser logs showed no errors or warnings during the checks.
+
+The project checks passed with 848,483 bytes of local assets and 13,405 bytes of compressed HTML, CSS, and JavaScript. These file measurements do not predict network speed. The existing limitations on assistive-technology and cross-browser testing still apply.
